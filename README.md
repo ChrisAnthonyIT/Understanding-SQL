@@ -272,14 +272,34 @@ SELECT statement Syntax
       ORDER BY: Sorts query results in ascending (ASC) or descending (DESC) order.
       LIMIT: Restricts the number of rows returned by a query.
 
-    SELECT Column_Name            SELECT Column_Name, Column_Name....      SELECT DISTINCT Column_Name
-    FROM Table_Name;              FROM Table_Name;                         FROM Table_Name;
+    SELECT Column_Name                   SELECT Column_Name, Column_Name...       SELECT DISTINCT Column_Name
+    FROM Table_Name;                     FROM Table_Name;                         FROM Table_Name;
 
-    SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2..   SELECT EXPRESSION AS Alias 
-    FROM Table_Name;                     FROM Table_Name;                    FROM Table_Name;
-    
+    SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2...       SELECT Column_name | EXPRESSION AS 'Alias' 
+    FROM Table_Name;                     FROM Table_Name;                         FROM Table_Name;
+      
+        An expression is a combination of values, column names, operators, or functions that SQL evaluates to produce a result.
+     An expression can also consist of a single value or column name.
 
-                                    Understanding the WHERE clause
+                                                    Examples
+                                                    
+                            Expression	                              Explanation
+                            
+                            100	                                      A fixed value
+                            
+                            quantityOrdered	                          Retrieves a column's value
+                            
+                            100 + 50	                                Calculates a result
+                            
+                            quantityOrdered * priceEach              	Multiplies two column values
+                            
+                            AVG(amount)                             	Calculates the average
+                            
+                            creditLimit > 50000	                      Evaluates a condition as true or false
+
+
+
+                                          Understanding the WHERE clause
       
     WHERE [column_name] [comparison_operator] [value_or_expression] AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL  
       
