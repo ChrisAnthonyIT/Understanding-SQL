@@ -15,10 +15,7 @@ ROW: A single row in the table is called a tuple.
 COLUMN: A Column stores an attribute of the entity
 PRIMARY KEY: A set of columns used to uniquely identify rows of a table. The primary key is unique and not null.
 COMPOSITE KEY: is when two or more columns work together to form ONE primary key.
-RELATION SCHEMA: is the structure or blueprint of a table in a relational database.
-
-It defines:
-
+RELATION SCHEMA: is the structure or blueprint of a table in a relational database. It defines:
 Table Name: The name of the table.
 Attributes: The columns within the table.
 Data Types: The type of data each column can store.
