@@ -275,8 +275,8 @@ SELECT statement Syntax
     SELECT Column_Name            SELECT Column_Name, Column_Name....      SELECT DISTINCT Column_Name
     FROM Table_Name;              FROM Table_Name;                         FROM Table_Name;
 
-  SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2..   SELECT EXPRESSION AS Alias 
-  FROM Table_Name;                     FROM Table_Name;                    FROM Table_Name;
+    SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2..   SELECT EXPRESSION AS Alias 
+    FROM Table_Name;                     FROM Table_Name;                    FROM Table_Name;
     
 
                                     Understanding the WHERE clause
