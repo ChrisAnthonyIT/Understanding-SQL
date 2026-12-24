@@ -289,7 +289,7 @@ SELECT statement Syntax
                             
                             quantityOrdered	                              Retrieves a column's value
                             
-                            100 + 50	                               Calculates a result
+                            100 + 50	                            Calculates a result
                             
                             quantityOrdered * priceEach              Multiplies two column values
                             
