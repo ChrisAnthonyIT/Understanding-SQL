@@ -46,7 +46,9 @@ DATA MODELING: The process of discovering, analyzing, representing and communica
 The three commonly used data models are: 1). Hierarchical 2). Network 3). Relational
 
 Hierarchical: Tree structure (one parent, multiple children).
+
 Network: Web structure (multiple connections).
+
 Relational: Tables connected by keys (used in SQL databases).
 
 Relational Database Modeling Diagram is also referred to as Entity Relationship Diagram (ERD). An ERD is a visual representation   of how tables in a database are structured and connected to one another. There are typically three levels to an ERD and the three main components are:
