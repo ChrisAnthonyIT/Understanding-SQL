@@ -180,7 +180,7 @@ Editorial Improvements
 
 Important: This is a cleaned-up version of download instructions, not an implementation guide for every current MySQL release. The exact screens and installation options may vary by version.
 
-                                Quick Notes and Guides to assist in Learning SQL
+                                Quick Notes and Guide to assist in Learning SQL
 
 A Database Management System (DBMS) is system software for creating and managing databases. The DBMS manages three important things
   1) DATA  2) DATABASE ENGINE 3) DATABASE SCHEMA
