@@ -304,6 +304,19 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
     
                             SELECT [column_name | expression ] AS 'descriptive_name'
                             FROM Table_name;
+                            
+    A table alias is a temporary name given to a table using AS or simply placing a letter, name, or 'number' 
+    after the table name.
+
+                            SELECT [column_name | expression ]
+                            FROM Table_Name AS Table_Alias;
+
+    Once a table is assigned an alias, you can reference its columns using that alias followed by a period and 
+    the column name. Use backticks (`), not single quotation marks ('), when using a number as an alias in MySQL.
+
+                            SELECT `3`.Column_Name
+                            FROM Table_Name AS `3`;
+                            
 
                                           Understanding the WHERE clause
       
