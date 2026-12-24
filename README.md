@@ -76,7 +76,7 @@ Pushdown: Moving that filtering operation closer to where the data is retrieved.
     
 Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as INSERT, SELECT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
 
-    If you have not already done so, take a few minutes to download and install MySQL. Follow these steps Will Show you how to obtain it on both Windows OS and MAC OS. If you already have the software proceed to line 247
+    If you have not already done so, take a few minutes to download and install MySQL Workbench and Server. Following these steps will Show you how to obtain them on both Windows OS and MAC OS. If you already have the software proceed.
     
     Part 1: Installing MySQL on Windows
 Step 1: Download MySQL Installer
