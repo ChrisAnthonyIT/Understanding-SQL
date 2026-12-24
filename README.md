@@ -17,10 +17,10 @@ PRIMARY KEY: A set of columns used to uniquely identify rows of a table. The pri
 COMPOSITE KEY: is when two or more columns work together to form ONE primary key.
 RELATION SCHEMA: is the structure or blueprint of a table in a relational database. It defines:
 
-Table Name: The name of the table.
-Attributes: The columns within the table.
-Data Types: The type of data each column can store.
-Constraints: Rules such as PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
+1) Table Name: The name of the table.
+2) Attributes: The columns within the table.
+3) Data Types: The type of data each column can store.
+4) Constraints: Rules such as PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
 
 STRUCTURED QUERY LANGUAGE(SQL): A domain specific language used in programming and designed for managing data held in an RDBMS. SQL is the set of statements with which all programs and users access data in a database.
 SQL enables insertion, updating and deletion of records. The creation of new databases, tables, stored procedures, functions, and views. Setting permissions and controlling access to the databases.
