@@ -259,8 +259,11 @@ Data integrity constraints, including domain constraints, ensure the accuracy an
     
                                               SQL Sub-Languages 
 DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
-            Primary Command: SELECT
-SELECT statement Syntax
+
+Primary Command: SELECT - is a SQL statement used to retrieve specific data, values, or calculated results from a database.
+            
+            SELECT statement Syntax
+            
     SELECT ALL | COLUMN_NAME(S) | DISTINCT | DISTINCTROW | EXPRESSIONS
            
                             DQL Clauses in SQL Syntax Order (Following SELECT)
