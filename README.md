@@ -66,9 +66,11 @@ Physical Data Model: presents the actual design blueprint of a relational databa
 
 Query rewriting and simplification techniques rearrange the query structure to reduce the complexity and improve performance, including methods like predicate pushdown and join reordering.
 
-    Predicate Pushdown: is a query optimization technique that allows a database to filter unnecessary data as early as possible, reducing the amount of data it needs to process.
-      Predicate: A condition used to filter data, such as WHERE amount > 1000.
-      Pushdown: Moving that filtering operation closer to where the data is retrieved.
+Predicate Pushdown: is a query optimization technique that allows a database to filter unnecessary data as early as possible, reducing the amount of data it needs to process.
+
+Predicate: A condition used to filter data, such as WHERE amount > 1000.
+
+Pushdown: Moving that filtering operation closer to where the data is retrieved.
 
    
     
