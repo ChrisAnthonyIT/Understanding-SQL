@@ -8,13 +8,17 @@ A Relational Database Management System (RDBMS) is a type of DBMS that stores an
 
 RDBMS is the basis for SQL, MS SQL Server, IBM DB2, ORACLE, MYSQL & MICROSOFT ACCESS.
 
-RDBMS TERMINOLOGIES
+                                            RDBMS TERMINOLOGIES
 TABLE: A Table is also considered a convenient representation of relations. A table is the simplest form of data storage. Each table is given a name.
 
 ROW: A single row in the table is called a tuple. 
-COLUMN: A Column stores an attribute of the entity
+
+COLUMN: A Column stores an attribute of the entity.
+
 PRIMARY KEY: A set of columns used to uniquely identify rows of a table. The primary key is unique and not null.
+
 COMPOSITE KEY: is when two or more columns work together to form ONE primary key.
+
 RELATION SCHEMA: is the structure or blueprint of a table in a relational database. It defines:
 
 1) Table Name: The name of the table.
