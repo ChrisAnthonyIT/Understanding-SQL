@@ -287,7 +287,7 @@ SELECT statement Syntax
                             
                             100	                                      A fixed value
                             
-                            quantityOrdered	                            Retrieves a column's value
+                            quantityOrdered	                              Retrieves a column's value
                             
                             100 + 50	                               Calculates a result
                             
