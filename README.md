@@ -276,7 +276,7 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
     SELECT Column_Name                   SELECT Column_Name, Column_Name...       SELECT DISTINCT Column_Name
     FROM Table_Name;                     FROM Table_Name;                         FROM Table_Name;
 
-    SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2...       SELECT Column_name|EXPRESSION AS 'Alias' 
+    SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2...       SELECT Column_name | EXPRESSION AS 'Alias' 
     FROM Table_Name;                     FROM Table_Name;                         FROM Table_Name;
       
         An expression is a combination of values, column names, operators, or functions that SQL evaluates to produce a result.
