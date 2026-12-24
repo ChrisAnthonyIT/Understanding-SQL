@@ -258,7 +258,8 @@ Pushdown: Moving that filtering operation closer to where the data is retrieved.
 Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
     
                                               SQL Sub-Languages 
-DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT: A SQL statement used to retrieve specific data, values, or calculated results from a database.
+                                              
+Data Query Language (DQL): Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT: A SQL statement used to retrieve specific data, values, or calculated results from a database.
             
             SELECT statement Syntax
             
@@ -332,15 +333,16 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
 
                                        
                                         
-Data Manipulation Language (DML) is a category of SQL commands used to retrieve, insert, update, and delete data within database tables.
+Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
+data within database tables.
 
                                         Data Manipulation Language.
                                         
-      INSERT: Adds new records (rows) to a table.
+  INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal, NULL provides missing value.
 
               Syntax
-              INSERT INTO table_name (column1, column2, column3)
-              VALUES (value1, value2, value3);            
+      INSERT INTO table_name                             INSERT INTO table_name (column1, column2, column3)       
+           VALUES (value1, 'value2','value3');                           VALUES (value1, value2, value3);            
 
       Explaination.
       INSERT INTO: Tells SQL you want to add data.
