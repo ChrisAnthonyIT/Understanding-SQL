@@ -297,6 +297,7 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
                             AVG(amount)                                   Calculates the average
                             
                             creditLimit > 50000	                      Evaluates a condition as true or false
+                            
 
     To give a column a descriptive name use a column alias. An alias is a temporary name assigned to a column, expression, or table within a SQL query to make it easier to reference or understand.
     
