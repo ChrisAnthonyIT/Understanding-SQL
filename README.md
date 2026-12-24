@@ -78,7 +78,7 @@ Data integrity constraints, including domain constraints, ensure the accuracy an
 
 If you have not already done so, take a few minutes to download and install MySQL Workbench and Server. Following these steps will Show you how to obtain them on both Windows OS and MAC OS. If you already have the software proceed.
     
-    Part 1: Installing MySQL on Windows
+                                  Part 1: Installing MySQL on Windows
 Step 1: Download MySQL Installer
 Visit the official MySQL Installer download page.
 Select the appropriate installer:
@@ -87,8 +87,6 @@ Full Installer: Includes the installation components for offline setup.
 Click No thanks, just start my download if prompted.
 Open the downloaded installation file.
 Select Yes if Windows requests permission to make changes.
-
-Note: The original course materials reference MySQL version 8.0.23. Installer filenames and available versions may differ.
 
 Step 2: Accept the License Agreement
 Review the license agreement, if presented.
@@ -118,7 +116,7 @@ Login Credentials
 Username: root
 Password: The password established during configuration.
 
-Security Note: The original course recommends using password as the root password for consistency. However, this is insecure. Use a strong, unique password instead.
+Security Note: It's recommended using password as the root password or something else simple to remember for consistency. However, this is insecure. Switch to a strong, unique password after you have set everything up instead.
 
 Step 7: Configure Windows Services
 Navigate to the Windows Service configuration screen.
@@ -168,7 +166,7 @@ Schemas Panel: Displays available databases and their objects.
 
 Result: MySQL Workbench is connected to MySQL Server and ready for SQL operations.
 
-Part 4: Installing MySQL on macOS
+                                       Installing MySQL on macOS
 Overview
 
 Installing MySQL on macOS generally requires downloading MySQL Community Server and MySQL Workbench separately.
@@ -201,7 +199,7 @@ Login Credentials
 Username: root
 Password: Your configured root password.
 
-Use a strong, unique password rather than the generic password suggested in the original course materials.
+Use a strong, unique password rather than the generic password suggested.
 
 Step 4: Verify Installation
 Open System Settings or System Preferences, depending on your macOS version.
