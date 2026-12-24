@@ -305,7 +305,7 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
                             SELECT [column_name | expression ] AS 'descriptive_name'
                             FROM Table_name;
                             
-    A table alias is a temporary name given to a table using AS or simply placing a letter, name, or 'number' 
+    A table alias is a temporary name given to a table using AS or simply placing a letter, name, or `number` 
     after the table name.
 
                             SELECT [column_name | expression ]
