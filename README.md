@@ -258,7 +258,7 @@ Pushdown: Moving that filtering operation closer to where the data is retrieved.
 Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
     
                                               SQL Sub-Languages 
-DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT - is a SQL statement used to retrieve specific data, values, or calculated results from a database.
+DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT: A SQL statement used to retrieve specific data, values, or calculated results from a database.
             
             SELECT statement Syntax
             
