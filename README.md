@@ -255,7 +255,7 @@ Pushdown: Moving that filtering operation closer to where the data is retrieved.
 
    
     
-Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as INSERT, SELECT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
+Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
     
                                               SQL Sub-Languages 
 DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
@@ -272,6 +272,21 @@ SELECT statement Syntax
       ORDER BY: Sorts query results in ascending (ASC) or descending (DESC) order.
       LIMIT: Restricts the number of rows returned by a query.
 
+    SELECT Column_Name                                       SELECT Column_Name, Column_Name, Column_Name ....
+    FROM Table_Name;                                         FROM Table_Name;
+
+                             Understanding the WHERE clause
+      
+    WHERE [column_name] [comparison_operator] [value_or_expression] AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL  
+      
+    WHERE _______ = _______                                WHERE _______ <>/!=,<,>,<=,>= ___________ AND, OR, ETC
+
+    The two blanks represent:
+
+    First blank: Column name (the field you want to examine).
+    Second blank: Value or expression (what you want to compare against).
+    Comparison Operators: <>/!=, <, >, <=, >=.
+      
     
 
 
