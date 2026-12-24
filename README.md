@@ -1,83 +1,5 @@
 # Understanding-SQL
-Quick Notes and Guides to assist in Learning SQL
-
-A Database Management System (DBMS) is system software for creating and managing databases. The DBMS manages three important things
-  1) DATA  2) DATABASE ENGINE 3) DATABASE SCHEMA
-     
-A Relational Database Management System (RDBMS) is a type of DBMS that stores and manages data in tables consisting of rows and columns, with relationships between tables established through common fields (keys)
-
-RDBMS is the basis for SQL, MS SQL Server, IBM DB2, ORACLE, MYSQL & MICROSOFT ACCESS.
-
-                                            RDBMS TERMINOLOGIES
-TABLE: A Table is also considered a convenient representation of relations. A table is the simplest form of data storage. Each table is given a name.
-
-ROW: A single row in the table is called a tuple. 
-
-COLUMN: A Column stores an attribute of the entity.
-
-PRIMARY KEY: A set of columns used to uniquely identify rows of a table. The primary key is unique and not null.
-
-COMPOSITE KEY: is when two or more columns work together to form ONE primary key.
-
-RELATION SCHEMA: is the structure or blueprint of a table in a relational database. It defines:
-
-1) Table Name: The name of the table.
-2) Attributes: The columns within the table.
-3) Data Types: The type of data each column can store.
-4) Constraints: Rules such as PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
-
-STRUCTURED QUERY LANGUAGE (SQL): A domain specific language used in programming and designed for managing data held in an RDBMS. SQL is the set of statements with which all programs and users access data in a database.
-SQL enables insertion, updating and deletion of records. The creation of new databases, tables, stored procedures, functions, and views. Setting permissions and controlling access to the databases.
-
-                                        SQL has five sub-languages.
-  1) DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
-            Primary Command: SELECT
-  2) DDL- Data Definition Language: Defines and modifies database structures, including tables, schemas, and other database objects.
-            Common Commands: CREATE, ALTER, DROP, TRUNCATE
-  3) DML- Data Manipulation Language: Inserts, updates, and deletes data within existing database tables.
-            Common Commands: INSERT, UPDATE, DELETE
-  4) TCL- Transaction Control Language: Manages database transactions by saving or reversing changes to maintain data consistency.
-            Common Commands: COMMIT, ROLLBACK, SAVEPOINT
-  5) DCL- Data Control Language: Controls database access and user permissions to protect data from unauthorized operations.
-            Common Commands: GRANT, REVOKE
-
-DATA MODELING: The process of discovering, analyzing, representing and communicating data requirements in a precise form called the data model and data models depict and enable an organization to understand its data assets ~ DATA MNGT BOOK of KNOWLEDGE.
-
-The three commonly used data models are: 1). Hierarchical 2). Network 3). Relational
-
-Hierarchical: Tree structure (one parent, multiple children).
-
-Network: Web structure (multiple connections).
-
-Relational: Tables connected by keys (used in SQL databases).
-
-Relational Database Modeling Diagram is also referred to as Entity Relationship Diagram (ERD). An ERD is a visual representation   of how tables in a database are structured and connected to one another. There are typically three levels to an ERD and the three main components are:
-
-1) Entities: Represent tables in a database (e.g., Customers, Orders).
-2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
-3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many relationships.
-     
-                                            Levels of ERD
-Conceptual Data Model: is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
-        
-Logical Data Model: is a detail specific blueprint that describes how data is organized, structured, and related within a database, without specifying how it will be physically stored. It includes all entities, specifies attributes, primary/composite/foreign keys and normalizes the data.
-
-Physical Data Model: presents the actual design blueprint of a relational database. it illustrates how data should be structured and related in a specific DBMS. Structured meaning it describes how tables, columns, data types, and constraints are defined. The Physical Data Model is also called the schema of the database. A quick tool for understanding or presenting ERDs is to reverse engineer the database.
-
-Query rewriting and simplification techniques rearrange the query structure to reduce the complexity and improve performance, including methods like predicate pushdown and join reordering.
-
-Predicate Pushdown: is a query optimization technique that allows a database to filter unnecessary data as early as possible, reducing the amount of data it needs to process.
-
-Predicate: A condition used to filter data, such as WHERE amount > 1000.
-
-Pushdown: Moving that filtering operation closer to where the data is retrieved.
-
-   
-    
-Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as INSERT, SELECT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
-
 If you have not already done so, take a few minutes to download and install MySQL Workbench and Server. Following these steps will Show you how to obtain them on both Windows OS and MAC OS. If you already have the software proceed.
-    
                                   Part 1: Installing MySQL on Windows
 Step 1: Download MySQL Installer
 Visit the official MySQL Installer download page.
@@ -256,6 +178,83 @@ Editorial Improvements
 
 Important: This is a cleaned-up version of download instructions, not an implementation guide for every current MySQL release. The exact screens and installation options may vary by version.
 
+                                Quick Notes and Guides to assist in Learning SQL
+
+A Database Management System (DBMS) is system software for creating and managing databases. The DBMS manages three important things
+  1) DATA  2) DATABASE ENGINE 3) DATABASE SCHEMA
+     
+A Relational Database Management System (RDBMS) is a type of DBMS that stores and manages data in tables consisting of rows and columns, with relationships between tables established through common fields (keys)
+
+RDBMS is the basis for SQL, MS SQL Server, IBM DB2, ORACLE, MYSQL & MICROSOFT ACCESS.
+
+                                            RDBMS TERMINOLOGIES
+TABLE: A Table is also considered a convenient representation of relations. A table is the simplest form of data storage. Each table is given a name.
+
+ROW: A single row in the table is called a tuple. 
+
+COLUMN: A Column stores an attribute of the entity.
+
+PRIMARY KEY: A set of columns used to uniquely identify rows of a table. The primary key is unique and not null.
+
+COMPOSITE KEY: is when two or more columns work together to form ONE primary key.
+
+RELATION SCHEMA: is the structure or blueprint of a table in a relational database. It defines:
+
+1) Table Name: The name of the table.
+2) Attributes: The columns within the table.
+3) Data Types: The type of data each column can store.
+4) Constraints: Rules such as PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
+
+STRUCTURED QUERY LANGUAGE (SQL): A domain specific language used in programming and designed for managing data held in an RDBMS. SQL is the set of statements with which all programs and users access data in a database.
+SQL enables insertion, updating and deletion of records. The creation of new databases, tables, stored procedures, functions, and views. Setting permissions and controlling access to the databases.
+
+                                        SQL has five sub-languages.
+  1) DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
+            Primary Command: SELECT
+  2) DDL- Data Definition Language: Defines and modifies database structures, including tables, schemas, and other database objects.
+            Common Commands: CREATE, ALTER, DROP, TRUNCATE
+  3) DML- Data Manipulation Language: Inserts, updates, and deletes data within existing database tables.
+            Common Commands: INSERT, UPDATE, DELETE
+  4) TCL- Transaction Control Language: Manages database transactions by saving or reversing changes to maintain data consistency.
+            Common Commands: COMMIT, ROLLBACK, SAVEPOINT
+  5) DCL- Data Control Language: Controls database access and user permissions to protect data from unauthorized operations.
+            Common Commands: GRANT, REVOKE
+
+DATA MODELING: The process of discovering, analyzing, representing and communicating data requirements in a precise form called the data model and data models depict and enable an organization to understand its data assets ~ DATA MNGT BOOK of KNOWLEDGE.
+
+The three commonly used data models are: 1). Hierarchical 2). Network 3). Relational
+
+Hierarchical: Tree structure (one parent, multiple children).
+
+Network: Web structure (multiple connections).
+
+Relational: Tables connected by keys (used in SQL databases).
+
+Relational Database Modeling Diagram is also referred to as Entity Relationship Diagram (ERD). An ERD is a visual representation   of how tables in a database are structured and connected to one another. There are typically three levels to an ERD and the three main components are:
+
+1) Entities: Represent tables in a database (e.g., Customers, Orders).
+2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
+3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many relationships.
+     
+                                            Levels of ERD
+Conceptual Data Model: is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
+        
+Logical Data Model: is a detail specific blueprint that describes how data is organized, structured, and related within a database, without specifying how it will be physically stored. It includes all entities, specifies attributes, primary/composite/foreign keys and normalizes the data.
+
+Physical Data Model: presents the actual design blueprint of a relational database. it illustrates how data should be structured and related in a specific DBMS. Structured meaning it describes how tables, columns, data types, and constraints are defined. The Physical Data Model is also called the schema of the database. A quick tool for understanding or presenting ERDs is to reverse engineer the database.
+
+Query rewriting and simplification techniques rearrange the query structure to reduce the complexity and improve performance, including methods like predicate pushdown and join reordering.
+
+Predicate Pushdown: is a query optimization technique that allows a database to filter unnecessary data as early as possible, reducing the amount of data it needs to process.
+
+Predicate: A condition used to filter data, such as WHERE amount > 1000.
+
+Pushdown: Moving that filtering operation closer to where the data is retrieved.
+
+   
+    
+Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as INSERT, SELECT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
+    
                                               SQL Sub-Languages 
 DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
             Primary Command: SELECT
