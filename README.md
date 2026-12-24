@@ -263,7 +263,7 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
 SELECT statement Syntax
     SELECT ALL | COLUMN_NAME(S) | DISTINCT | DISTINCTROW | EXPRESSIONS
            
-            DQL Clauses in SQL Syntax Order (Following SELECT)
+                            DQL Clauses in SQL Syntax Order (Following SELECT)
     
       FROM: Specifies the table or data source from which records are retrieved.
       WHERE: Filters individual rows based on specified conditions.
@@ -272,10 +272,14 @@ SELECT statement Syntax
       ORDER BY: Sorts query results in ascending (ASC) or descending (DESC) order.
       LIMIT: Restricts the number of rows returned by a query.
 
-    SELECT Column_Name                                       SELECT Column_Name, Column_Name, Column_Name ....
-    FROM Table_Name;                                         FROM Table_Name;
+    SELECT Column_Name            SELECT Column_Name, Column_Name....      SELECT DISTINCT Column_Name
+    FROM Table_Name;              FROM Table_Name;                         FROM Table_Name;
 
-                             Understanding the WHERE clause
+  SELECT DISTINCTROW Column_Name       SELECT EXPRESSION1, EXPRESSION2..   SELECT EXPRESSION AS Alias 
+  FROM Table_Name;                     FROM Table_Name;                    FROM Table_Name;
+    
+
+                                    Understanding the WHERE clause
       
     WHERE [column_name] [comparison_operator] [value_or_expression] AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL  
       
