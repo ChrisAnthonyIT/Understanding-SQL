@@ -1,2 +1,265 @@
 # Understanding-SQL
 Quick Notes and Guides to assist in Learning SQL
+
+A Database Management System (DBMS) is system software for creating and managing databases. The DBMS manages three important things
+  1) DATA  2) DATABASE ENGINE 3) DATABASE SCHEMA
+     
+A Relational Database Management System (RDBMS) is a type of DBMS that stores and manages data in tables consisting of rows and columns, with relationships between tables established through common fields (keys)
+
+RDBMS is the basis for SQL, MS SQL Server, IBM DB2, ORACLE, MYSQL & MICROSOFT ACCESS.
+
+RDBMS TERMINOLOGIES
+TABLE: A Table is also considered a convenient representation of relations. A table is the simplest form of data storage. Each table is given a name.
+
+ROW: A single row in the table is called a tuple. 
+COLUMN: A Column stores an attribute of the entity
+PRIMARY KEY: A set of columns used to uniquely identify rows of a table. The primary key is unique and not null.
+COMPOSITE KEY: is when two or more columns work together to form ONE primary key.
+RELATION SCHEMA: is the structure or blueprint of a table in a relational database.
+
+It defines:
+
+Table Name: The name of the table.
+Attributes: The columns within the table.
+Data Types: The type of data each column can store.
+Constraints: Rules such as PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
+
+STRUCTURED QUERY LANGUAGE(SQL): A domain specific language used in programming and designed for managing data held in an RDBMS. SQL is the set of statements with which all programs and users access data in a database.
+SQL enables insertion, updating and deletion of records. The creation of new databases, tables, stored procedures, functions, and views. Setting permissions and controlling access to the databases.
+SQL has five sub-languages.
+  1) DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
+            Primary Command: SELECT
+  2) DDL- Data Definition Language: Defines and modifies database structures, including tables, schemas, and other database objects.
+            Common Commands: CREATE, ALTER, DROP, TRUNCATE
+  3) DML- Data Manipulation Language: Inserts, updates, and deletes data within existing database tables.
+            Common Commands: INSERT, UPDATE, DELETE
+  4) TCL- Transaction Control Language: Manages database transactions by saving or reversing changes to maintain data consistency.
+            Common Commands: COMMIT, ROLLBACK, SAVEPOINT
+  5) DCL- Data Control Language: Controls database access and user permissions to protect data from unauthorized operations.
+            Common Commands: GRANT, REVOKE
+
+DATA MODELING: The process of discovering, analyzing, representing and communicating data requirements in a precise form called the data model and data models depict and enable an organization to understand its data assets ~ DATA MNGT BOOK of KNOWLEDGE.
+The three commonly used data models are: 1). Hierarchical 2). Network 3). Relational
+Hierarchical: Tree structure (one parent, multiple children).
+Network: Web structure (multiple connections).
+Relational: Tables connected by keys (used in SQL databases).
+  Relational Database Modeling Diagram is also referred to as Entity Relationship Diagram (ERD). An ERD is a visual representation   of how tables in a database are structured and connected to one another. There are typically three levels to an ERD and the three main components are 
+     1) Entities: Represent tables in a database (e.g., Customers, Orders).
+     2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
+     3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many    
+        relationships.
+     
+  Levels of ERD
+      - Conceptual Data Model (CDM): is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
+      - Logical Data Model: is a detail specific blueprint that describes how data is organized, structured, and related within a database, without specifying how it will be physically stored. It includes all entities, specifies attributes, primary/composite/foreign keys and normalizes the data.
+      - Physical Data Model (PDM): presents the actual design blueprint of a relational database. it illustrates how data should be structured and related in a specific DBMS. Structured meaning it describes how tables, columns, data types, and constraints are defined. The Physical Data Model is also called the schema of the database. A quick tool for understanding or presenting ERDs is to reverse engineer the database.
+
+Query rewriting and simplification techniques rearrange the query structure to reduce the complexity and improve performance, including methods like predicate pushdown and join reordering.
+    Predicate Pushdown: is a query optimization technique that allows a database to filter unnecessary data as early as possible, reducing the amount of data it needs to process.
+      Predicate: A condition used to filter data, such as WHERE amount > 1000.
+      Pushdown: Moving that filtering operation closer to where the data is retrieved.
+
+   
+    
+    Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as INSERT, SELECT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
+
+    If you have not already done so, take a few minutes to download and install MySQL. Follow these steps Will Show you how to obtain it on both Windows OS and MAC OS. If you already have the software proceed to line 247
+    
+    Part 1: Installing MySQL on Windows
+Step 1: Download MySQL Installer
+Visit the official MySQL Installer download page.
+Select the appropriate installer:
+Web Installer: Downloads installation components through an internet connection.
+Full Installer: Includes the installation components for offline setup.
+Click No thanks, just start my download if prompted.
+Open the downloaded installation file.
+Select Yes if Windows requests permission to make changes.
+
+Note: The original course materials reference MySQL version 8.0.23. Installer filenames and available versions may differ.
+
+Step 2: Accept the License Agreement
+Review the license agreement, if presented.
+Select I accept the license terms.
+Click Next.
+Step 3: Select the Installation Type
+Locate the Setup Type screen.
+Select Full to install the available MySQL components, including MySQL Server and Workbench.
+Click Next.
+Step 4: Install MySQL
+Review the selected components.
+Click Execute to begin installation.
+Once installation is complete, click Next.
+Proceed to Product Configuration.
+Part 2: Configuring MySQL Server on Windows
+Step 5: Configure the Server
+Select Development Computer as the server configuration type.
+Keep the default TCP/IP port 3306, unless another application is using it.
+Click Next.
+Step 6: Configure Authentication
+Follow the authentication configuration prompts.
+Create a password for the MySQL root account.
+Click Next.
+
+Login Credentials
+
+Username: root
+Password: The password established during configuration.
+
+Security Note: The original course recommends using password as the root password for consistency. However, this is insecure. Use a strong, unique password instead.
+
+Step 7: Configure Windows Services
+Navigate to the Windows Service configuration screen.
+Select Standard System Account.
+Retain the remaining default settings unless your environment requires changes.
+Click Next.
+Step 8: Apply Server Configuration
+Review the selected configuration settings.
+Click Execute to apply them.
+Once configuration is complete, click Finish.
+Return to the Product Configuration screen and click Next.
+Step 9: Complete Installation
+Review the installation summary.
+Leave Start MySQL Workbench after Setup selected, if available.
+Click Finish.
+
+MySQL Server and MySQL Workbench should now be installed.
+
+Part 3: Connecting MySQL Workbench to MySQL Server
+Overview
+
+MySQL Workbench is a graphical application used to interact with MySQL Server.
+
+MySQL Server stores and manages databases, while MySQL Workbench provides an interface for writing queries, viewing records, and administering the server.
+
+A database connection must be established before executing SQL queries.
+
+Step 1: Open MySQL Workbench
+Launch MySQL Workbench.
+Locate the MySQL Connections section.
+Select the existing local connection, if available.
+
+The connection may appear as Local instance MySQL80 or another name, depending on the installed version.
+
+Step 2: Connect to the Server
+Select the local MySQL connection.
+Enter the root password established during installation.
+Click OK.
+
+Once authenticated, MySQL Workbench opens the SQL Editor.
+
+Step 3: Navigate MySQL Workbench
+Home Icon: Returns to the MySQL Connections screen.
+Connection Tabs: Display active database connections.
+SQL Editor: Allows users to write and execute SQL statements.
+Schemas Panel: Displays available databases and their objects.
+
+Result: MySQL Workbench is connected to MySQL Server and ready for SQL operations.
+
+Part 4: Installing MySQL on macOS
+Overview
+
+Installing MySQL on macOS generally requires downloading MySQL Community Server and MySQL Workbench separately.
+
+The installation process establishes a local database server and provides the tools needed to manage databases and execute SQL queries.
+
+Step 1: Download MySQL Community Server
+Visit the official MySQL website.
+Navigate to MySQL Community Downloads.
+Select MySQL Community Server.
+Choose the appropriate macOS version and processor architecture.
+Download the installation package.
+
+Note: Older macOS versions may require a compatible MySQL release from the archives.
+
+Step 2: Install MySQL Server
+Open the downloaded installation package.
+Click Continue to proceed through the installation screens.
+Review and accept the applicable license terms.
+Click Install.
+Enter your macOS administrator password if prompted.
+Step 3: Configure MySQL
+Follow the configuration prompts.
+Select the appropriate authentication settings.
+Create a password for the MySQL root account.
+Complete the installation.
+
+Login Credentials
+
+Username: root
+Password: Your configured root password.
+
+Use a strong, unique password rather than the generic password suggested in the original course materials.
+
+Step 4: Verify Installation
+Open System Settings or System Preferences, depending on your macOS version.
+Locate the MySQL configuration panel, if installed.
+Verify that MySQL Server is installed and running.
+Part 5: Installing MySQL Workbench on macOS
+Step 1: Download MySQL Workbench
+Visit the official MySQL Workbench download page.
+Select the appropriate macOS version.
+Download the installation package.
+Step 2: Install MySQL Workbench
+Open the downloaded file.
+Follow the installation instructions.
+Move MySQL Workbench into the Applications folder if prompted.
+Launch MySQL Workbench.
+Step 3: Establish a Database Connection
+
+Open MySQL Workbench.
+
+Select an existing local connection or create a new connection.
+
+Enter the following connection information:
+
+Connection Name: Local MySQL
+Hostname: localhost
+Port: 3306
+Username: root
+Password: Your configured root password
+
+Click Test Connection.
+
+If successful, save the connection and open it.
+
+Result: MySQL Workbench is connected to the local MySQL Server and ready for database management.
+
+Summary: MySQL Installation and Configuration
+Component	Purpose
+MySQL Server	Stores, organizes, and manages relational databases.
+MySQL Workbench	Provides a graphical interface for executing SQL queries and managing databases.
+Root Account	Administrative account with extensive database privileges.
+Port 3306	Default TCP/IP port used for MySQL connections.
+Localhost	Refers to the computer hosting the local MySQL Server.
+SQL Editor	Interface used to write and execute SQL statements.
+Final Outcome
+
+After completing the installation and configuration process, users should be able to:
+
+Access MySQL Server through MySQL Workbench.
+Establish and manage database connections.
+Create and manage relational databases.
+Write and execute SQL queries.
+Retrieve, insert, update, and delete database records.
+Editorial Improvements
+
+Important: This is a cleaned-up version of download instructions, not an implementation guide for every current MySQL release. The exact screens and installation options may vary by version.
+
+                                              SQL Sub-Languages 
+DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
+            Primary Command: SELECT
+SELECT statement Syntax
+    SELECT ALL | COLUMN_NAME(S) | DISTINCT | DISTINCTROW | EXPRESSIONS
+           
+            DQL Clauses in SQL Syntax Order (Following SELECT)
+    
+      FROM: Specifies the table or data source from which records are retrieved.
+      WHERE: Filters individual rows based on specified conditions.
+      GROUP BY: Groups rows that share common values in specified columns.
+      HAVING: Filters grouped results based on specified conditions.
+      ORDER BY: Sorts query results in ascending (ASC) or descending (DESC) order.
+      LIMIT: Restricts the number of rows returned by a query.
+
+    
+
+
