@@ -338,9 +338,9 @@ data within database tables.
 
                                         Data Manipulation Language.
                                         
-  INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal, NULL provides missing value.
+  INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal '', NULL provides missing value.
 
-              Syntax
+              Syntax                                                      Bulk Records Insert
       INSERT INTO table_name                             INSERT INTO table_name (column1, column2, column3)       
            VALUES (value1, 'value2','value3');                           VALUES (value1, value2, value3);            
 
@@ -351,6 +351,23 @@ data within database tables.
       VALUES: Identifies the data being inserted.
       value1, value2, value3: The actual data being added.
 
+                                       Bulk Inserts From Another Table
+
+      Definition: A bulk insert from another table allows you to copy multiple records from an existing table into another table           using a single SQL statement.
+
+      Instead of manually entering values, SQL retrieves the data from the source table and inserts it into the destination table.
+
+      Basic Syntax
+        INSERT INTO destination_table (column1, column2, column3)
+        SELECT column1, column2, column3
+        FROM source_table;
+      Explanation
+        INSERT INTO: Identifies the table receiving the records.
+        destination_table: The table where the records will be added.
+        SELECT: Retrieves the data you want to copy.
+        FROM: Identifies the table containing the original records.
+        source_table: The table you're copying records from.
+        
                   
                   UPDATE: Modifies existing records in a table.
                   
