@@ -26,7 +26,8 @@ Constraints: Rules such as PRIMARY KEY, FOREIGN KEY, UNIQUE, and NOT NULL.
 
 STRUCTURED QUERY LANGUAGE(SQL): A domain specific language used in programming and designed for managing data held in an RDBMS. SQL is the set of statements with which all programs and users access data in a database.
 SQL enables insertion, updating and deletion of records. The creation of new databases, tables, stored procedures, functions, and views. Setting permissions and controlling access to the databases.
-SQL has five sub-languages.
+
+                                        SQL has five sub-languages.
   1) DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
             Primary Command: SELECT
   2) DDL- Data Definition Language: Defines and modifies database structures, including tables, schemas, and other database objects.
@@ -39,15 +40,18 @@ SQL has five sub-languages.
             Common Commands: GRANT, REVOKE
 
 DATA MODELING: The process of discovering, analyzing, representing and communicating data requirements in a precise form called the data model and data models depict and enable an organization to understand its data assets ~ DATA MNGT BOOK of KNOWLEDGE.
+
 The three commonly used data models are: 1). Hierarchical 2). Network 3). Relational
+
 Hierarchical: Tree structure (one parent, multiple children).
 Network: Web structure (multiple connections).
 Relational: Tables connected by keys (used in SQL databases).
-  Relational Database Modeling Diagram is also referred to as Entity Relationship Diagram (ERD). An ERD is a visual representation   of how tables in a database are structured and connected to one another. There are typically three levels to an ERD and the three main components are 
-     1) Entities: Represent tables in a database (e.g., Customers, Orders).
-     2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
-     3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many    
-        relationships.
+
+Relational Database Modeling Diagram is also referred to as Entity Relationship Diagram (ERD). An ERD is a visual representation   of how tables in a database are structured and connected to one another. There are typically three levels to an ERD and the three main components are:
+
+1) Entities: Represent tables in a database (e.g., Customers, Orders).
+2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
+3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many relationships.
      
   Levels of ERD
       - Conceptual Data Model (CDM): is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
