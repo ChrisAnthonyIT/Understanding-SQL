@@ -1,6 +1,8 @@
 # Understanding-SQL
-If you have not already done so, take a few minutes to download and install MySQL Workbench and Server. Following these steps will Show you how to obtain them on both Windows OS and MAC OS. If you already have the software proceed.
+  Hi. Before proceeding, ensure that MySQL Server and MySQL Workbench are installed on your computer. The following instructions outline the installation process for Windows and macOS. If both applications are already installed, continue to the next section.
+                               
                                   Part 1: Installing MySQL on Windows
+                                  
 Step 1: Download MySQL Installer
 Visit the official MySQL Installer download page.
 Select the appropriate installer:
