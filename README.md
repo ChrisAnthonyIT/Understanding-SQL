@@ -57,12 +57,15 @@ Relational Database Modeling Diagram is also referred to as Entity Relationship 
 2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
 3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many relationships.
      
-  Levels of ERD
-      - Conceptual Data Model (CDM): is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
-      - Logical Data Model: is a detail specific blueprint that describes how data is organized, structured, and related within a database, without specifying how it will be physically stored. It includes all entities, specifies attributes, primary/composite/foreign keys and normalizes the data.
-      - Physical Data Model (PDM): presents the actual design blueprint of a relational database. it illustrates how data should be structured and related in a specific DBMS. Structured meaning it describes how tables, columns, data types, and constraints are defined. The Physical Data Model is also called the schema of the database. A quick tool for understanding or presenting ERDs is to reverse engineer the database.
+                                            Levels of ERD
+Conceptual Data Model: is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
+        
+Logical Data Model: is a detail specific blueprint that describes how data is organized, structured, and related within a database, without specifying how it will be physically stored. It includes all entities, specifies attributes, primary/composite/foreign keys and normalizes the data.
+
+Physical Data Model: presents the actual design blueprint of a relational database. it illustrates how data should be structured and related in a specific DBMS. Structured meaning it describes how tables, columns, data types, and constraints are defined. The Physical Data Model is also called the schema of the database. A quick tool for understanding or presenting ERDs is to reverse engineer the database.
 
 Query rewriting and simplification techniques rearrange the query structure to reduce the complexity and improve performance, including methods like predicate pushdown and join reordering.
+
     Predicate Pushdown: is a query optimization technique that allows a database to filter unnecessary data as early as possible, reducing the amount of data it needs to process.
       Predicate: A condition used to filter data, such as WHERE amount > 1000.
       Pushdown: Moving that filtering operation closer to where the data is retrieved.
