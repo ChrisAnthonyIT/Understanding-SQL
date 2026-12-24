@@ -291,11 +291,11 @@ SELECT statement Syntax
                             
                             100 + 50	                              Calculates a result
                             
-                            quantityOrdered * priceEach              Multiplies two column values
+                            quantityOrdered * priceEach                   Multiplies two column values
                             
-                            AVG(amount)                             Calculates the average
+                            AVG(amount)                                   Calculates the average
                             
-                            creditLimit > 50000	                        Evaluates a condition as true or false
+                            creditLimit > 50000	                      Evaluates a condition as true or false
 
 
 
