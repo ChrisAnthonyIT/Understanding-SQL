@@ -329,7 +329,28 @@ DQL- Data Query Language: Retrieves and displays data from a database without mo
     First blank: Column name (the field you want to examine).
     Second blank: Value or expression (what you want to compare against).
     Comparison Operators: <>/!=, <, >, <=, >=.
+
+
       
-    
+                                          Data Manipulation Language
 
+Data Manipulation Language (DML) is a category of SQL commands used to retrieve, insert, update, and delete data within database tables.
+                  
+      INSERT: Adds new records (rows) to a table.
 
+              Syntax
+              INSERT INTO table_name (column1, column2, column3)
+              VALUES (value1, value2, value3);            
+
+      Explaination.
+      INSERT INTO: Tells SQL you want to add data.
+      table_name: Identifies the table receiving the data.
+      column1, column2, column3: Specify which columns will receive values.
+      VALUES: Identifies the data being inserted.
+      value1, value2, value3: The actual data being added.
+
+                  
+                  UPDATE: Modifies existing records in a table.
+                  
+                  DELETE: Removes records from a table.
+                  
