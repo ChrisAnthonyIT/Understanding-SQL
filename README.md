@@ -353,9 +353,11 @@ data within database tables.
 
                                        Bulk Inserts From Another Table
 
-      Definition: A bulk insert from another table allows you to copy multiple records from an existing table into another table           using a single SQL statement.
+      Definition: A bulk insert from another table allows you to copy multiple records from an existing table into
+      another table using a single SQL statement.
 
-      Instead of manually entering values, SQL retrieves the data from the source table and inserts it into the destination table.
+      Instead of manually entering values, SQL can retrieve data from the source table and inserts it into the 
+      destination table. This is performed through INSERT INTO ... SELECT
 
       Basic Syntax
         INSERT INTO destination_table (column1, column2, column3)
@@ -368,8 +370,17 @@ data within database tables.
         FROM: Identifies the table containing the original records.
         source_table: The table you're copying records from.
         
-                  
-                  UPDATE: Modifies existing records in a table.
+  UPDATE: Modifies existing records in a table.
+
+      Basic Syntax                                                 Explanation
+        UPDATE table_name                       UPDATE: Specifies the table containing the records to modify.
+        SET column1 = value1,                   SET: Identifies the columns to update and assigns their new values.
+            column2 = value2
+        WHERE condition;                        WHERE: Specifies which records should be updated.
+        
+     
+
+WHERE: Specifies which records should be updated.
                   
                   DELETE: Removes records from a table.
                   
