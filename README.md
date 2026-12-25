@@ -388,12 +388,12 @@ WHERE: Specifies which records should be updated.
                                                     (You can use AND, OR, or NOT to combine or reverse conditions.)            
 
     WHERE w/Subquery (Scalar Subquery):                                     Explanation                        
-    SELECT: column1, column2                 SELECT column1, column2: Specifies which columns to retrieve in the final results.
-    FROM: table_name                         FROM table_name: Identifies the main table being queried.                        
-    WHERE: column_name operator              WHERE column_name operator: Compares the specified column against the single value                                                     returned by the subquery using a comparison operator (=, >, , >=, <=, <>).
-         (SELECT: column_name                SELECT column_name: Specifies the column or expression from which the subquery                                                         retrieves a single value.
-          FROM: another_table                FROM another_table: Identifies the table being searched by the subquery. This can                                                      also be the same table used in the main query.                            
-          WHERE condition);                  WHERE condition: Filters records within the subquery before its result is returned to                                                  the main query.                                
+    SELECT: column1, column2               SELECT column1, column2: Specifies which columns to retrieve in the final results.
+    FROM: table_name                       FROM table_name: Identifies the main table being queried.                        
+    WHERE: column_name operator            WHERE column_name operator: Compares the specified column against the single value returned by the subquery using a comparison operator (=, >, , >=, <=, <>).
+         (SELECT: column_name              SELECT column_name: Specifies the column or expression from which the subquery retrieves a single value.
+          FROM: another_table              FROM another_table: Identifies the table being searched by the subquery. This can also be the same table used in the main query.                            
+          WHERE condition);                WHERE condition: Filters records within the subquery before its result is returned to the main query.                                
                                                                     
                                                                                                                            
     WHERE W/ an IN Subquery                                                 Explanation  
