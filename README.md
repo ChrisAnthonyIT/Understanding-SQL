@@ -373,14 +373,48 @@ data within database tables.
   UPDATE: Modifies existing records in a table.
 
       Basic Syntax                                                 Explanation
-        UPDATE table_name                       UPDATE: Specifies the table containing the records to modify.
-        SET column1 = value1,                   SET: Identifies the columns to update and assigns their new values.
+        UPDATE: table_name                       UPDATE: Specifies the table containing the records to modify.
+        SET: column1 = value1,                   SET: Identifies the columns to update and assigns their new values.
             column2 = value2
-        WHERE condition;                        WHERE: Specifies which records should be updated.
+        WHERE: condition;                        WHERE: Specifies which records should be updated.
         
-     
+  WHERE: Specifies which records should be updated.
 
-WHERE: Specifies which records should be updated.
-                  
-                  DELETE: Removes records from a table.
+     Basic Syntax:                                            Syntax With Multiple Conditions:      
+      SELECT: column1, column2                                  SELECT: column1, column2              
+      FROM: table_name                                          FROM: table_name                      
+        WHERE: condition;                                         WHERE: condition1                    
+                                                                     AND condition2;                                  
+                                                    (You can use AND, OR, or NOT to combine or reverse conditions.)            
+
+ WHERE w/Subquery (Scalar Subquery):                                     Explanation                        
+   SELECT: column1, column2                 SELECT column1, column2: Specifies which columns to retrieve in the final results.
+   FROM: table_name                         FROM table_name: Identifies the main table being queried.                        
+   WHERE: column_name operator              WHERE column_name operator: Compares the specified column against the single value                                                     returned by the subquery using a comparison operator (=, >, , >=, <=, <>).
+         (SELECT: column_name               SELECT column_name: Specifies the column or expression from which the subquery                                                         retrieves a single value.
+          FROM: another_table               FROM another_table: Identifies the table being searched by the subquery. This can                                                      also be the same table used in the main query.                            
+          WHERE condition);                 WHERE condition: Filters records within the subquery before its result is returned to                                                  the main query.                                
+                                                                    
+                                                                                                                           
+ WHERE W/ an IN Subquery                                                 Explanation  
+    SELECT: column1, column2              SELECT column1, column2: Specifies which columns to retrieve in the final results.
+    FROM: table_name                      FROM table_name: Identifies the main table being queried.
+    WHERE: column_name                    WHERE column_name IN: Checks whether the specified column contains a value matching any            IN                                    value returned by the subquery.
+       (SELECT: column_name               SELECT column_name: Specifies which column the subquery retrieves values from.
+        FROM: another_table               FROM another_table: Identifies the table being searched by the subquery.
+        WHERE condition);                 WHERE condition: Filters the records within the subquery before their values are compared                                                 with the main query.
+       
+
+  WHERE W/an EXISTS Subquery                                             Explanation
+    SELECT: column1, column2              SELECT column1, column2: Specifies which columns to retrieve in the final results.
+    FROM: table_name                      FROM table_name: Identifies the main table being queried.
+    WHERE EXISTS                          EXISTS: Returns TRUE if subquery finds at least one matching row, FALSE if it finds none. 
+          (SELECT: 1                      Specifies the constant number 1. It does not retrieve data from a particular column.
+           FROM: Table2                   FROM table2: Identifies the table being searched.
+           WHERE table2.column_name       WHERE table2.column_name = table1.column_name: Checks for matching records between tables.
+                 =
+                 table1.column_name);
+                                          SELECT 1 does not mean "select one record." It means selecting the constant value 1 for                                              each qualifying row. When used with EXISTS, the actual value is irrelevant because SQL is                                            only checking whether a matching record exists. You could replace SELECT 1 with SELECT *                                             or SELECT customerNumber, and the EXISTS condition would behave the same way
+                 
+  DELETE: Removes records from a table.
                   
