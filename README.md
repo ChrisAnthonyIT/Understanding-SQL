@@ -380,12 +380,13 @@ UPDATE: Modifies existing records in a table.
         
 WHERE: Specifies which records should be updated.
 
-     Basic Syntax:                                            Syntax With Multiple Conditions:      
+     Basic Syntax:                                            Syntax With Multiple Conditions:    
+     
       SELECT: column1, column2                                  SELECT: column1, column2              
       FROM: table_name                                          FROM: table_name                      
         WHERE: condition;                                         WHERE: condition1                    
                                                                      AND condition2;                                  
-                                                    (You can use AND, OR, or NOT to combine or reverse conditions.)            
+                                                (You can use AND, OR, or NOT to combine or reverse conditions.)            
 
     WHERE w/Subquery (Scalar Subquery):                                     Explanation                        
     SELECT: column1, column2               SELECT column1, column2: Specifies which columns to retrieve in the final results.
