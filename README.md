@@ -393,21 +393,23 @@ WHERE: Specifies which records should be updated.
     FROM: table_name                       FROM table_name: Identifies the main table being queried.                        
     WHERE: column_name operator            WHERE column_name operator: Compares the specified column against the single value 
                                            returned by the subquery using a comparison operator (=, >, , >=, <=, <>).
-         (SELECT: column_name              SELECT column_name: Specifies the column or expression from which the subquery retrieves
-                                           a single value.
-          FROM: another_table              FROM another_table: Identifies the table being searched by the subquery. This can also be 
-                                           the same table used in the main query.                            
-          WHERE condition);                WHERE condition: Filters records within the subquery before its result is returned to the
-                                           main query.                                
+         (SELECT: column_name              SELECT column_name: Specifies the column or expression from which the subquery 
+                                           retrieves a single value.
+          FROM: another_table              FROM another_table: Identifies the table being searched by the subquery. This can 
+                                           also be the same table used in the main query.                            
+          WHERE condition);                WHERE condition: Filters records within the subquery before its result is returned 
+                                           to themain query.                                
                                                                     
                                                                                                                            
     WHERE W/ an IN Subquery                                                 Explanation  
     SELECT: column1, column2              SELECT column1, column2: Specifies which columns to retrieve in the final results.
     FROM: table_name                      FROM table_name: Identifies the main table being queried.
-    WHERE: column_name                    WHERE column_name IN: Checks whether the specified column contains a value matching any            IN                                    value returned by the subquery.
+    WHERE: column_name                    WHERE column_name IN: Checks whether the specified column contains a value matching any 
+      IN                                  value returned by the subquery.
        (SELECT: column_name               SELECT column_name: Specifies which column the subquery retrieves values from.
         FROM: another_table               FROM another_table: Identifies the table being searched by the subquery.
-        WHERE condition);                 WHERE condition: Filters the records within the subquery before their values are compared                                                 with the main query.
+        WHERE condition);                 WHERE condition: Filters the records within the subquery before their values are 
+                                          compared with the main query.
        
 
     WHERE W/an EXISTS Subquery                                             Explanation
@@ -419,7 +421,10 @@ WHERE: Specifies which records should be updated.
            WHERE table2.column_name       WHERE table2.column_name = table1.column_name: Checks for matching records between tables.
                  =
                  table1.column_name);
-                                          SELECT 1 does not mean "select one record." It means selecting the constant value 1 for                                              each qualifying row. When used with EXISTS, the actual value is irrelevant because SQL is                                            only checking whether a matching record exists. You could replace SELECT 1 with SELECT *                                             or SELECT customerNumber, and the EXISTS condition would behave the same way
+                                          SELECT 1 does not mean "select one record." It means selecting the constant value 1 for
+                                          each qualifying row. When used with EXISTS, the actual value is irrelevant because SQL is
+                                          only checking whether a matching record exists. You could replace SELECT 1 with SELECT *
+                                          or SELECT customerNumber, and the EXISTS condition would behave the same way
 
                  
                  
