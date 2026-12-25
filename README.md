@@ -359,16 +359,15 @@ data within database tables.
       Instead of manually entering values, SQL can retrieve data from the source table and inserts it into the 
       destination table. This is performed through INSERT INTO ... SELECT
 
-      Basic Syntax
-        INSERT INTO destination_table (column1, column2, column3)
-        SELECT column1, column2, column3
-        FROM source_table;
-      Explanation
-        INSERT INTO: Identifies the table receiving the records.
-        destination_table: The table where the records will be added.
-        SELECT: Retrieves the data you want to copy.
-        FROM: Identifies the table containing the original records.
-        source_table: The table you're copying records from.
+      Basic Syntax                                                                         Explanation
+        INSERT INTO destination_table (column1, column2, column3)          INSERT INTO: Identifies the table receiving the records.
+                                                                           destination_table: The table where the records will be
+                                                                           added.   
+        SELECT column1, column2, column3                                   SELECT: Retrieves the data you want to copy.
+        FROM source_table;                                                 FROM: Identifies the table containing the original
+                                                                           records.
+                                                                           source_table: The table you're copying records from
+    
         
 UPDATE: Modifies existing records in a table.
 
@@ -380,7 +379,7 @@ UPDATE: Modifies existing records in a table.
         
 WHERE: Specifies which records should be updated.
 
-     Basic Syntax:                                            Syntax With Multiple Conditions:    
+     Basic Syntax:                                          Syntax With Multiple Conditions:    
      
       SELECT: column1, column2                                  SELECT: column1, column2              
       FROM: table_name                                          FROM: table_name                      
