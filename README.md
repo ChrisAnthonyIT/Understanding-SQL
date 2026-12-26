@@ -337,6 +337,9 @@ Data Manipulation Language (DML): is a category of SQL commands used to retrieve
 data within database tables.
 
                                         Data Manipulation Language.
+
+Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
+data within database tables.
                                         
   INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal '', NULL provides missing value.
 
@@ -427,5 +430,38 @@ WHERE: Specifies which records should be updated.
 
                  
                  
-  DELETE: Removes records from a table.
+  DELETE: Permanently removes all or selected records matching the criteria given in where clause from a table.
                   
+    Basic Syntax                                                            Explanation
+
+    DELETE FROM [table_name]                                  DELETE FROM: Specifies the table from which records will be deleted.
+    WHERE [column_name] [comparison_operator] [value];        WHERE: Specifies the condition that determines which rows will be 
+                                                              deleted.
+                                                              Comparison Operator: Defines how the column value is evaluated against
+                                                              the specified value.
+    
+    DELETE W/O WHERE CLAUSE                                   Omitting the WHERE clause deletes all rows from the specified table
+                                                              while preserving its structure.
+    DELETE FROM [TABLE_NAME]                                  DELETE FROM: Specifies the table from which records will be deleted.
+
+    * TRUNCATE can also be used to delete all rows from a database But TRUNCATE is a Data Definition Language and does not work
+    with operators.
+
+                                          Transaction Control Language
+
+    Transaction Control Language (TCL) is a category of SQL commands used to manage database transactions, ensuring data integrity
+    and controlling whether changes are permanently saved or reversed.
+
+    Main TCL Commands
+
+    COMMIT: Permanently saves changes made during the current transaction.
+
+    ROLLBACK: Reverses changes made during the current transaction that have not been committed.
+
+    SAVEPOINT: Establishes a point within a transaction to which changes can be partially rolled back.
+
+    ROLLBACK TO SAVEPOINT: Reverses changes made after a specified savepoint without reversing the entire transaction.
+
+    SET TRANSACTION: Configures transaction properties, such as the isolation level.
+    
+    
