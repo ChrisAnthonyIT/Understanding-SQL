@@ -259,7 +259,7 @@ Data integrity constraints, including domain constraints, ensure the accuracy an
     
                                               SQL Sub-Languages 
                                               
-Data Query Language (DQL): Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT: A SQL statement used to retrieve specific data, values, or calculated results from a database.
+Data Query Language (DQL): Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT, a SQL statement used to retrieve specific data, values, or calculated results from a database.
             
             SELECT statement Syntax
             
@@ -332,7 +332,7 @@ Data Query Language (DQL): Retrieves and displays data from a database without m
     Comparison Operators: <>/!=, <, >, <=, >=.
 
 
-                                      Data Manipulation Language.
+Data Manipulation Language.
 
 
     Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
@@ -444,9 +444,7 @@ WHERE: Specifies which records should be updated.
     * TRUNCATE can also be used to delete all rows from a database But TRUNCATE is a Data Definition Language and does not work
     with operators.
 
-
-
-                                      Transaction Control Language.
+Transaction Control Language.
 
     Transaction Control Language (TCL) is a category of SQL commands used to manage database transactions, ensuring data integrity
     and controlling whether changes are permanently saved or reversed.
