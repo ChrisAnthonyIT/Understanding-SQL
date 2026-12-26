@@ -333,8 +333,6 @@ Data Query Language (DQL): Retrieves and displays data from a database without m
 
                                        
                                         
-Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
-data within database tables.
 
                                         Data Manipulation Language.
 
@@ -446,6 +444,8 @@ WHERE: Specifies which records should be updated.
 
     * TRUNCATE can also be used to delete all rows from a database But TRUNCATE is a Data Definition Language and does not work
     with operators.
+
+
 
                                           Transaction Control Language
 
