@@ -634,6 +634,7 @@ Grant
 
                                                     
 Revoke
+       
        Basic Syntax                                         Explanantion
          REVOKE privilege_type                 REVOKE: Removes database privileges.
                                                      privilege_type: Specifies the permission being revoked.
