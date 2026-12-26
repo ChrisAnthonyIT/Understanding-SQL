@@ -715,8 +715,8 @@ Data Definition Language
       databases, tables, indexes, views, triggers, stored procedures, and functions.. Its primary commands include CREATE, ALTER, 
       DROP, TRUNCATE, and RENAME.Since we've already covered CREATE USER in the Account Management section, we'll exclude it here 
       and focus on database structures.
-      
-CREATE DATABASE
+
+CREATE DATABASE.
 
       CREATE DATABASE creates a new database that can contain tables, views, procedures, and other database objects.
 
