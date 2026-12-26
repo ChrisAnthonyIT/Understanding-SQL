@@ -332,7 +332,7 @@ Data Query Language (DQL): Retrieves and displays data from a database without m
     Comparison Operators: <>/!=, <, >, <=, >=.
 
 
-                                        Data Manipulation Language.
+                                        
 
                                         
     Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
