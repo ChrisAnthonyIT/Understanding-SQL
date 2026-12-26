@@ -255,7 +255,10 @@ Pushdown: Moving that filtering operation closer to where the data is retrieved.
 
    
     
-Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints.
+Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints. The syntax below uses these conventions:
+[ ] indicates an optional component.
+... indicates that additional definitions or options may be included.
+Placeholder names such as table_name and column_name must be replaced with actual identifiers.
     
                                               SQL Sub-Languages 
                                               
@@ -687,11 +690,39 @@ Alter User
                                                           'hostname': Specifies the host from which the user connects.
             IDENTIFIED BY 'new_password';                 IDENTIFIED BY: Specifies the new password for the account.
                                                           'new_password': Represents the new password assigned to the user.
+
+          Lock a User Account
+            ALTER USER 'username'@'hostname'
+            ACCOUNT LOCK;                                 Prevents the user from accessing the database through that account.
+
+          Unlock a User Account
+            ALTER USER 'username'@'hostname'
+            ACCOUNT UNLOCK;                               Restores the account's ability to authenticate.
+
+          Require a Password Change
+            ALTER USER 'username'@'hostname'
+            PASSWORD EXPIRE;                              Marks the user's password as expired, requiring a password change.
                                                           
         
 Data Definition Language
 
-      Data Definition Language (DDL) is a category of SQL commands used to create, modify, and delete database structures, including 
-    databases, tables, indexes, and other database objects.
-      DDL command statements are CREATE, ALTER, DROP, TRUNCATE and RENAME.
+        Data Definition Language (DDL) is a category of SQL commands used to define and manage database structures, including 
+      databases, tables, indexes, views, triggers, stored procedures, and functions.. Its primary commands include CREATE, ALTER, 
+      DROP, TRUNCATE, and RENAME.Since we've already covered CREATE USER in the Account Management section, we'll exclude it here 
+      and focus on database structures.
+      
+CREATE DATABASE
+      Creates a new database that can contain tables, views, procedures, and other database objects.
+
+      Basic Syntax                                                       Explanation
+        CREATE DATABASE database_name;                    CREATE DATABASE: Creates a new database.
+                                                          database_name: Specifies the name of the database.must be replaced with 
+                                                          actual identifiers.
+                                                        
+      Full syntax                                                         Explanation
+        CREATE DATABASE [IF NOT EXISTS] database_name     CREATE DATABASE: Creates a new database.
+                                                          IF NOT EXISTS: Prevents an error if the database already exists.
+                                                          database_name: Specifies the name of the database
+        [DEFAULT CHARACTER SET character_set_name]
+        [DEFAULT COLLATE collation_name];
     
