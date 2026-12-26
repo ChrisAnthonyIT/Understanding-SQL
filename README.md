@@ -610,7 +610,9 @@ Data Control Language
         Data Control Language is a category of SQL commands used to manage database security by granting and revoking user 
       permissions to access and manipulate database objects.
 
+
 Grant 
+     
       Basic Syntax                                          Explanation
         GRANT privilege_type                  GRANT: Assigns database privileges.
                                                     privilege_type: Specifies the permission being granted.
