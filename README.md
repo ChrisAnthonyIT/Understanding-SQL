@@ -252,7 +252,6 @@ Predicate Pushdown: is a query optimization technique that allows a database to 
 Predicate: A condition used to filter data, such as WHERE amount > 1000.
 
 Pushdown: Moving that filtering operation closer to where the data is retrieved.
-
    
     
 Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints. 
@@ -630,16 +629,47 @@ Grant
         TO 'username'@'host';                 TO: Identifies the recipient of the privileges.
                                                     username: Specifies the database user.
                                                     host: Specifies the host from which the user connects.
-    
-      Privilege Levels                                      Explanation
-      Global             permissions across the entire MySQL server, potentially affecting all databases and their objects.
-      Database           permissions within a specific database, applying to its tables and other supported database objects.
-      Table              permissions for a specific table, allowing authorized operations such as SELECT, INSERT, UPDATE, and DELETE.
-      Column             permissions for specific columns within a table, restricting which columns a user can access or modify.
-      Stored Routine     permissions to execute, modify, or manage stored procedures and functions within a database.
-      Proxy.             Allow one MySQL user account to act on behalf of another account, using the privileges associated with the 
-                         proxied account
+      
+      Privilege_Types: SELECT, INSERT, UPDATE, DELETE, ALL[PRIVILEDGES], USAGE.
+          
+      Privilege Levels                                     Explanation
+      Global (*_*)            permissions across the entire MySQL server, potentially affecting all databases and their objects.
+          EX. GRANT <privilege>
+              ON *_*           
+              TO 'user'@'hosts';
+              
+      Database (mydb.*)       permissions within a specific database, applying to its tables and other supported database objects. 
+          EX. GRANT <privilege>
+              ON mydb.*
+              TO 'user'@'hosts';
 
+      Table (mydb.tbl)        permissions for a specific table, allowing authorized operations such as SELECT, INSERT, UPDATE, and 
+                              DELETE.
+          EX. GRANT <privilege>
+              ON mydb.tbl
+              TO 'user'@'hosts';
+                              
+      Column:                 permissions for specific columns within a table, restricting which columns a user can access or modify.
+          EX. GRANT SELECT (Column1,column2)
+              UPDATE (column2)
+              ON mydb.tbl
+              TO 'user'@'host';
+                              
+      Stored Procedure:       permissions to execute, modify, or manage stored procedures and functions within a database.
+          EX. GRANT EXECUTE
+              ON PROCEUDRE mydb.proc_name
+              TO 'user'@'host';
+              
+      Stored Function:        permissions to invoke/execute the function.
+          EX. GRANT EXECUTE
+              ON FUNCTION mydb.func_name
+              TO 'user'@''host';
+
+      Proxy.                  Allow one MySQL user account to act on behalf of another account, using the privileges associated with 
+                              the proxied account
+          EX. GRANT PROXY  
+              ON 'proxied'@'host'
+              TO 'proxy'@'host';
                                                     
 Revoke
        
@@ -729,6 +759,45 @@ CREATE DATABASE.
         CREATE DATABASE [IF NOT EXISTS] database_name     CREATE DATABASE: Creates a new database.
                                                           IF NOT EXISTS: Prevents an error if the database already exists.
                                                           database_name: Specifies the name of the database
-        [DEFAULT CHARACTER SET character_set_name]
-        [DEFAULT COLLATE collation_name];
+        [DEFAULT CHARACTER SET character_set_name]        CHARACTER SET: Defines the character encoding used by default.
+        [DEFAULT COLLATE collation_name];                 COLLATE: Defines the default rules for comparing and sorting character 
+                                                          data.
+
+CREATE TABLE
+
+          Definition: Creates a new table within a database, defining its columns, data types, constraints, and optional storage 
+        properties.
+
+     Basic Syntax                                                      Explanation
+          CREATE TABLE table_name                    CREATE TABLE: Creates a new table.
+                                                     table_name: Specifies the table's name.
+            (column1 datatype,                       column (x3): Defines a column within the table.      
+                                                     datatype (x3): Specifies the type of data the column stores.
+             column2 datatype, column3 datatype);
+        
+     Full Syntax                                                        Explanation
+        CREATE TABLE [IF NOT EXISTS] table_name           CREATE TABLE: Creates a new table.
+                                                          IF NOT EXISTS: Prevents an error if the table already exists.
+                                                          table_name: Specifies the table's name.
+         (column1 datatype [NOT NULL] [DEFAULT value],    column: Defines a column within the table.
+                                                          datatype: Specifies the type of data the column stores.
+                                                          NOT NULL: Prevents the column from containing NULL values.
+                                                          DEFAULT: Assigns a default value when none is provided.
+          column2 datatype [UNIQUE],                      ...... UNIQUE: Prevents duplicate values in the specified column.
+          column3 datatype,                               ......
+         [PRIMARY KEY (column1)],                         PRIMARY KEY: Uniquely identifies each row.
+         [FOREIGN KEY (column3)                           FOREIGN KEY: Establishes a relationship with another table.
+          REFERENCES referenced_table(column_name)])      REFERENCES: Identifies the referenced table and column.
+         [ENGINE = engine_name];                          ENGINE: Specifies the table's storage engine.
+
+      EX.This statement creates a junction table, Its purpose is to establish a many-to-many relationship between students & courses.
     
+      CREATE TABLE Student_Course                           Creates a table named Student_Course.           
+      (S_ID INT NOT NULL, C_ID INT NOT NULL,            	  Creates an integer column for the student/course ID. It cannot be empty.
+      PRIMARY KEY (S_ID, C_ID),                             Creates a composite primary key using both columns.
+      FOREIGN KEY (S_ID) ,                                  Identifies S_ID as a foreign key. 
+                 REFERENCES Students (Student_ID)           Connects S_ID to Student_ID in the students table.           
+      FOREIGN KEY (C_ID)                                    Identifies C_ID as a foreign key.
+                 REFERENCES Course (Course_ID)              Connects C_ID to Course_ID in the Course table.
+      Engine = InnoDB);                                     Default engine; supports transactions, foreign keys, and row-level 
+                                                            locking.                                       
