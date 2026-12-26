@@ -645,6 +645,10 @@ Revoke
                                                      username: Specifies the database user
                                                      host: Specifies the user's connection host.
 
+Account Management Statements
+
+  Account Management Statements CREATE USER, ALTER USER, DROP USER are part of Database Administration Statements.
+  
 Create User
 
       The CREATE USER statement creates a new database user account, allowing authentication credentials and account settings to be
@@ -671,9 +675,22 @@ Drop User
                                                              username: Identifies the user account to be removed.
                                                              host: Specifies the host associated with the user account
          
-          Distinctions
-          DROP USER: Permanently removes a database user account and its privileges.
-          REVOKE: Removes specific privileges without deleting the user account.
-          ALTER USER: Modifies an existing user's account settings.
+Alter User
 
+         The ALTER USER statement Modifies an existing user's account settings,including its password, authentication settings, and  
+        account status.
+
+          Basic Syntax                                                         Explanation
+            ALTER USER 'username'@'hostname'              ALTER USER: Specifies the existing user account to modify.
+                                                          'username': Identifies the user account.
+                                                          'hostname': Specifies the host from which the user connects.
+            IDENTIFIED BY 'new_password';                 IDENTIFIED BY: Specifies the new password for the account.
+                                                          'new_password': Represents the new password assigned to the user.
+                                                          
         
+Data Definition Language
+
+      Data Definition Language (DDL) is a category of SQL commands used to create, modify, and delete database structures, including 
+    databases, tables, indexes, and other database objects.
+      DDL command statements are CREATE, ALTER, DROP, TRUNCATE and RENAME.
+    
