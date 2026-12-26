@@ -746,7 +746,7 @@ Data Definition Language
       DROP, TRUNCATE, and RENAME.Since we've already covered CREATE USER in the Account Management section, we'll exclude it here 
       and focus on database structures.
 
-CREATE DATABASE.
+Create Database.
 
       CREATE DATABASE creates a new database that can contain tables, views, procedures, and other database objects.
 
@@ -763,7 +763,7 @@ CREATE DATABASE.
         [DEFAULT COLLATE collation_name];                 COLLATE: Defines the default rules for comparing and sorting character 
                                                           data.
 
-CREATE TABLE
+Create Table.
 
           Definition: Creates a new table within a database, defining its columns, data types, constraints, and optional storage 
         properties.
@@ -790,7 +790,7 @@ CREATE TABLE
           REFERENCES referenced_table(column_name)])      REFERENCES: Identifies the referenced table and column.
          [ENGINE = engine_name];                          ENGINE: Specifies the table's storage engine.
 
-      EX.This statement creates a junction table, Its purpose is to establish a many-to-many relationship between students & courses.
+    EX.This statement creates a junction table, Its purpose is to establish a many-to-many relationship between students & courses.
     
       CREATE TABLE Student_Course                           Creates a table named Student_Course.           
       (S_ID INT NOT NULL, C_ID INT NOT NULL,            	  Creates an integer column for the student/course ID. It cannot be empty.
