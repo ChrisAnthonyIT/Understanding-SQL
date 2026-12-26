@@ -717,7 +717,8 @@ Data Definition Language
       and focus on database structures.
       
 CREATE DATABASE
-      Creates a new database that can contain tables, views, procedures, and other database objects.
+
+      CREATE DATABASE creates a new database that can contain tables, views, procedures, and other database objects.
 
       Basic Syntax                                                       Explanation
         CREATE DATABASE database_name;                    CREATE DATABASE: Creates a new database.
