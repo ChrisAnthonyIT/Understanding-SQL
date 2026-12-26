@@ -332,9 +332,9 @@ Data Query Language (DQL): Retrieves and displays data from a database without m
     Comparison Operators: <>/!=, <, >, <=, >=.
 
 
-                                        
+                                      Data Manipulation Language.
 
-                                        
+
     Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
     data within database tables.
                                         
@@ -446,7 +446,7 @@ WHERE: Specifies which records should be updated.
 
 
 
-Transaction Control Language.
+                                      Transaction Control Language.
 
     Transaction Control Language (TCL) is a category of SQL commands used to manage database transactions, ensuring data integrity
     and controlling whether changes are permanently saved or reversed.
