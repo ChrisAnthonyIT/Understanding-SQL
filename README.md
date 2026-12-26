@@ -647,7 +647,8 @@ Revoke
 
 Account Management Statements
 
-  Account Management Statements CREATE USER, ALTER USER, DROP USER are part of Database Administration Statements.
+          Account Management Statements are a category of Database Administration Statements used to create, modify, and remove 
+        database user accounts through commands such as CREATE USER, ALTER USER, and DROP USER.
   
 Create User
 
