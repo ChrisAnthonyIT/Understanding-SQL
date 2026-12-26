@@ -451,6 +451,8 @@ Transaction Control Language.
 
     Main TCL Commands
 
+    SET TRANSACTION: Configures transaction properties, such as the isolation level.
+    
     COMMIT: Permanently saves changes made during the current transaction.
 
     ROLLBACK: Reverses changes made during the current transaction that have not been committed.
@@ -459,6 +461,216 @@ Transaction Control Language.
 
     ROLLBACK TO SAVEPOINT: Reverses changes made after a specified savepoint without reversing the entire transaction.
 
-    SET TRANSACTION: Configures transaction properties, such as the isolation level.
+START TRANSACTION.
+
+    Basic Syntax                                                            Explanation
+    START TRANSACTION;                                      START TRANSACTION: Begins a new transaction.
+
+    Alternative
+    BEGIN [WORK];                                           BEGIN: Alternative statement for starting a transaction
+                                                                  WORK: Optional keyword used with BEGIN
     
+    Full Syntax
+    START TRANSACTION                                       START TRANSACTION: Begins a new transaction.
+    [WITH CONSISTENT SNAPSHOT | READ WRITE | READ ONLY];    WITH CONSISTENT SNAPSHOT: Establishes a consistent view of data for
+                                                                supported InnoDB transactions.
+                                                            READ WRITE: Allows the transaction to read and modify data.
+                                                            READ ONLY: Restricts modifications to ordinary database tables.
+                                                           
     
+COMMIT.
+
+    Basic Syntax                                                   Explanation
+    COMMIT;                               Permanently saves all changes made during the current transaction
+                                          making those modifications available to other database sessions.
+    
+    Full Syntax
+    COMMIT [WORK]                         COMMIT: Permanently saves the current transaction.
+                                                  [WORK]: Optional keyword that does not change the operation.
+    [AND [NO] CHAIN]                      [AND CHAIN]: Commits the current transaction and immediately begins another transaction.
+                                                  [AND NO CHAIN]: Commits without automatically starting another transaction.
+    [[NO] RELEASE];                       [RELEASE]: Ends the current client connection after committing.
+                                                  [NO RELEASE]: Keeps the connection open after committing.
+                                                  
+ROLLBACK.                                 
+
+    Basic Syntax                                                  Explanation 
+    ROLLBACK;                             Reverses changes made during the current transaction that have not been committed,
+                                          restoring the affected data to its previous committed state.
+
+    Full Syntax
+    ROLLBACK [WORK]                       ROLLBACK: Reverses uncommitted modifications. [WORK]: Optional keyword.
+    [AND [NO] CHAIN]                      [AND CHAIN]: Rolls back the current transaction and immediately begins another.
+                                                [AND NO CHAIN]: Rolls back without automatically beginning another transaction.
+    [[NO] RELEASE];                       [RELEASE]: Ends the client connection after rolling back.
+                                                [NO RELEASE]: Keeps the connection open.
+
+SAVEPOINT.
+
+    Basic Syntax                                                 Explanation
+    SAVEPOINT [savepoint_name];          Establishes a named point within an active transaction, allowing subsequent modifications
+                                         to be reversed without rolling back the entire transaction.
+                                         [savepoint_name]: Identifies the savepoint for later reference.
+    Example
+    START TRANSACTION;
+
+    UPDATE Employees                     
+    SET Salary = 60000                   Updates the employee's salary.
+    WHERE Employee_ID = 105;
+
+    SAVEPOINT Salary_Update;             Creates a savepoint.
+
+    UPDATE Employees                     
+    SET Department = 'IT'                Updates the employee's department.
+    WHERE Employee_ID = 105;
+    
+ROLLBACK TO SAVEPOINT.
+
+    Basic Syntax                                                          Explanation
+    ROLLBACK TO SAVEPOINT [savepoint_name];            Reverses modifications made after a specified savepoint without terminating
+                                                       the current transaction or reversing changes made before that savepoint.
+                                                       [savepoint_name]: Identifies the savepoint for later reference.
+
+    Full Syntax
+    ROLLBACK [WORK] TO [SAVEPOINT] [savepoint_name];   ROLLBACK: Reverses uncommitted modifications.
+                                                       [WORK] means you can include or omit the word WORK.
+                                                       TO: Specifies that the rollback should return to a particular savepoint.
+                                                       [SAVEPOINT] means you can include or omit the word SAVEPOINT.
+                                                       savepoint_name: Required user-defined identifier specifying an existing
+                                                       savepoint.
+RELEASE SAVEPOINT.
+
+    Basic Syntax                                                            Explanation                                    
+    RELEASE SAVEPOINT [savepoint_name];                Removes a previously established savepoint from the current transaction
+                                                       without committing or reversing any modifications.
+                                                       savepoint_name: Required user-defined identifier specifying an existing
+                                                       savepoint 
+    Example.
+    START TRANSACTION;
+    UPDATE Employees                                   
+    SET Salary = 60000                                 Updates the employee's salary.
+    WHERE Employee_ID = 105;
+    
+    SAVEPOINT Salary_Update;                           Creates a savepoint.
+            
+    RELEASE SAVEPOINT Salary_Update;                   Removes the savepoint and permanently saves the salary modification.
+    COMMIT;                                            Permanently saves the salary modification.
+
+SET TRANSACTION.
+
+    Basic Syntax                                                      Explanantion
+    SET TRANSACTION;                            SET TRANSACTION Configures transaction properties, including isolation levels and 
+                                                access modes, to control how transactions interact with database data.
+
+    Full Syntax                                                       Explanantion
+    SET [GLOBAL | SESSION] TRANSACTION          SET TRANSACTION Configures transaction properties, including isolation levels and 
+                                                access modes, to control how transactions interact with database data.             
+                                                [GLOBAL]: Applies the settings to subsequent database sessions.
+                                                [SESSION]: Applies the settings to subsequent transactions within the current session
+    {
+        ISOLATION LEVEL
+    {
+          READ UNCOMMITTED |                    READ UNCOMMITTED: Allows transactions to read changes that other transactions have
+                                                not committed.
+          READ COMMITTED |                      READ COMMITTED: Allows transactions to read committed data.
+          REPEATABLE READ |                     REPEATABLE READ: Maintains consistent results for repeated nonlocking reads within
+                                                the same transaction.
+          SERIALIZABLE                          SERIALIZABLE: Provides the strictest isolation level by imposing additional 
+                                                restrictions on concurrent transactions.
+    }
+    |
+        READ WRITE |                            READ WRITE: Permits reading and modifying data.
+        READ ONLY                               READ ONLY: Restricts modifications to ordinary database tables.
+    };
+
+SET AUTOCOMMIT
+
+    Basic Syntax                                                  Explanation  
+    SET autocommit = {0 | 1};               The SET autocommit statement controls whether SQL transactions are automatically
+                                            committed or require manual confirmation using the COMMIT command.
+   
+                                            SET: Assigns a value to a system variable.
+                                            autocommit: Controls automatic transaction commits.
+                                            0: Disables automatic commits, requiring COMMIT to save changes permanently.
+                                            1: Enables automatic commits, saving each successful statement automatically.
+     Example.
+     SET autocommit = 0;                    0: Disables automatic commits, requiring COMMIT to save changes permanently.
+
+     UPDATE Employees
+     SET Salary = 70000                     Updates Employee Salary
+     WHERE Employee_ID = 105;
+
+     COMMIT;                                Permanently saves the salary modification.
+
+     SET autocommit = 1;                    1: Enables automatic commits, saving each successful statement automatically. 
+
+
+Data Control Language
+
+        Data Control Language is a category of SQL commands used to manage database security by granting and revoking user 
+      permissions to access and manipulate database objects.
+
+Grant 
+      Basic Syntax                                          Explanation
+        GRANT privilege_type                  GRANT: Assigns database privileges.
+                                                    privilege_type: Specifies the permission being granted.
+        ON database_name.table_name           ON: Identifies the database object receiving the permission.
+                                                    database_name: Specifies the database containing the object.
+                                                    table_name: Identifies the table.
+        TO 'username'@'host';                 TO: Identifies the recipient of the privileges.
+                                                    username: Specifies the database user.
+                                                    host: Specifies the host from which the user connects.
+    
+      Privilege Levels                                      Explanation
+      Global             permissions across the entire MySQL server, potentially affecting all databases and their objects.
+      Database           permissions within a specific database, applying to its tables and other supported database objects.
+      Table              permissions for a specific table, allowing authorized operations such as SELECT, INSERT, UPDATE, and DELETE.
+      Column             permissions for specific columns within a table, restricting which columns a user can access or modify.
+      Stored Routine     permissions to execute, modify, or manage stored procedures and functions within a database.
+      Proxy.             Allow one MySQL user account to act on behalf of another account, using the privileges associated with the 
+                         proxied account
+
+                                                    
+Revoke
+       Basic Syntax                                         Explanantion
+         REVOKE privilege_type                 REVOKE: Removes database privileges.
+                                                     privilege_type: Specifies the permission being revoked.
+         ON database_name.table_name           ON: Identifies the database object affected.
+                                                     database_name: Specifies the database.
+                                                     table_name: Identifies the table.
+         FROM 'username'@'host';               FROM: Identifies the user or role losing the privileges.
+                                                     username: Specifies the database user
+                                                     host: Specifies the user's connection host.
+
+Create User
+
+      The CREATE USER statement creates a new database user account, allowing authentication credentials and account settings to be
+    established
+
+       Basic Syntax                                                                Explanation
+         CREATE USER [IF NOT EXISTS] 'username'@'host'      The CREATE USER statement creates a new database user account
+                                                            IF NOT EXISTS: Optional clause that prevents an error if the specified 
+                                                            account already exists, producing a warning instead.
+                                                                username: Specifies the name of the new user account.
+                                                            @'host': Specifies the host from which the user is permitted to connect.
+         IDENTIFIED BY 'password';                          IDENTIFIED BY: Specifies the authentication password for the account.
+                                                                password: Defines the password assigned to the user.
+
+Drop User
+
+        The DROP USER statement permanently removes an existing database user account and its associated privileges from the MySQL
+      server.
+
+          Basic Syntax                                                              Explanation
+            DROP USER [IF EXISTS] 'username'@'host';         DROP USER: Removes the specified database user account.
+                                                                  IF EXISTS: Optional clause that prevents an error if the specified 
+                                                                  user account does not exist.
+                                                             username: Identifies the user account to be removed.
+                                                             host: Specifies the host associated with the user account
+         
+          Distinctions
+          DROP USER: Permanently removes a database user account and its privileges.
+          REVOKE: Removes specific privileges without deleting the user account.
+          ALTER USER: Modifies an existing user's account settings.
+
+        
