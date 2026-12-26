@@ -333,12 +333,12 @@ Data Query Language (DQL): Retrieves and displays data from a database without m
 
 
                                         Data Manipulation Language.
-                                      
 
-Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
-data within database tables.
                                         
-  INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal '', NULL provides missing value.
+    Data Manipulation Language (DML): is a category of SQL commands used to retrieve, insert, update, and delete 
+    data within database tables.
+                                        
+    INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal '', NULL provides missing value.
 
               Syntax                                                      Bulk Records Insert
       INSERT INTO table_name                             INSERT INTO table_name (column1, column2, column3)       
