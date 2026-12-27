@@ -618,7 +618,7 @@ Data Control Language
       permissions to access and manipulate database objects.
 
 
-Grant 
+GRANT 
      
       Basic Syntax                                          Explanation
         GRANT privilege_type                  GRANT: Assigns database privileges.
@@ -671,7 +671,7 @@ Grant
               ON 'proxied'@'host'
               TO 'proxy'@'host';
                                                     
-Revoke
+REVOKE
        
        Basic Syntax                                         Explanantion
          REVOKE privilege_type                 REVOKE: Removes database privileges.
@@ -688,7 +688,7 @@ Account Management Statements
           Account Management Statements are a category of Database Administration Statements used to create, modify, and remove 
         database user accounts through commands such as CREATE USER, ALTER USER, and DROP USER.
   
-Create User
+CREATE USER
 
       The CREATE USER statement creates a new database user account, allowing authentication credentials and account settings to be
     established
@@ -702,7 +702,7 @@ Create User
          IDENTIFIED BY 'password';                          IDENTIFIED BY: Specifies the authentication password for the account.
                                                                 password: Defines the password assigned to the user.
 
-Drop User
+DROP USER
 
         The DROP USER statement permanently removes an existing database user account and its associated privileges from the MySQL
       server.
@@ -714,7 +714,7 @@ Drop User
                                                              username: Identifies the user account to be removed.
                                                              host: Specifies the host associated with the user account
          
-Alter User
+ALTER USER
 
          The ALTER USER statement Modifies an existing user's account settings,including its password, authentication settings, and  
         account status.
@@ -746,7 +746,7 @@ Data Definition Language
       DROP, TRUNCATE, and RENAME.Since we've already covered CREATE USER in the Account Management section, we'll exclude it here 
       and focus on database structures.
 
-Create Database.
+CREATE DATABASE.
 
       CREATE DATABASE creates a new database that can contain tables, views, procedures, and other database objects.
 
@@ -763,9 +763,9 @@ Create Database.
         [DEFAULT COLLATE collation_name];                 COLLATE: Defines the default rules for comparing and sorting character 
                                                           data.
 
-Create Table.
+CREATE TABLE.
 
-          Definition: Creates a new table within a database, defining its columns, data types, constraints, and optional storage 
+          CREATE TABLE creates a new table within a database, defining its columns, data types, constraints, and optional storage 
         properties.
 
      Basic Syntax                                                      Explanation
@@ -801,3 +801,159 @@ Create Table.
                  REFERENCES Course (Course_ID)              Connects C_ID to Course_ID in the Course table.
       Engine = InnoDB);                                     Default engine; supports transactions, foreign keys, and row-level 
                                                             locking.                                       
+CREATE INDEX
+
+      Create Index creates an index on one or more table columns to improve data retrieval performance. An INDEX is a seperate, 
+    sorted data structure built from one or more columns of a table so the database can locate matching rows without scanning every 
+    row in a table.
+
+    Basic Syntax                                                        Explanation
+    CREATE INDEX index_name                          CREATE INDEX: Creates a new index.
+                                                     index_name: Specifies the index name.
+    ON table_name (column_name);                     ON: Identifies the table receiving the index.
+                                                     table_name: Specifies the existing table.
+                                                     column_name: Identify the column included in the index.
+
+    Full Syntax                                                 Explanantion
+    CREATE [UNIQUE] INDEX index_name                 CREATE INDEX: Creates a new index.
+                                                     UNIQUE: Prevents duplicate combinations of indexed values.
+                                                     index_name: Specifies the index name.
+    ON table_name (column1, column2, ...);           ON: Identifies the table receiving the index.
+                                                     table_name: Specifies the existing table
+                                                     column1, column2: Identify the columns included in the index.
+
+CREATE VIEW
+
+       CREATE VIEW creates a virtual table based on the results of a SQL query.
+
+   Basic Syntax                                                             Explanation
+    CREATE VIEW view_name                          CREATE VIEW: Creates a new view.
+                                                   view_name: Specifies the view name.
+       AS                                          AS: Introduces the query defining the view.
+    SELECT column1, column2                        SELECT: Specifies the data returned by the view.
+    FROM table_name;                               FROM: Identifies the source table.
+
+
+   Full Syntax                                                              Explanation
+     CREATE [OR REPLACE] VIEW view_name            CREATE VIEW: Creates a new view.
+                                                   view_name: Specifies the view name.  
+        AS                                         AS: Introduces the query defining the view
+     SELECT column1, column2, ...                  SELECT: Specifies the data returned by the view.
+     FROM table_name                               FROM: Identifies the source table.
+     [WHERE condition]                             WHERE: Optionally filters the returned rows.
+     [WITH CHECK OPTION];                          WITH CHECK OPTION: Restricts modifications through an updatable view to rows 
+                                                   satisfying its conditions.
+
+CREATE TRIGGER
+
+          CREATE TRIGGER creates a database trigger that automatically executes when a specified event occurs on a table.
+
+    Basic Syntax                                                             Explanation 
+      CREATE TRIGGER trigger_name                      CREATE TRIGGER: Creates a new trigger.
+                                                       trigger_name: Specifies the trigger name.
+      BEFORE INSERT                                    BEFORE: Executes the trigger before the event.
+                                                       INSERT: Activates the trigger when rows are inserted.
+          ON table_name                                ON: Identifies the table associated with the trigger.
+      FOR EACH ROW                                     FOR EACH ROW: Executes the trigger separately for each affected row.
+      SET NEW.column_name = value;                     SET: assigns or changes a value.
+                                                       NEW.column_name refers to the new row's column value.
+                                                       value: specifies the value to assign.
+
+    Full Syntax                                                              Explanation
+      CREATE TRIGGER trigger_name                      CREATE TRIGGER: Creates a new trigger.
+                                                       trigger_name: Specifies the trigger name. 
+      {BEFORE | AFTER} {INSERT | UPDATE | DELETE}      BEFORE: Executes the trigger before the event.
+                                                       AFTER: Executes the trigger after the event.
+                                                       INSERT: Activates the trigger when rows are inserted.
+                                                       UPDATE: Activates the trigger when rows are updated.
+                                                       DELETE: Activates the trigger when rows are deleted.
+      ON table_name                                    ON: Identifies the table associated with the trigger.
+      FOR EACH ROW                                     FOR EACH ROW: Executes the trigger separately for each affected row.
+      trigger_statement;                               trigger_statement: Specifies the SQL statement executed by the trigger.
+      
+CREATE PROCEDURE
+
+      CREATE PROCEDURE creates a stored procedure containing SQL statements that can be executed repeatedly by calling the procedure.
+
+    Basic Syntax                                                             Explanation
+      CREATE PROCEDURE procedure_name()                CREATE PROCEDURE: Creates a stored procedure.
+                                                       procedure_name: Specifies the procedure name.
+      SELECT *                                         SELECT: Retrieves data from a database table.
+                                                       * (Asterisk)	Selects all columns from the specified table.
+      FROM table_name;                                 Identifies the name of the table containing the data.
+                                                       
+    Full Syntax                                                              Explanation
+      CREATE PROCEDURE procedure_name                  CREATE PROCEDURE: Creates a stored procedure. 
+                                                       procedure_name: Specifies the procedure name.
+      ([IN | OUT | INOUT] parameter_name datatype)     IN: Defines an input parameter.
+                                                       OUT: Defines an output parameter.
+                                                       INOUT: Defines a parameter used for both input and output.
+                                                       parameter_name: Specifies the parameter identifier.
+                                                       datatype: Defines the parameter's data type.
+      BEGIN                                            BEGIN: Starts a block of SQL statements.
+      SQL_statement1;                                  
+      SQL_statement2;
+      END;                                             END: Ends the statement block.
+
+CREATE FUNCTION
+
+    CREATE FUNCTION creates a stored function that performs an operation and returns a value.
+
+      Basic Syntax                                               Explanation
+      CREATE FUNCTION function_name()         CREATE FUNCTION: Creates a stored function.
+                                              function_name: Specifies the function name.
+      RETURNS INT                             RETURNS: Declares the return data type.
+      DETERMINISTIC                           DETERMINISTIC: Declares that the function produces the same result for the same inputs.
+      RETURN 1;                               RETURN: Returns the function's result.
+
+      Full Syntax                                                 Explanation
+      CREATE FUNCTION function_name           CREATE FUNCTION: Creates a stored function.
+                                              function_name: Specifies the function name.
+      ([parameter_name datatype, ...])        parameter_name: Defines an input parameter.
+                                              datatype: Specifies the parameter's data type.
+      RETURNS return_datatype                 RETURNS: Declares the return data type.
+                                              return_datatype: Specifies the type of value returned.
+      [DETERMINISTIC]                         DETERMINISTIC: Declares that the function produces the same result for the same inputs.
+      BEGIN                                   BEGIN / END: Encloses multiple statements.
+      SQL_statement;                          
+      RETURN expression;                      RETURN: Returns the function's result.
+                                              expression: Specifies the value or calculation returned.
+      END;
+
+CREATE EVENT
+
+        CREATE EVENT creates a scheduled database event that executes SQL statements at a specified time or interval.
+
+          Basic Syntax                                                    Explanation
+      CREATE EVENT event_name                                 CREATE EVENT: Creates a scheduled event.
+                                                              event_name: Specifies the event name.
+      ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 1 DAY       ON SCHEDULE: Defines when the event executes.
+      DO                                                      DO: Introduces the SQL statement executed by the event.
+      DELETE FROM table_name                                  DELETE FROM: Specifies the table from which rows will be deleted.
+      WHERE column_name IS NULL;                              WHERE: Specifies the condition that determines which rows are deleted
+                                                              column_name: Identifies the column being evaluated.
+                                                              IS NULL: Checks whether the specified column contains a NULL value.
+
+          Full Syntax                                                      Explanation
+      CREATE EVENT event_name                                 CREATE EVENT: Creates a scheduled event.
+                                                              event_name: Specifies the event name.
+      ON SCHEDULE                                             ON SCHEDULE: Defines when the event executes.
+      EVERY interval_value interval_unit                      EVERY: Specifies a recurring schedule.
+                                                              interval_value: Defines the number of time units.
+                                                              interval_unit: Specifies the time unit, such as DAY, HOUR, or MINUTE.
+      [STARTS start_time]                                     STARTS: Specifies when recurring execution begins.
+      [ENDS end_time]                                         ENDS: Specifies when recurring execution stops
+      DO                                                      DO: Introduces the SQL statement executed by the event.
+      SQL_statement;
+
+DATA INTEGRITY
+
+        Data integrity refers to the accuracy, consistency, and validity of data stored within a database throughout its lifecycle.
+    In relational databases, data integrity is maintained through constraints and rules that prevent invalid, inconsistent, or 
+    unauthorized data modifications.
+
+        Data integrity constraints refer to the rules and policies applied to maintain the quality of data. Constraints can be classified as column level and table level
+                                                              
+
+      
+     
