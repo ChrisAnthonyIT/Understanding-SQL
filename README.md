@@ -1016,7 +1016,8 @@ PostgreSQL. These core data types will be explained in greater detail in the fol
 
 Domain Integrity NOT NULL | DEFAULT. 
 
-    NOT NULL constraint prevents the column from not having a value.           DEFAULT constraint populates a designated value when no value is given.
+    NOT NULL constraint prevents the column from not having a value.           DEFAULT constraint populates a designated value when 
+                                                                                no value is given.
       
       CREATE TABLE employees (                                                   CREATE TABLE employees (                                    
       employee_id INT NOT NULL AUTO_INCREMENT,                                   employee_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -1030,15 +1031,15 @@ Domain Integrity NOT NULL | DEFAULT.
 If no DEFAULT is defined, a column defaults to NULL unless there is a NOT NULL constraint. In this case, a value must be provided in an INSERT statement.
 Other important notes are that Text values must be enclosed in single quotation marks. Numeric values generally do not require quotation marks.
 TRUE and FALSE are represented internally as 1 and 0 in MySQL. CURRENT_DATE and CURRENT_TIMESTAMP provide dynamic defaults based on the current date or 
-time.A default value must be compatible with the column's data type.
+time. A default value must be compatible with the column's data type.
 
-Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain consistency when specific values
-are omitted during data insertion.
+Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain 
+consistency when specific values are omitted during data insertion.
                                                             
                                                           Entity Integrity
                                                           
-Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary key that cannot 
-contain NULL or duplicate values.
+Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary 
+key that cannot contain NULL or duplicate values.
 
 How Entity Integrity Works
 
@@ -1047,17 +1048,19 @@ How Entity Integrity Works
       Uniqueness: Each primary key value must uniquely identify a row within the table.
       Non-Nullability: Primary key columns cannot contain NULL values.      
       
-Primary key constraints are defined in the CREATE TABLE statement at either the column level or table level. A table can have only one primary key, 
-which may consist of a single column or multiple columns, known as a composite primary key.
+Primary key constraints are defined in the CREATE TABLE statement at either the column level or table level. A table can have only 
+one primary key, which may consist of a single column or multiple columns, known as a composite primary key.
 
-     Column Level Primary Key                                                    Explanation
-       CREATE TABLE table_name (                              CREATE TABLE: Creates a new table.
-                                                              table_name: Specifies the table name.
-       column1 datatype,                                      column1: Specifies the name of the column being defined within the table.
-                                                              datatype: Specifies the type of data the column can store, such as INT, VARCHAR, or DATE.
-       column2 datatype,
-       PRIMARY KEY (column1)                                  PRIMARY KEY: Defines a constraint that uniquely identifies each row & prevents NULL values
-                                                              (column1): Identifies the column assigned as the table's primary key
+   Column Level Primary Key                                                    Explanation
+    CREATE TABLE table_name (                              CREATE TABLE: Creates a new table.
+                                                           table_name: Specifies the table name.
+    column1 datatype,                                      column1: Specifies the name of the column being defined within the table.
+                                                           datatype: Specifies the type of data the column can store, such as INT, 
+                                                           VARCHAR, or DATE.
+    column2 datatype,
+    PRIMARY KEY (column1)                                  PRIMARY KEY: Defines a constraint that uniquely identifies each row & 
+                                                           prevents NULL values
+                                                           (column1): Identifies the column assigned as the table's primary key
        );
 
      Table Level Primary key                                                     Explanation
@@ -1073,7 +1076,8 @@ which may consist of a single column or multiple columns, known as a composite p
 
        CONSTRAINT pk_employee PRIMARY KEY (employee_id));     CONSTRAINT: Introduces a named constraint.
                                                               pk_employee: Specifies the constraint name.
-                                                              PRIMARY KEY (employee_id): Establishes the column as the table's primary key.
+                                                              PRIMARY KEY (employee_id): Establishes the column as the table's 
+                                                              primary key.
                                                               
      Composite Primary Key                                                       Explanation
         CREATE TABLE enrollments (                            CREATE TABLE: Creates a new table.
@@ -1081,15 +1085,17 @@ which may consist of a single column or multiple columns, known as a composite p
         course_id INT NOT NULL,                               .....
         enrollment_date DATE,                                 .....
 
-        PRIMARY KEY (student_id, course_id));                 PRIMARY KEY: Defines a composite primary key that uniquely identifies each row using 
-                                                              multiple columns.
-                                                              (student_id, course_id): Establishes both columns as a combined unique identifier. Each 
-                                                              combination must be unique, and neither column can contain NULL values.
+        PRIMARY KEY (student_id, course_id));                 PRIMARY KEY: Defines a composite primary key that uniquely identifies 
+                                                              each row using multiple columns.
+                                                              (student_id, course_id): Establishes both columns as a combined 
+                                                              unique identifier. Each 
+                                                              combination must be unique, and neither column can contain NULL 
+                                                              values.
 
 MySQL provides the AUTO_INCREMENT attribute to automatically generate numeric values for new rows. When applied to a primary key column, it generates 
 identifiers that typically increase by one each time a new row is inserted.
 
-                                            UUID Universal Unique Identifier
+                               Entity Integrity    UUID Universal Unique Identifier
 
 A UUID (Universally Unique Identifier) is a 128-bit identifier used to uniquely identify records or objects without relying on sequential numbering.
 Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate identifiers designed to be unique across different systems.
@@ -1100,7 +1106,7 @@ Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate
       AS                                             AS: Assigns an alias to the resulting column.
       [alias_name];                                  [alias_name]: A user-defined name for the resulting column.
 
-      Insert Syntax W/Create Table                                        Explanation                                                   
+      Insert UUID Syntax W/Create Table                                  Explanation                                                   
         CREATE TABLE table_name (                    CREATE TABLE: Creates a new table in the database
                                                      table_name: Specifies the name of the table.
         id CHAR(36) PRIMARY KEY,                     id: Defines the column that stores the UUID. 
@@ -1114,3 +1120,96 @@ Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate
                                                      column_name: Defines an additional column.
        VALUES (UUID(), 'value');                     UUID(): Generates a unique identifier for the new record.
                                                      value: Data inserted into the specified column.
+
+      Create Table with UUID                                              Explanation
+       CREATE TABLE table_name (                     CREATE TABLE: Creates a new table in the database
+                                                     table_name: Specifies the name of the table.
+       id CHAR(36) PRIMARY KEY DEFAULT (UUID()),     CHAR(36): Stores the 36-character UUID.
+                                                     PRIMARY KEY: Uniquely identifies each record.
+                                                     DEFAULT (UUID()): Automatically generates a UUID when an ID is not provided.
+       column_name VARCHAR(100));                      column_name: Defines an additional column.
+                                                     VARCHAR(100): Stores variable-length text containing up to 100 characters.
+
+The probability of generating duplicate UUIDs is extremely low. In MySQL, the UUID() function generates a version 1 UUID using a 
+timestamp (temporal uniqueness) and a computer node identifier (spatial uniqueness).
+
+Important Distinction
+Temporal uniqueness: Uses time-related information to distinguish identifiers generated at different times.
+Spatial uniqueness: Uses node-related information to distinguish identifiers generated on different computers.
+
+Technical clarification: Not all UUID versions use timestamps and node identifiers. The explanation specifically describes UUID 
+version 1. Also, UUID uniqueness is not mathematically guaranteed, although collisions are expected to be extremely rare.
+
+                                         Entity Integrity   UNIQUE Constraints
+                                 
+Like primary keys, a UNIQUE constraint can apply to multiple columns, meaning that each combination of values must be unique. Unlike primary keys, 
+UNIQUE constraints allow NULL values, and a table can have multiple UNIQUE constraints.
+
+      Basic Syntax                                                             Explanation
+        CREATE TABLE table_name (                                   CREATE TABLE: Creates a new table in the database.
+                                                                    table_name: Specifies the name of the table.
+        column1 datatype PRIMARY KEY,                               column1 datatype PRIMARY KEY: Defines a column as the table's primary key.
+        column2 datatype NOT NULL,                                  column2 datatype NOT NULL: Defines a column that cannot contain NULL values
+        column3 datatype UNIQUE,                                    column3 datatype: Defines an additional column, its data type and forces uniqueness.
+        column4 datatype,                                           column4 datatype: Defines another column without additional constraints.
+        CONSTRAINT constraint_name1 UNIQUE (column4),               CONSTRAINT: Optional keyword used to declare a named constraint.
+                                                                    constraint_name1: User-defined name for the first constraint.
+                                                                    UNIQUE (column4): Enforces uniqueness on a single column.
+        UNIQUE (column5, column6)                                   Without CONSTRAINT or an Explicit Name enforces uniqueness on the specified column 
+                                                                    or combination of columns.
+        );
+
+     Without CONSTRAINT (Named UNIQUE Keys)                                    Explanation
+        CREATE TABLE Table_Name (                                   REATE TABLE: Creates a new table in the database.
+        ....                                                        ......
+        ....                                                        ......
+        UNIQUE KEY unique_employee_email (Email),                   UNIQUE KEY: Optional keyword in MySQL when declaring a UNIQUE constraint on (email).
+        UNIQUE KEY unique_employee_department (Employee_ID)         ......
+        );
+        
+Adding a UNIQUE constraint to an existing table modifies its structure by enforcing unique values in a specified column. Any existing duplicate non
+NULL values must be resolved before the constraint can be added.
+
+    Adding a UNIQUE Constraint to an Existing Table                            Explanation
+        ALTER TABLE table_name                                   ALTER TABLE: Modifies the structure of an existing table.
+                                                                 table_name: Specifies the table to be modified.
+        ADD CONSTRAINT constraint_name                           ADD CONSTRAINT: Adds a new constraint to an existing table, with CONSTRAINT serving as 
+                                                                 an optional keyword for explicitly naming it.
+                                                                 constraint_name: Specifies the user-defined name assigned to the constraint.
+        UNIQUE (column_name);                                    UNIQUE: Enforces uniqueness by preventing duplicate non-NULL values.
+                                                                 column_name: Specifies the column to which the UNIQUE constraint applies.
+        
+Removing a UNIQUE constraint from the Employees table removes the specified UNIQUE index, allowing duplicate email values unless another 
+constraint prevents them.
+
+    Removing a UNIQUE Constraint                                               Explanation
+        ALTER TABLE table_name                                    ALTER TABLE: Modifies the structure of an existing table.
+                                                                  table_name: Specifies the table to be modified.
+        DROP INDEX index_name;                                    DROP INDEX: Removes the specified index from the table.
+
+Key distinction: UNIQUE controls whether values can be repeated. NOT NULL controls whether values must be provided. Combining both constraints requires 
+each row to contain a non-NULL, unique value.
+
+                                                Referential Integrity
+
+Referential integrity is a data integrity constraint that ensures relationships between tables remain consistent and valid by requiring foreign key 
+values to reference existing primary or unique key values in a related table, or contain NULL when permitted.
+
+Key Components
+        Primary Key (PK): Uniquely identifies each record in a table.
+        Foreign Key (FK): Establishes a relationship between tables by referencing a primary or unique key in another table.
+        FOREIGN KEY Constraint: Enforces referential integrity by preventing operations that would violate the relationship between tables.
+        
+How Referential Integrity Operates
+        INSERT: Prevents inserting a foreign key value that does not exist in the referenced table.
+        UPDATE: Prevents modifications that would violate an established foreign key relationship.
+        DELETE: Prevents deleting referenced records when doing so would violate referential integrity, unless an appropriate referential action is 
+        defined.
+Referential Actions
+        RESTRICT: Prevents deletion or modification of a referenced record when related records exist.
+        CASCADE: Automatically propagates deletions or updates to related records.
+    SET NULL: Sets related foreign key values to NULL when the referenced record is deleted or updated, provided the columns permit NULL.
+    NO ACTION: In MySQL, operates like RESTRICT.
+
+Key Distinction: Entity integrity ensures that each record is uniquely identifiable through its primary key, while referential integrity ensures that relationships between records in different tables remain valid.
+        
