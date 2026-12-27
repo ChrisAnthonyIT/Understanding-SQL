@@ -826,22 +826,22 @@ CREATE VIEW
 
        CREATE VIEW creates a virtual table based on the results of a SQL query.
 
-   Basic Syntax                                                             Explanation
-    CREATE VIEW view_name                          CREATE VIEW: Creates a new view.
+     Basic Syntax                                                             Explanation
+      CREATE VIEW view_name                          CREATE VIEW: Creates a new view.
                                                    view_name: Specifies the view name.
-       AS                                          AS: Introduces the query defining the view.
-    SELECT column1, column2                        SELECT: Specifies the data returned by the view.
-    FROM table_name;                               FROM: Identifies the source table.
+         AS                                          AS: Introduces the query defining the view.
+      SELECT column1, column2                        SELECT: Specifies the data returned by the view.
+      FROM table_name;                               FROM: Identifies the source table.
 
 
-   Full Syntax                                                              Explanation
-     CREATE [OR REPLACE] VIEW view_name            CREATE VIEW: Creates a new view.
+     Full Syntax                                                              Explanation
+       CREATE [OR REPLACE] VIEW view_name            CREATE VIEW: Creates a new view.
                                                    view_name: Specifies the view name.  
-        AS                                         AS: Introduces the query defining the view
-     SELECT column1, column2, ...                  SELECT: Specifies the data returned by the view.
-     FROM table_name                               FROM: Identifies the source table.
-     [WHERE condition]                             WHERE: Optionally filters the returned rows.
-     [WITH CHECK OPTION];                          WITH CHECK OPTION: Restricts modifications through an updatable view to rows 
+          AS                                         AS: Introduces the query defining the view
+       SELECT column1, column2, ...                  SELECT: Specifies the data returned by the view.
+       FROM table_name                               FROM: Identifies the source table.
+       [WHERE condition]                             WHERE: Optionally filters the returned rows.
+       [WITH CHECK OPTION];                          WITH CHECK OPTION: Restricts modifications through an updatable view to rows 
                                                    satisfying its conditions.
 
 CREATE TRIGGER
