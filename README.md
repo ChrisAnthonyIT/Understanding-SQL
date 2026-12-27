@@ -1089,7 +1089,7 @@ which may consist of a single column or multiple columns, known as a composite p
 MySQL provides the AUTO_INCREMENT attribute to automatically generate numeric values for new rows. When applied to a primary key column, it generates 
 identifiers that typically increase by one each time a new row is inserted.
 
-                                                      UUID Universal Unique Identifier
+                                        UUID Universal Unique Identifier
 
 A UUID (Universally Unique Identifier) is a 128-bit identifier used to uniquely identify records or objects without relying on sequential numbering.
 Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate identifiers designed to be unique across different systems.
