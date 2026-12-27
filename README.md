@@ -1197,9 +1197,14 @@ values to reference existing primary or unique key values in a related table, or
 
 Key Components
 
-        Primary Key (PK): Uniquely identifies each record in a table.
-        Foreign Key (FK): Establishes a relationship between tables by referencing a primary or unique key in another table.
-        FOREIGN KEY Constraint: Enforces referential integrity by preventing operations that would violate the relationship between tables.
+    Primary Key (PK): Uniquely identifies each record in a table.
+        
+        Foreign Key (FK): Establishes a relationship between tables              
+        by referencing a primary or unique key in another table.
+        
+        FOREIGN KEY Constraint: Enforces referential integrity by 
+        preventing operations that would violate the relationship 
+        between tables.
         
 How Referential Integrity Operates
 
