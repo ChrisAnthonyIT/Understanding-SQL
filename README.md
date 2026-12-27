@@ -1101,7 +1101,7 @@ Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate
       Insert Syntax W/Create Table                                        Explanation                                                   
         CREATE TABLE table_name (                    CREATE TABLE: Creates a new table in the database
                                                      table_name: Specifies the name of the table.
-        id CHAR(36) PRIMARY KEY,                     id: Defines the column that stores the UUID.
+        id CHAR(36) PRIMARY KEY,                     id: Defines the column that stores the UUID. 
                                                      CHAR(36): Stores the UUID as a fixed-length, 36-character string.
                                                      PRIMARY KEY: Ensures each record has a unique, non-NULL identifier.
         column_name VARCHAR(100));                   column_name: Defines an additional column.
