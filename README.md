@@ -1196,20 +1196,25 @@ Referential integrity is a data integrity constraint that ensures relationships 
 values to reference existing primary or unique key values in a related table, or contain NULL when permitted.
 
 Key Components
+
         Primary Key (PK): Uniquely identifies each record in a table.
         Foreign Key (FK): Establishes a relationship between tables by referencing a primary or unique key in another table.
         FOREIGN KEY Constraint: Enforces referential integrity by preventing operations that would violate the relationship between tables.
         
 How Referential Integrity Operates
+
         INSERT: Prevents inserting a foreign key value that does not exist in the referenced table.
         UPDATE: Prevents modifications that would violate an established foreign key relationship.
         DELETE: Prevents deleting referenced records when doing so would violate referential integrity, unless an appropriate referential action is 
         defined.
+        
 Referential Actions
+
         RESTRICT: Prevents deletion or modification of a referenced record when related records exist.
         CASCADE: Automatically propagates deletions or updates to related records.
-    SET NULL: Sets related foreign key values to NULL when the referenced record is deleted or updated, provided the columns permit NULL.
-    NO ACTION: In MySQL, operates like RESTRICT.
+        SET NULL: Sets related foreign key values to NULL when the referenced record is deleted or updated, provided the columns permit NULL.
+        NO ACTION: In MySQL, operates like RESTRICT.
 
-Key Distinction: Entity integrity ensures that each record is uniquely identifiable through its primary key, while referential integrity ensures that relationships between records in different tables remain valid.
+Key Distinction: Entity integrity ensures that each record is uniquely identifiable through its primary key, while referential integrity ensures that 
+relationships between records in different tables remain valid.
         
