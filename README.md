@@ -891,8 +891,8 @@ CREATE PROCEDURE
                                                        parameter_name: Specifies the parameter identifier.
                                                        datatype: Defines the parameter's data type.
       BEGIN                                            BEGIN: Starts a block of SQL statements.
-      SQL_statement1;                                  
-      SQL_statement2;
+      SQL_statement1;                                  .....
+      SQL_statement2;                                  .....
       END;                                             END: Ends the statement block.
 
 CREATE FUNCTION
@@ -952,8 +952,142 @@ DATA INTEGRITY
     In relational databases, data integrity is maintained through constraints and rules that prevent invalid, inconsistent, or 
     unauthorized data modifications.
 
-        Data integrity constraints refer to the rules and policies applied to maintain the quality of data. Constraints can be classified as column level and table level
-                                                              
+Data Integrity Constraints are rules that enforce data accuracy, consistency, and validity within a relational database. These 
+constraints are classified as column-level or table-level constraints depending on where they are defined.
 
-      
+Column-level constraints are defined directly within a column's definition to enforce rules on the data stored in that column. The 
+constraints are PRIMARY KEY, NOT NULL, NULL, UNIQUE, CHECK, REFERENCE, DEFAULT.
+
+      Column Level Constraint                                   Explanation
      
+      CREATE TABLE table_name                           ...........   
+      (column1 INT PRIMARY KEY,                         Primary Key is the constraint assigned to column 1
+      column2 VARCHAR(50) NOT NULL,                     NOT NULL is the constraint assigned to column 2
+      column3 VARCHAR(100) UNIQUE,                      UNIQUE  is the constraint assigned to column 3
+      column4 INT CHECK (column4 >= 0));                CHECK is the constraint assigned to column 4
+                                                        (column4 >= 0) is the condition or rule the constraint enforces on column 4.
+                                                        
+Column-level constraints are declared within individual column definitions, whereas table-level constraints are declared separately 
+from column definitions and can enforce rules involving one or multiple columns.
+
+      Table Level Constraint                                    Explanation
+      
+      CREATE TABLE table_name (
+      column1 INT NOT NULL,                             Column level Constraint NOT NULL assigned to column1
+      column2 INT,                                      INT is the assigned datatype accepted in this column
+      column3 VARCHAR(50),                              VARCHAR () is the assigned datatype to column3 with a maximum of 50 various characters
+
+      CONSTRAINT pk_table PRIMARY KEY (column1),        CONSTRAINT: Introduces a named constraint.
+                                                        pk_table: constraint_name the specifies the name assigned to the constraint.
+                                                        constraint_type: PRIMARY KEY which uniquely identifies rows using one or more columns.
+      CONSTRAINT uq_table UNIQUE (column3),             CONSTRAINT: Introduces a named constraint.
+                                                        uq_table: constraint_name the specifies the name assigned to the constraint.
+                                                        UNIQUE:Prevents duplicate values or combinations of values.
+      CONSTRAINT chk_table CHECK (column2 >= 0)         CONSTRAINT: Introduces a named constraint
+                                                        chk_table: constraint_name the specifies the name assigned to the constraint.
+                                                        CHECK: Enforces conditions involving one or more columns
+                                                        (column2 >=0) is the condition or rule the constraint enforces on column 2.
+
+There are several types of data integrity constraints enforced by a database. Domain, Entity, Referential, and User-Defined integrity constraints.
+
+                                                        Domain Integrity
+
+Domain Integrity ensures that values stored within database columns comply with predefined data types, formats, ranges, and constraints. SQL data types 
+help enforce these requirements. SQL includes several core data types commonly supported across database vendors. Database vendors are companies and 
+organizations that develop, maintain, and provide database management systems (DBMS), such as MySQL, Microsoft SQL Server, Oracle Database, and 
+PostgreSQL. These core data types will be explained in greater detail in the following sections.
+
+      DATA TYPE                        MySQL Expression                          Explanation
+      Numeric, Integral                       INT                       Any assigned numbers
+      Character                               CHAR(n)                   Where n is the exact allocation of characters permitted in every row
+      Variable Character                    VARCHAR(n)                  The length of characters can vary from row to row 
+      Text                                    TEXT                      A small non-binary string
+      Image                                   BLOB                      Binary Large Object
+      Date/Time                      Date/Time/Timestamp/Year           Timestamp is precise
+      NULL                                    NULL                      No Value
+  
+                                                         Example
+                                               CREATE TABLE Accounting_Info
+                                                           (CustomerNumber INT,
+                                                            TransactionDate DATE,
+                                                            CustomerName VARCHAR(100),
+                                                            ProductDescription TEXT,
+                                               State CHAR(2));
+
+Domain Integrity NOT NULL | DEFAULT. 
+
+    NOT NULL constraint prevents the column from not having a value.           DEFAULT constraint populates a designated value when no value is given.
+      
+      CREATE TABLE employees (                                                   CREATE TABLE employees (                                    
+      employee_id INT NOT NULL AUTO_INCREMENT,                                   employee_id INT AUTO_INCREMENT PRIMARY KEY,
+      first_name VARCHAR(50) NOT NULL,                                           first_name VARCHAR(50) DEFAULT 'Unknown',
+      last_name VARCHAR(50) NOT NULL,                                            last_name VARCHAR(50) DEFAULT 'Not Provided',
+      email VARCHAR(100) NOT NULL UNIQUE,                                        department VARCHAR(50) DEFAULT 'Unassigned',
+      department VARCHAR(50) NOT NULL DEFAULT 'Unassigned',                      employment_status VARCHAR(20) DEFAULT 'Active',
+      hire_date DATE NOT NULL,                                                   bonus DECIMAL(10,2) DEFAULT 500.00,
+      PRIMARY KEY (employee_id));                                                notes VARCHAR(255) DEFAULT 'No additional information');
+
+If no DEFAULT is defined, a column defaults to NULL unless there is a NOT NULL constraint. In this case, a value must be provided in an INSERT statement.
+Other important notes are that Text values must be enclosed in single quotation marks. Numeric values generally do not require quotation marks.
+TRUE and FALSE are represented internally as 1 and 0 in MySQL. CURRENT_DATE and CURRENT_TIMESTAMP provide dynamic defaults based on the current date or 
+time.A default value must be compatible with the column's data type.
+
+Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain consistency when specific values are omitted during data insertion.
+                                                            
+                                                          Entity Integrity
+                                                          
+Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary key that cannot 
+contain NULL or duplicate values.
+
+How Entity Integrity Works
+
+      Entity integrity is enforced through two primary requirements:
+
+      Uniqueness: Each primary key value must uniquely identify a row within the table.
+      Non-Nullability: Primary key columns cannot contain NULL values.      
+      
+Primary key constraints are defined in the CREATE TABLE statement at either the column level or table level. A table can have only one primary key, 
+which may consist of a single column or multiple columns, known as a composite primary key.
+
+     Column Level Primary Key                                                    Explanation
+       CREATE TABLE table_name (                              CREATE TABLE: Creates a new table.
+                                                              table_name: Specifies the table name.
+       column1 datatype,                                      column1: Specifies the name of the column being defined within the table.
+                                                              datatype: Specifies the type of data the column can store, such as INT, VARCHAR, or DATE.
+       column2 datatype,
+       PRIMARY KEY (column1)                                  PRIMARY KEY: Defines a constraint that uniquely identifies each row & prevents NULL values
+                                                              (column1): Identifies the column assigned as the table's primary key
+       );
+
+     Table Level Primary key                                                     Explanation
+       CREATE TABLE employees (                               CREATE TABLE: Creates a new table.
+                                                              employees: Specifies the table name.
+       employee_id INT NOT NULL AUTO_INCREMENT,               employee_id: Identifies the column used as the primary key.
+                                                              INT: Specifies the integer data type.
+                                                              NOT NULL: Prevents NULL values.
+                                                              AUTO_INCREMENT: Automatically generates numeric identifiers.
+       first_name VARCHAR(50) NOT NULL,                       .....
+       last_name VARCHAR(50) NOT NULL,                        .....
+       email VARCHAR(100) UNIQUE,                             .....
+
+       CONSTRAINT pk_employee PRIMARY KEY (employee_id));     CONSTRAINT: Introduces a named constraint.
+                                                              pk_employee: Specifies the constraint name.
+                                                              PRIMARY KEY (employee_id): Establishes the column as the table's primary key.
+                                                              
+     Composite Primary Key                                                       Explanation
+        CREATE TABLE enrollments (                            CREATE TABLE: Creates a new table.
+        student_id INT NOT NULL,                              .....
+        course_id INT NOT NULL,                               .....
+        enrollment_date DATE,                                 .....
+
+        PRIMARY KEY (student_id, course_id));                 PRIMARY KEY: Defines a composite primary key that uniquely identifies each row using 
+                                                              multiple columns.
+                                                              (student_id, course_id): Establishes both columns as a combined unique identifier. Each 
+                                                              combination must be unique, and neither column can contain NULL values.
+
+MySQL provides the AUTO_INCREMENT attribute to automatically generate numeric values for new rows. When applied to a primary key column, it generates 
+identifiers that typically increase by one each time a new row is inserted.
+
+A UUID (Universally Unique Identifier) is a 128-bit identifier used to uniquely identify records or objects without relying on sequential numbering.
+Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate identifiers designed to be unique across different systems.
+      
