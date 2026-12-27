@@ -1032,7 +1032,8 @@ Other important notes are that Text values must be enclosed in single quotation 
 TRUE and FALSE are represented internally as 1 and 0 in MySQL. CURRENT_DATE and CURRENT_TIMESTAMP provide dynamic defaults based on the current date or 
 time.A default value must be compatible with the column's data type.
 
-Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain consistency when specific values are omitted during data insertion.
+Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain consistency when specific values
+are omitted during data insertion.
                                                             
                                                           Entity Integrity
                                                           
@@ -1091,3 +1092,23 @@ identifiers that typically increase by one each time a new row is inserted.
 A UUID (Universally Unique Identifier) is a 128-bit identifier used to uniquely identify records or objects without relying on sequential numbering.
 Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate identifiers designed to be unique across different systems.
       
+      Basic Syntax                                                       Explanation
+      SELECT UUID()                                  SELECT: Retrieves the generated identifier.
+                                                     UUID(): Generates a UUID.
+      AS                                             AS: Assigns an alias to the resulting column.
+      [alias_name];                                  [alias_name]: A user-defined name for the resulting column.
+
+      Insert Syntax W/Create Table                                        Explanation                                                   
+        CREATE TABLE table_name (                    CREATE TABLE: Creates a new table in the database
+                                                     table_name: Specifies the name of the table.
+        id CHAR(36) PRIMARY KEY,                     id: Defines the column that stores the UUID.
+                                                     CHAR(36): Stores the UUID as a fixed-length, 36-character string.
+                                                     PRIMARY KEY: Ensures each record has a unique, non-NULL identifier.
+        column_name VARCHAR(100));                   column_name: Defines an additional column.
+                                                     VARCHAR(100): Stores variable-length text containing up to 100 characters.
+    
+       INSERT INTO Table_name (                      INSERT INTO: Specifies the destination table.
+       ID, Column_Name )                             id: Column designated to store the UUID.
+                                                     column_name: Defines an additional column.
+       VALUES (UUID(), 'value');                     UUID(): Generates a unique identifier for the new record.
+                                                     value: Data inserted into the specified column.
