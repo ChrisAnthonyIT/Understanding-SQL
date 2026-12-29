@@ -1460,6 +1460,8 @@ Adding a UNIQUE Constraint
     
 Adding a FOREIGN KEY Constraint 
 
+      Adds a foreign key constraint to an existing table.
+
           General Syntax                                              Explanation
      ALTER TABLE child_table                    ALTER TABLE table_name: Identifies the child table to be modified.
      ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
@@ -1471,9 +1473,84 @@ Adding a FOREIGN KEY Constraint
                                                 referenced parent record is deleted.                   
      ON UPDATE CASCADE;                         ON UPDATE CASCADE: Automatically updates related foreign key values when the 
                                                 referenced parent key changes.
-    
-    
-     
+
+
+CREATE TABLE with a Foreign Key Constraint
+
+      Creates a child table containing a foreign key that references a parent table.
+
+        Basic Syntax                                                  Explanation
+    CREATE TABLE child_table (                  CREATE TABLE child_table: Creates the child table containing the foreign key 
+                                                relationship.
+    column1 datatype,                           column1 datatype: Defines an additional column, its data type, and optional 
+                                                constraints.
+    foreign_key_column datatype,                foreign_key_column datatype: Defines the column containing values that 
+                                                reference the parent table.
+    FOREIGN KEY (foreign_key_column)            FOREIGN KEY (foreign_key_column): Identifies the child column participating in 
+                                                the relationship.
+    REFERENCES parent_table(parent_column)      REFERENCES parent_table(parent_column): Identifies the parent table and 
+    );                                          referenced column.
    
-    
-       
+
+ALTER TABLE DROP FOREIGN KEY
+
+    Removes an existing foreign key constraint from a table.
+
+        Basic Syntax                                                  Explanation
+      ALTER TABLE child_table                   ALTER TABLE child_table: Identifies the table containing the foreign key 
+                                                constraint.
+      DROP FOREIGN KEY constraint_name;         DROP FOREIGN KEY constraint_name: Removes the specified foreign key constraint.
+   
+Query Foreign Key Constraints by Table
+
+      Identifies foreign key constraints associated with a particular table
+
+        Extended Syntax                                                Explanation
+      SELECT                                          SELECT column_list: Retrieves information identifying the constraints.
+      CONSTRAINT_NAME,                                ....
+      TABLE_SCHEMA,                                   ....
+      TABLE_NAME,                                     ....
+      CONSTRAINT_TYPE                                 ....
+      FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS       FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS: Accesses metadata describing 
+                                                      constraints defined on database tables.
+      WHERE TABLE_SCHEMA = 'database_name'            WHERE TABLE_SCHEMA = 'database_name': Specifies the database to examine.   
+      AND TABLE_NAME = 'table_name'                   AND TABLE_NAME = 'table_name': Limits results to the specified table.  
+      AND CONSTRAINT_TYPE = 'FOREIGN KEY';            AND CONSTRAINT_TYPE = 'FOREIGN KEY': Returns only foreign key constraints.
+      
+       * This is useful for identifying which foreign key constraints exist on a particular table.
+
+               SQL Clauses: Sorting & Grouping | Filtering & Limiting | Conditional Operators
+
+ORDER BY
+
+      Sort query results in ascending/descending order based on one or more columns or expressions. It can also be combined with
+      GROUP BY to sort grouped results. 
+
+        Basic Syntax                                                  Explanation
+      SELECT column1, column2                        SELECT column1, column2: Specifies the columns to retrieve.
+      FROM table_name                                FROM table_name: Identifies the table containing the data.
+      ORDER BY column1 [ASC | DESC];                 ORDER BY column1: Sorts the results according to the values in the 
+                                                     specified column.
+                                                     [ASC | DESC]: Optionally specifies ascending (ASC) or descending (DESC) 
+                                                     order. Ascending is the default.
+
+ORDER BY with GROUP BY
+
+      Combines rows sharing specified values into groups, typically for aggregate calculations. The ORDER BY clause then sorts 
+      the resulting groups.
+
+        Extended Syntax                                                Explanation
+      SELECT                                         SELECT column1, column2, aggregate_function(column3) AS alias_name: 
+      column1,column2,                               Retrieves the grouping columns, calculates an aggregate value, and assigns 
+      aggregate_function(column3) AS alias_name      an optional alias to the result
+      FROM table_name                                FROM table_name: Specifies the table containing the data.       
+      [WHERE condition]                              [WHERE condition]: Optionally filters individual rows before grouping.
+      GROUP BY column1, column2                      GROUP BY column1, column2: Groups rows based on matching values across the 
+                                                     specified columns
+      [HAVING aggregate_condition]                   [HAVING aggregate_condition]: Optionally filters groups based on aggregate 
+                                                     conditions.
+      ORDER BY                                       ORDER BY column1 [ASC | DESC], alias_name [ASC | DESC]: Sorts the grouped 
+      column1 [ASC | DESC],                          results by the specified column and calculated aggregate value.
+      alias_name [ASC | DESC]
+      [LIMIT number_of_rows];                        [LIMIT number_of_rows]: Optionally restricts the number of results 
+                                                     returned.                        
