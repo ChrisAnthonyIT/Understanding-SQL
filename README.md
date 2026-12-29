@@ -1036,7 +1036,7 @@ time. A default value must be compatible with the column's data type.
 Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain 
 consistency when specific values are omitted during data insertion.
                                                             
-                                                 Entity Integrity
+                                          Entity Integrity
                                                           
 Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary 
 key that cannot contain NULL or duplicate values.
@@ -1051,7 +1051,7 @@ How Entity Integrity Works
 Primary key constraints are defined in the CREATE TABLE statement at either the column level or table level. A table can have only 
 one primary key, which may consist of a single column or multiple columns, known as a composite primary key.
 
-   Column Level Primary Key                                                    Explanation
+    Column Level Primary Key                                               Explanation
     CREATE TABLE table_name (                              CREATE TABLE: Creates a new table.
                                                            table_name: Specifies the table name.
     column1 datatype,                                      column1: Specifies the name of the column being defined within the table.
