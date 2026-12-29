@@ -1036,7 +1036,7 @@ time. A default value must be compatible with the column's data type.
 Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain 
 consistency when specific values are omitted during data insertion.
                                                             
-                                          Entity Integrity
+                                              Entity Integrity
                                                           
 Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary 
 key that cannot contain NULL or duplicate values.
@@ -1140,7 +1140,7 @@ Spatial uniqueness: Uses node-related information to distinguish identifiers gen
 Technical clarification: Not all UUID versions use timestamps and node identifiers. The explanation specifically describes UUID 
 version 1. Also, UUID uniqueness is not mathematically guaranteed, although collisions are expected to be extremely rare.
 
-                                         Entity Integrity   UNIQUE Constraints
+                                      Entity Integrity   UNIQUE Constraints
                                  
 Like primary keys, a UNIQUE constraint can apply to multiple columns, meaning that each combination of values must be unique. Unlike primary keys, 
 UNIQUE constraints allow NULL values, and a table can have multiple UNIQUE constraints.
