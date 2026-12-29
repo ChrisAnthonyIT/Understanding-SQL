@@ -329,7 +329,7 @@ statement used to retrieve specific data, values, or calculated results from a d
                             FROM Table_Name AS `3`;
                             
 
-                                          Understanding the WHERE clause
+                               Understanding the WHERE clause
       
     WHERE [column_name] [comparison_operator] [value_or_expression] AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL  
       
@@ -361,7 +361,7 @@ Data Manipulation Language.
       VALUES: Identifies the data being inserted.
       value1, value2, value3: The actual data being added.
 
-                                       Bulk Inserts From Another Table
+                                Bulk Inserts From Another Table
 
       Definition: A bulk insert from another table allows you to copy multiple records from an existing table into
       another table using a single SQL statement.
@@ -436,7 +436,7 @@ WHERE: Specifies which records should be updated.
 
                  
                  
-  DELETE: Permanently removes all or selected records matching the criteria given in where clause from a table.
+  DELETE: Permanently removes all or selected records matching the criteria given in a where clause from a table.
                   
     Basic Syntax                                                            Explanation
 
@@ -1061,7 +1061,7 @@ one primary key, which may consist of a single column or multiple columns, known
     PRIMARY KEY (column1)                                  PRIMARY KEY: Defines a constraint that uniquely identifies each row & 
                                                            prevents NULL values
                                                            (column1): Identifies the column assigned as the table's primary key
-       );
+       );           
 
      Table Level Primary key                                                     Explanation
        CREATE TABLE employees (                               CREATE TABLE: Creates a new table.
@@ -1276,7 +1276,7 @@ Referential Actions
     column2 datatype,                                           column2 datatype: Defines the column that will reference the 
                                                                 parent table.
     column3 datatype,                                           column3 datatype: Defines an additional column.
-    CONSTRAINT constraint_name                                  CONSTRAINT constraint_name: Assigns a name to the foreign key                                                                 constraint.
+    CONSTRAINT constraint_name                                  CONSTRAINT constraint_name: Assigns a name to the foreign key                                                                                            constraint.
     FOREIGN KEY (column2)                                       FOREIGN KEY (column2): Establishes column2 as the foreign key.
     REFERENCES parent_table(parent_column)                      REFERENCES parent_table(parent_column): Identifies the parent 
                                                                 table and referenced column.
@@ -1312,6 +1312,7 @@ Check Constraints
                                                  ENFORCED: Requires MySQL to enforce the constraint; enabled by default
       column2 datatype                           column2 datatype: Defines an additional column and its data type.
       );
+        *This is a column-level constraint because it sits right inside the column1's definition before the comma.
         
    Table Level Check Constraint: is defined separately from individual column declarations. It can evaluate conditions 
    involving one or multiple columns within the same table.
@@ -1324,9 +1325,9 @@ Check Constraints
      CONSTRAINT constraint_name              CONSTRAINT constraint_name: Optionally assigns a name to the constraint.
      CHECK (condition) ENFORCED              CHECK (condition): Defines a logical condition involving one or multiple columns.
      );                                      ENFORCED: Enables enforcement of the constraint; applied by default.
-
-   * CHECK Constraint Enforcement.
-     ENFORCED: Evaluates and enforces the CHECK condition
+     * This table-level constraint is listed as its own entry and after all the columns finish their defintions.
+     * CHECK: Constraint Enforcement.
+     * ENFORCED: Evaluates and enforces the CHECK condition
      
   Disabling Check Constraint Enforcement. NOT ENFORCED: Defines the constraint without enforcing its condition.
 
@@ -1401,7 +1402,7 @@ RENAME COLUMN
 
 CHANGE COLUMN
 
-    Changes a column's name, definition, or both.
+    Changes a column's name, definition, and position.
 
         Basic Syntax                                                                  Explanation
      ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
