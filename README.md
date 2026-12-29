@@ -1337,8 +1337,9 @@ Check Constraints
                                                   NOT ENFORCED: Disables enforcement of the specified CHECK constraint 
                                                   without removing it.
 
-  Adding CHECK Constraint to an Existing table: The ALTER TABLE statement allows CHECK constraints to be added to existing 
-  tables.
+Adding CHECK Constraint to an Existing table:
+
+    The ALTER TABLE statement allows CHECK constraints to be added to existing tables.
 
         General Syntax                                                  Explanation
     ALTER TABLE table_name                   ALTER TABLE table_name: Identifies the existing table to modify.
@@ -1415,6 +1416,7 @@ CHANGE COLUMN
                                                                  specified existing column.    
                                                                 
 DROP COLUMN
+
   Removes an existing column from a table.
 
       Basic Syntax                                                    Explanation
@@ -1426,6 +1428,7 @@ DROP COLUMN
   * Removing columns can affect indexes, constraints, and database objects that depend on them.
     
 ALTER TABLE: ADD CONSTRAINT
+
    Adds a new integrity constraint to an existing table.
 
       Basic Syntax                                                     Explanation
@@ -1435,7 +1438,9 @@ ALTER TABLE: ADD CONSTRAINT
    CHECK (condition);                         CHECK (condition): Establishes a condition that the data must satisfy.
   
 
-Adding a PRIMARY KEY Constraint                                      Explanation
+Adding a PRIMARY KEY Constraint
+
+        General Syntax                                                 Explanation
     ALTER TABLE table_name                      ALTER TABLE table_name: Identifies the existing table to be modified.
     ADD CONSTRAINT constraint_name              ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
                                                 name. Explicit naming is optional.                  
@@ -1443,14 +1448,18 @@ Adding a PRIMARY KEY Constraint                                      Explanation
                                                 primary key.
 
    
-Adding a UNIQUE Constraint                                           Explanation
+Adding a UNIQUE Constraint 
+
+            General Syntax                                             Explanation
      ALTER TABLE table_name                     ALTER TABLE table_name: Identifies the existing table to be modified.
      ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
                                                 name. Explicit naming is optional.
      UNIQUE (column1, column2);                 UNIQUE (column1, column2): Requires the combination of values across the 
                                                 specified columns to be unique.
     
-Adding a FOREIGN KEY Constraint                                      Explanation
+Adding a FOREIGN KEY Constraint 
+
+          General Syntax                                              Explanation
      ALTER TABLE child_table                    ALTER TABLE table_name: Identifies the child table to be modified.
      ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
                                                 name. Explicit naming is optional.
