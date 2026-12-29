@@ -1357,11 +1357,11 @@ ALTER TABLE Statements
     ALTER TABLE table_name             ALTER TABLE table_name: Identifies the existing table whose structure will be modified.
     alter_option1,                     alter_option: Specifies the structural modification to perform
     alter_option2,                     alter_option1, alter_option2: Allow multiple supported modifications within one 
-                                       statement, separated by commas.
-    ...;
+    ....;                              statement, separated by commas....;
     
-ADD COLUMN    
-      Adds one or more columns to an existing table.
+ADD COLUMN
+
+    Adds one or more columns to an existing table.
   
         Basic Syntax                                                  Explanatinon
     ALTER TABLE table_name                 ALTER TABLE table_name: Identifies the existing table to be modified.
@@ -1373,7 +1373,8 @@ ADD COLUMN
                                          beginning of the table or immediately after the specified existing column. 
                                           
 
-MODIFY COLUMN   
+MODIFY COLUMN 
+
     Changes an existing column's data type or definition without changing its name.
   
         Basic Syntax                                                                  Explanation
@@ -1388,6 +1389,7 @@ MODIFY COLUMN
                                                                 specified existing column.                            
 
 RENAME COLUMN
+
   Changes an existing column's name without changing its data type.
   
          Basic Syntax                                                                 Explanation
@@ -1397,6 +1399,7 @@ RENAME COLUMN
                                                                  specified column while preserving its existing definition.
 
 CHANGE COLUMN
+
   Changes a column's name, definition, or both.
 
         Basic Syntax                                                                  Explanation
