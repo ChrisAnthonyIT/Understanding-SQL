@@ -180,7 +180,7 @@ Editorial Improvements
 
 Important: This is a cleaned-up version of download instructions, not an implementation guide for every current MySQL release. The exact screens and installation options may vary by version.
 
-                                Quick Notes and Guide to assist in Learning SQL
+                           Quick Notes and Guide to assist in Learning SQL
 
 A Database Management System (DBMS) is system software for creating and managing databases. The DBMS manages three important things
   1) DATA  2) DATABASE ENGINE 3) DATABASE SCHEMA
@@ -189,7 +189,7 @@ A Relational Database Management System (RDBMS) is a type of DBMS that stores an
 
 RDBMS is the basis for SQL, MS SQL Server, IBM DB2, ORACLE, MYSQL & MICROSOFT ACCESS.
 
-                                            RDBMS TERMINOLOGIES
+                                      RDBMS TERMINOLOGIES
 TABLE: A Table is also considered a convenient representation of relations. A table is the simplest form of data storage. Each table is given a name.
 
 ROW: A single row in the table is called a tuple. 
@@ -210,7 +210,7 @@ RELATION SCHEMA: is the structure or blueprint of a table in a relational databa
 STRUCTURED QUERY LANGUAGE (SQL): A domain specific language used in programming and designed for managing data held in an RDBMS. SQL is the set of statements with which all programs and users access data in a database.
 SQL enables insertion, updating and deletion of records. The creation of new databases, tables, stored procedures, functions, and views. Setting permissions and controlling access to the databases.
 
-                                        SQL has five sub-languages.
+                                      SQL has five sub-languages.
   1) DQL- Data Query Language: Retrieves and displays data from a database without modifying the stored records.
             Primary Command: SELECT
   2) DDL- Data Definition Language: Defines and modifies database structures, including tables, schemas, and other database objects.
@@ -238,7 +238,7 @@ Relational Database Modeling Diagram is also referred to as Entity Relationship 
 2) Attributes: Represent columns within those tables (e.g., CustomerID, FirstName, LastName).
 3) Relationships: Describe how entities are connected to one another, including one-to-one, one-to-many, and many-to-many relationships.
      
-                                            Levels of ERD
+                                           Levels of ERD
 Conceptual Data Model: is a representation of a system, made up of the composition of concepts, which are used to help interpret or simulate a subject that the model represents. CDM define and illustrate the highest-level relationships between different entities.
         
 Logical Data Model: is a detail specific blueprint that describes how data is organized, structured, and related within a database, without specifying how it will be physically stored. It includes all entities, specifies attributes, primary/composite/foreign keys and normalizes the data.
@@ -254,7 +254,9 @@ Predicate: A condition used to filter data, such as WHERE amount > 1000.
 Pushdown: Moving that filtering operation closer to where the data is retrieved.
    
     
-Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the definitions, purposes, and operational behavior of these statements and constraints. 
+Data integrity constraints, including domain constraints, ensure the accuracy and validity of data within a relational database. SQL operations such as 
+SELECT, INSERT, UPDATE, and DELETE facilitate data retrieval and manipulation while adhering to these constraints. The following sections examine the 
+definitions, purposes, and operational behavior of these statements and constraints. 
 
 The syntax below uses these conventions:
 
@@ -264,9 +266,10 @@ The syntax below uses these conventions:
 
 Placeholder names such as table_name and column_name must be replaced with actual identifiers.
     
-                                              SQL Sub-Languages 
+                                        SQL Sub-Languages 
                                               
-Data Query Language (DQL): Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT, a SQL statement used to retrieve specific data, values, or calculated results from a database.
+Data Query Language (DQL): Retrieves and displays data from a database without modifying the stored records. Its primary command is SELECT, a SQL 
+statement used to retrieve specific data, values, or calculated results from a database.
             
             SELECT statement Syntax
             
@@ -348,8 +351,8 @@ Data Manipulation Language.
     INSERT: Adds new records (rows) to a table. Strings are enclosed '', Numbers are literal '', NULL provides missing value.
 
               Syntax                                                      Bulk Records Insert
-      INSERT INTO table_name                             INSERT INTO table_name (column1, column2, column3)       
-           VALUES (value1, 'value2','value3');                           VALUES (value1, value2, value3);            
+      INSERT INTO table_name                                     INSERT INTO table_name (column1, column2, column3)       
+           VALUES (value1, 'value2','value3');                   VALUES (value1, value2, value3);            
 
       Explaination.
       INSERT INTO: Tells SQL you want to add data.
@@ -371,8 +374,7 @@ Data Manipulation Language.
                                                                            destination_table: The table where the records will be
                                                                            added.   
         SELECT column1, column2, column3                                   SELECT: Retrieves the data you want to copy.
-        FROM source_table;                                                 FROM: Identifies the table containing the original
-                                                                           records.
+        FROM source_table;                                                 FROM: Identifies the table containing the original records.
                                                                            source_table: The table you're copying records from
     
         
@@ -381,7 +383,7 @@ UPDATE: Modifies existing records in a table.
       Basic Syntax                                                 Explanation
         UPDATE: table_name                       UPDATE: Specifies the table containing the records to modify.
         SET: column1 = value1,                   SET: Identifies the columns to update and assigns their new values.
-            column2 = value2
+             column2 = value2
         WHERE: condition;                        WHERE: Specifies which records should be updated.
         
 WHERE: Specifies which records should be updated.
@@ -390,9 +392,9 @@ WHERE: Specifies which records should be updated.
      
       SELECT: column1, column2                                  SELECT: column1, column2              
       FROM: table_name                                          FROM: table_name                      
-        WHERE: condition;                                         WHERE: condition1                    
-                                                                     AND condition2;                                  
-                                                (You can use AND, OR, or NOT to combine or reverse conditions.)            
+      WHERE: condition;                                         WHERE: condition1                    
+                                                                * AND condition2;                                  
+                                                *(You can use AND, OR, or NOT to combine or reverse conditions.)            
 
     WHERE w/Subquery (Scalar Subquery):                                     Explanation                        
     SELECT: column1, column2               SELECT column1, column2: Specifies which columns to retrieve in the final results.
@@ -475,12 +477,12 @@ START TRANSACTION.
 
     Alternative
     BEGIN [WORK];                                           BEGIN: Alternative statement for starting a transaction
-                                                                  WORK: Optional keyword used with BEGIN
+                                                            WORK: Optional keyword used with BEGIN
     
     Full Syntax
     START TRANSACTION                                       START TRANSACTION: Begins a new transaction.
     [WITH CONSISTENT SNAPSHOT | READ WRITE | READ ONLY];    WITH CONSISTENT SNAPSHOT: Establishes a consistent view of data for
-                                                                supported InnoDB transactions.
+                                                            supported InnoDB transactions.
                                                             READ WRITE: Allows the transaction to read and modify data.
                                                             READ ONLY: Restricts modifications to ordinary database tables.
                                                            
@@ -493,11 +495,11 @@ COMMIT.
     
     Full Syntax
     COMMIT [WORK]                         COMMIT: Permanently saves the current transaction.
-                                                  [WORK]: Optional keyword that does not change the operation.
+                                          [WORK]: Optional keyword that does not change the operation.
     [AND [NO] CHAIN]                      [AND CHAIN]: Commits the current transaction and immediately begins another transaction.
-                                                  [AND NO CHAIN]: Commits without automatically starting another transaction.
+                                          [AND NO CHAIN]: Commits without automatically starting another transaction.
     [[NO] RELEASE];                       [RELEASE]: Ends the current client connection after committing.
-                                                  [NO RELEASE]: Keeps the connection open after committing.
+                                          [NO RELEASE]: Keeps the connection open after committing.
                                                   
 ROLLBACK.                                 
 
@@ -508,9 +510,9 @@ ROLLBACK.
     Full Syntax
     ROLLBACK [WORK]                       ROLLBACK: Reverses uncommitted modifications. [WORK]: Optional keyword.
     [AND [NO] CHAIN]                      [AND CHAIN]: Rolls back the current transaction and immediately begins another.
-                                                [AND NO CHAIN]: Rolls back without automatically beginning another transaction.
+                                          [AND NO CHAIN]: Rolls back without automatically beginning another transaction.
     [[NO] RELEASE];                       [RELEASE]: Ends the client connection after rolling back.
-                                                [NO RELEASE]: Keeps the connection open.
+                                          [NO RELEASE]: Keeps the connection open.
 
 SAVEPOINT.
 
@@ -622,51 +624,49 @@ GRANT
      
       Basic Syntax                                          Explanation
         GRANT privilege_type                  GRANT: Assigns database privileges.
-                                                    privilege_type: Specifies the permission being granted.
+                                              privilege_type: Specifies the permission being granted.
         ON database_name.table_name           ON: Identifies the database object receiving the permission.
-                                                    database_name: Specifies the database containing the object.
-                                                    table_name: Identifies the table.
+                                              database_name: Specifies the database containing the object.
+                                              table_name: Identifies the table.
         TO 'username'@'host';                 TO: Identifies the recipient of the privileges.
-                                                    username: Specifies the database user.
-                                                    host: Specifies the host from which the user connects.
+                                              username: Specifies the database user.
+                                              host: Specifies the host from which the user connects.
       
-      Privilege_Types: SELECT, INSERT, UPDATE, DELETE, ALL[PRIVILEDGES], USAGE.
+      Privilege_Types: SELECT, INSERT, UPDATE, DELETE, ALL | * [PRIVILEDGES], USAGE.
           
       Privilege Levels                                     Explanation
-      Global (*_*)            permissions across the entire MySQL server, potentially affecting all databases and their objects.
+      Global (*_*):permissions across the entire MySQL server, potentially affecting all databases and their objects.
           EX. GRANT <privilege>
               ON *_*           
               TO 'user'@'hosts';
               
-      Database (mydb.*)       permissions within a specific database, applying to its tables and other supported database objects. 
+      Database (mydb.*): permissions within a specific database, applying to its tables and other supported database objects. 
           EX. GRANT <privilege>
               ON mydb.*
               TO 'user'@'hosts';
 
-      Table (mydb.tbl)        permissions for a specific table, allowing authorized operations such as SELECT, INSERT, UPDATE, and 
-                              DELETE.
+      Table (mydb.tbl): permissions for a specific table, allowing authorized operations such as SELECT, INSERT, UPDATE, and DELETE.
           EX. GRANT <privilege>
               ON mydb.tbl
               TO 'user'@'hosts';
                               
-      Column:                 permissions for specific columns within a table, restricting which columns a user can access or modify.
+      Column: permissions for specific columns within a table, restricting which columns a user can access or modify.
           EX. GRANT SELECT (Column1,column2)
               UPDATE (column2)
               ON mydb.tbl
               TO 'user'@'host';
                               
-      Stored Procedure:       permissions to execute, modify, or manage stored procedures and functions within a database.
+      Stored Procedure: permissions to execute, modify, or manage stored procedures and functions within a database.
           EX. GRANT EXECUTE
               ON PROCEUDRE mydb.proc_name
               TO 'user'@'host';
               
-      Stored Function:        permissions to invoke/execute the function.
+      Stored Function: permissions to invoke/execute the function.
           EX. GRANT EXECUTE
               ON FUNCTION mydb.func_name
               TO 'user'@''host';
 
-      Proxy.                  Allow one MySQL user account to act on behalf of another account, using the privileges associated with 
-                              the proxied account
+      Proxy: Allow one MySQL user account to act on behalf of another account, using the privileges associated with the proxied account
           EX. GRANT PROXY  
               ON 'proxied'@'host'
               TO 'proxy'@'host';
@@ -675,13 +675,13 @@ REVOKE
        
        Basic Syntax                                         Explanantion
          REVOKE privilege_type                 REVOKE: Removes database privileges.
-                                                     privilege_type: Specifies the permission being revoked.
+                                               privilege_type: Specifies the permission being revoked.
          ON database_name.table_name           ON: Identifies the database object affected.
-                                                     database_name: Specifies the database.
-                                                     table_name: Identifies the table.
+                                               database_name: Specifies the database.
+                                               table_name: Identifies the table.
          FROM 'username'@'host';               FROM: Identifies the user or role losing the privileges.
-                                                     username: Specifies the database user
-                                                     host: Specifies the user's connection host.
+                                               username: Specifies the database user
+                                               host: Specifies the user's connection host.
 
 Account Management Statements
 
@@ -697,10 +697,10 @@ CREATE USER
          CREATE USER [IF NOT EXISTS] 'username'@'host'      The CREATE USER statement creates a new database user account
                                                             IF NOT EXISTS: Optional clause that prevents an error if the specified 
                                                             account already exists, producing a warning instead.
-                                                                username: Specifies the name of the new user account.
+                                                            username: Specifies the name of the new user account.
                                                             @'host': Specifies the host from which the user is permitted to connect.
          IDENTIFIED BY 'password';                          IDENTIFIED BY: Specifies the authentication password for the account.
-                                                                password: Defines the password assigned to the user.
+                                                            password: Defines the password assigned to the user.
 
 DROP USER
 
@@ -709,8 +709,8 @@ DROP USER
 
           Basic Syntax                                                              Explanation
             DROP USER [IF EXISTS] 'username'@'host';         DROP USER: Removes the specified database user account.
-                                                                  IF EXISTS: Optional clause that prevents an error if the specified 
-                                                                  user account does not exist.
+                                                             IF EXISTS: Optional clause that prevents an error if the specified 
+                                                             user account does not exist.
                                                              username: Identifies the user account to be removed.
                                                              host: Specifies the host associated with the user account
          
@@ -990,7 +990,7 @@ from column definitions and can enforce rules involving one or multiple columns.
 
 There are several types of data integrity constraints enforced by a database. Domain, Entity, Referential, and User-Defined integrity constraints.
 
-                                                Domain Integrity
+                                          Domain Integrity
 
 Domain Integrity ensures that values stored within database columns comply with predefined data types, formats, ranges, and constraints. SQL data types 
 help enforce these requirements. SQL includes several core data types commonly supported across database vendors. Database vendors are companies and 
