@@ -1355,23 +1355,23 @@ ALTER TABLE Statements
        data.
 
       General Syntax                                                     Explanation
-    ALTER TABLE table_name             ALTER TABLE table_name: Identifies the existing table whose structure will be modified.
-    alter_option1,                     alter_option: Specifies the structural modification to perform
-    alter_option2,                     alter_option1, alter_option2: Allow multiple supported modifications within one 
-    ....;                              statement, separated by commas....;
+      ALTER TABLE table_name             ALTER TABLE table_name: Identifies the existing table whose structure will be modified.
+      alter_option1,                     alter_option: Specifies the structural modification to perform
+      alter_option2,                     alter_option1, alter_option2: Allow multiple supported modifications within one 
+      ....;                              statement, separated by commas....;
     
 ADD COLUMN
 
-    Adds one or more columns to an existing table.
+      Adds one or more columns to an existing table.
   
         Basic Syntax                                                  Explanatinon
-    ALTER TABLE table_name                 ALTER TABLE table_name: Identifies the existing table to be modified.
-    ADD COLUMN column_name datatype        ADD COLUMN column_name datatype: Adds a new column with the specified name and data 
-                                         type.       
-    [constraints]                          [constraints]: Optional column constraints and attributes that define rules or 
-                                         properties for the new column.
-    [FIRST | AFTER existing_column];       [FIRST | AFTER existing_column]: Optionally positions the new column at the 
-                                         beginning of the table or immediately after the specified existing column. 
+      ALTER TABLE table_name                 ALTER TABLE table_name: Identifies the existing table to be modified.
+      ADD COLUMN column_name datatype        ADD COLUMN column_name datatype: Adds a new column with the specified name and data 
+                                             type.       
+      [constraints]                          [constraints]: Optional column constraints and attributes that define rules or 
+                                             properties for the new column.
+      [FIRST | AFTER existing_column];       [FIRST | AFTER existing_column]: Optionally positions the new column at the 
+                                             beginning of the table or immediately after the specified existing column. 
                                           
 
 MODIFY COLUMN 
@@ -1391,33 +1391,33 @@ MODIFY COLUMN
 
 RENAME COLUMN
 
-  Changes an existing column's name without changing its data type.
+    Changes an existing column's name without changing its data type.
   
          Basic Syntax                                                                 Explanation
-   ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
-                                                                 modified                                    
-   RENAME COLUMN old_column_name TO new_column_name;             RENAME COLUMN old_column_name TO new_column_name: Renames the 
-                                                                 specified column while preserving its existing definition.
+     ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
+                                                                   modified                                    
+     RENAME COLUMN old_column_name TO new_column_name;             RENAME COLUMN old_column_name TO new_column_name: Renames the 
+                                                                   specified column while preserving its existing definition.
 
 CHANGE COLUMN
 
-  Changes a column's name, definition, or both.
+    Changes a column's name, definition, or both.
 
         Basic Syntax                                                                  Explanation
-   ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
-                                                                 modified.        
-   CHANGE COLUMN old_column_name new_column_name datatype        CHANGE COLUMN old_column_name new_column_name new_datatype: 
-                                                                 Identifies the existing column, specifies its new name, and 
-                                                                 defines its data type        
-   [constraints]                                                 [constraints]: Optional column constraints and attributes 
-                                                                 that define rules or properties for the new column.
-   [FIRST | AFTER existing_column];                              [FIRST | AFTER existing_column]: Optionally positions the new
-                                                                 column at the beginning of the table or immediately after the 
-                                                                 specified existing column.    
+     ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
+                                                                   modified.        
+     CHANGE COLUMN old_column_name new_column_name datatype        CHANGE COLUMN old_column_name new_column_name new_datatype: 
+                                                                   Identifies the existing column, specifies its new name, and 
+                                                                   defines its data type        
+     [constraints]                                                 [constraints]: Optional column constraints and attributes 
+                                                                   that define rules or properties for the new column.
+     [FIRST | AFTER existing_column];                              [FIRST | AFTER existing_column]: Optionally positions the new
+                                                                   column at the beginning of the table or immediately after the 
+                                                                   specified existing column.    
                                                                 
 DROP COLUMN
 
-  Removes an existing column from a table.
+    Removes an existing column from a table.
 
       Basic Syntax                                                    Explanation
     ALTER TABLE table_name                    ALTER TABLE table_name: Identifies the existing table to be modified.
@@ -1429,18 +1429,18 @@ DROP COLUMN
     
 ALTER TABLE: ADD CONSTRAINT
 
-   Adds a new integrity constraint to an existing table.
+    Adds a new integrity constraint to an existing table.
 
       Basic Syntax                                                     Explanation
-   ALTER TABLE table_name                     ALTER TABLE table_name: Identifies the existing table to be modified.
-   ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified name.
-                                              Explicit naming is optional.
-   CHECK (condition);                         CHECK (condition): Establishes a condition that the data must satisfy.
+     ALTER TABLE table_name                     ALTER TABLE table_name: Identifies the existing table to be modified.
+     ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified name.
+                                                Explicit naming is optional.
+     CHECK (condition);                         CHECK (condition): Establishes a condition that the data must satisfy.
   
 
 Adding a PRIMARY KEY Constraint
 
-        General Syntax                                                 Explanation
+      General Syntax                                                 Explanation
     ALTER TABLE table_name                      ALTER TABLE table_name: Identifies the existing table to be modified.
     ADD CONSTRAINT constraint_name              ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
                                                 name. Explicit naming is optional.                  
