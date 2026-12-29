@@ -990,7 +990,7 @@ from column definitions and can enforce rules involving one or multiple columns.
 
 There are several types of data integrity constraints enforced by a database. Domain, Entity, Referential, and User-Defined integrity constraints.
 
-                                          Domain Integrity
+                                      Domain Integrity
 
 Domain Integrity ensures that values stored within database columns comply with predefined data types, formats, ranges, and constraints. SQL data types 
 help enforce these requirements. SQL includes several core data types commonly supported across database vendors. Database vendors are companies and 
@@ -1036,7 +1036,7 @@ time. A default value must be compatible with the column's data type.
 Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain 
 consistency when specific values are omitted during data insertion.
                                                             
-                                              Entity Integrity
+                                       Entity Integrity
                                                           
 Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary 
 key that cannot contain NULL or duplicate values.
@@ -1095,7 +1095,7 @@ one primary key, which may consist of a single column or multiple columns, known
 MySQL provides the AUTO_INCREMENT attribute to automatically generate numeric values for new rows. When applied to a primary key column, it generates 
 identifiers that typically increase by one each time a new row is inserted.
 
-                               Entity Integrity    UUID Universal Unique Identifier
+                          Entity Integrity    UUID Universal Unique Identifier
 
 A UUID (Universally Unique Identifier) is a 128-bit identifier used to uniquely identify records or objects without relying on sequential numbering.
 Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate identifiers designed to be unique across different systems.
@@ -1190,7 +1190,7 @@ constraint prevents them.
 Key distinction: UNIQUE controls whether values can be repeated. NOT NULL controls whether values must be provided. Combining both constraints requires 
 each row to contain a non-NULL, unique value.
 
-                                          Referential Integrity
+                                        Referential Integrity
 
 Referential integrity is a data integrity constraint that ensures relationships between tables remain consistent and valid by requiring foreign key 
 values to reference existing primary or unique key values in a related table, or contain NULL when permitted.
