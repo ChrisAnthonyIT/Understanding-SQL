@@ -990,7 +990,7 @@ from column definitions and can enforce rules involving one or multiple columns.
 
 There are several types of data integrity constraints enforced by a database. Domain, Entity, Referential, and User-Defined integrity constraints.
 
-                                                        Domain Integrity
+                                                Domain Integrity
 
 Domain Integrity ensures that values stored within database columns comply with predefined data types, formats, ranges, and constraints. SQL data types 
 help enforce these requirements. SQL includes several core data types commonly supported across database vendors. Database vendors are companies and 
@@ -1036,7 +1036,7 @@ time. A default value must be compatible with the column's data type.
 Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain 
 consistency when specific values are omitted during data insertion.
                                                             
-                                                          Entity Integrity
+                                                 Entity Integrity
                                                           
 Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary 
 key that cannot contain NULL or duplicate values.
@@ -1198,28 +1198,270 @@ values to reference existing primary or unique key values in a related table, or
 Key Components
 
     Primary Key (PK): Uniquely identifies each record in a table.
-        
-        Foreign Key (FK): Establishes a relationship between tables              
-        by referencing a primary or unique key in another table.
-        
-        FOREIGN KEY Constraint: Enforces referential integrity by 
-        preventing operations that would violate the relationship 
-        between tables.
+    Foreign Key (FK): Establishes a relationship between tables by referencing a primary or unique key in another table.
+    FOREIGN KEY Constraint: Enforces referential integrity by preventing operations that would violate the relationship 
+    between tables.    
         
 How Referential Integrity Operates
 
-        INSERT: Prevents inserting a foreign key value that does not exist in the referenced table.
-        UPDATE: Prevents modifications that would violate an established foreign key relationship.
-        DELETE: Prevents deleting referenced records when doing so would violate referential integrity, unless an appropriate referential action is 
-        defined.
+    INSERT:The INSERT statement adds records to a table. A FOREIGN KEY constraint prevents inserting a non-NULL foreign key 
+    value that does not exist in the referenced parent table. 
+    
+               General Syntax                                               Explanation 
+               
+    INSERT INTO child_table                    INSERT INTO child_table: Specifies the child table receiving the new record.   
+    (column1, foreign_key_column)              (column1, foreign_key_column): Identifies the columns receiving values
+    VALUES (value1, foreign_key_value);        VALUES (value1, foreign_key_value): Supplies the values to insert, including a 
+                                               foreign key value that must reference an existing parent record.
+      
+    UPDATE: The UPDATE statement modifies existing records. FOREIGN KEY constraints prevent updates that would create invalid 
+    relationships between tables. 
+
+              General Syntax                                                Explanation
+              
+    UPDATE child_table                         UPDATE child_table: Specifies the child table containing records to modify.
+    SET foreign_key_column = new_value         SET foreign_key_column = new_value: Assigns a new value to the foreign key 
+                                                column. 
+    WHERE condition;                           WHERE condition: Identifies which records to update.
+    
+    DELETE:The DELETE statement removes records from a table. FOREIGN KEY constraints can prevent deleting parent records 
+    that are referenced by child records, depending on the configured referential action. 
+
+              General Syntax                                                Explanation
+              
+    DELETE FROM parent_table             DELETE FROM parent_table: Specifies the parent table containing records to delete.  
+    WHERE condition;                     WHERE condition: Identifies which records to remove.
+
+    Deleting referenced parent records may be restricted or may trigger changes to related child records, depending on the 
+    FOREIGN KEY constraint.
         
 Referential Actions
 
-        RESTRICT: Prevents deletion or modification of a referenced record when related records exist.
-        CASCADE: Automatically propagates deletions or updates to related records.
-        SET NULL: Sets related foreign key values to NULL when the referenced record is deleted or updated, provided the columns permit NULL.
-        NO ACTION: In MySQL, operates like RESTRICT.
+    Referential Actions are rules associated with foreign key constraints that determine what happens to related records 
+    in a child table when a referenced record in the parent table is updated or deleted. Referential actions help 
+    maintain referential integrity by preventing invalid relationships between tables or automatically adjusting related 
+    records.
+    
+    Referential actions are defined using two clauses:
 
-Key Distinction: Entity integrity ensures that each record is uniquely identifiable through its primary key, while referential integrity ensures that 
-relationships between records in different tables remain valid.
+      ON DELETE: Specifies what happens to related records in the child table when a referenced record in the parent table is 
+      deleted.
+      ON UPDATE: Specifies what happens to related records in the child table when a referenced key value in the parent table 
+      is updated.
+
+        Basic Syntax                                                        Explanation
+        FOREIGN KEY (column_name)                      OREIGN KEY (column_name): Identifies the column in the child table 
+                                                       that references a key in the parent table.
+        REFERENCES parent_table(parent_column)         REFERENCES: Establishes the relationship between the child table and 
+                                                       parent table.
+                                                       parent_table: Specifies the parent table containing the referenced key.
+                                                       parent_column: Identifies the referenced column in the parent table.
+        ON DELETE action                               ON DELETE: Defines the action performed when a referenced parent 
+                                                       record is deleted.
+        ON UPDATE action;                              ON UPDATE: Defines the action performed when a referenced parent key 
+                                                       is updated.
+                                                       action: Specifies the referential action to apply, such as CASCADE, 
+                                                       RESTRICT, SET NULL, or NO ACTION.
+
+    RESTRICT: Prevents deletion or modification of a referenced record when related records exist.
+    CASCADE: Automatically propagates deletions or updates to related records.
+    SET NULL: Sets related foreign key values to NULL when the referenced record is deleted or updated, provided the columns 
+    permit NULL.
+    NO ACTION: In MySQL, operates like RESTRICT.
+
+        Extended Synttax                                                        Explanation
+    CREATE TABLE child_table (                                  CREATE TABLE child_table: Creates a new child table.
+    column1 datatype PRIMARY KEY,                               column1 datatype PRIMARY KEY: Defines a column as the primary 
+                                                                key.
+    column2 datatype,                                           column2 datatype: Defines the column that will reference the 
+                                                                parent table.
+    column3 datatype,                                           column3 datatype: Defines an additional column.
+    CONSTRAINT constraint_name                                  CONSTRAINT constraint_name: Assigns a name to the foreign key                                                                 constraint.
+    FOREIGN KEY (column2)                                       FOREIGN KEY (column2): Establishes column2 as the foreign key.
+    REFERENCES parent_table(parent_column)                      REFERENCES parent_table(parent_column): Identifies the parent 
+                                                                table and referenced column.
+    ON DELETE {CASCADE | RESTRICT | SET NULL | NO ACTION}       ON DELETE: Determines how deleting a referenced parent record 
+                                                                affects matching child records.
+    ON UPDATE {CASCADE | RESTRICT | SET NULL | NO ACTION}       ON UPDATE: Determines how changing a referenced parent key 
+    );                                                          affects matching child records.      
+    
+
+Key Distinction: Entity integrity ensures that each record is uniquely identifiable through its primary key, while 
+referential integrity ensures that relationships between records in different tables remain valid.
+
+Check Constraints 
+    
+    Check Constraint is a SQL integrity constraint used to enforce specific conditions on values stored in a database table.
+    It ensures that data satisfies a defined rule before it is inserted or updated. CHECK constraints help maintain domain 
+    integrity by restricting values to acceptable ranges, formats, or conditions. They can also enforce rules involving 
+    multiple columns. CHECK constraints can be defined at two levels:
+
+      Column-Level CHECK Constraint: Applies a condition to a single column.
+      Table-Level CHECK Constraint: Applies a condition that can reference one or multiple columns within the same table.
+
+    Column Level Check Constraint: is defined directly within a column declaration. It restricts the values that can be 
+    stored in that particular column.
+    
+          General Syntax                                                Explanation
+      CREATE TABLE table_name (                  CREATE TABLE table_name: Creates a new table with the specified name.
+      column1 datatype                           column1 datatype: Defines the column receiving the constraint and its data 
+                                                 type.
+        CONSTRAINT constraint_name               CONSTRAINT constraint_name: Optionally assigns a name to the constraint.
+        CHECK (condition) ENFORCED,              CHECK (condition): Defines the logical condition that the column's values 
+                                                 must satisfy.
+                                                 ENFORCED: Requires MySQL to enforce the constraint; enabled by default
+      column2 datatype                           column2 datatype: Defines an additional column and its data type.
+      );
         
+   Table Level Check Constraint: is defined separately from individual column declarations. It can evaluate conditions 
+   involving one or multiple columns within the same table.
+
+         General Syntax                                                 Explanation
+     CREATE TABLE table_name (               CREATE TABLE table_name: Creates a new table with the specified name. 
+     column1 datatype,                       column1, column2, column3 datatype: Define the table's columns and their 
+     column2 datatype,                       respective data types.
+     column3 datatype,                       .....
+     CONSTRAINT constraint_name              CONSTRAINT constraint_name: Optionally assigns a name to the constraint.
+     CHECK (condition) ENFORCED              CHECK (condition): Defines a logical condition involving one or multiple columns.
+     );                                      ENFORCED: Enables enforcement of the constraint; applied by default.
+
+   * CHECK Constraint Enforcement.
+     ENFORCED: Evaluates and enforces the CHECK condition
+     
+  Disabling Check Constraint Enforcement. NOT ENFORCED: Defines the constraint without enforcing its condition.
+
+        General Syntax                                                   Explanation
+    ALTER TABLE table_name                        ALTER TABLE table_name: Identifies the existing table containing the CHECK 
+                                                  constraint.   
+    ALTER CHECK constraint_name NOT ENFORCED;     ALTER CHECK constraint_name: Identifies the CHECK constraint to modify.  
+                                                  NOT ENFORCED: Disables enforcement of the specified CHECK constraint 
+                                                  without removing it.
+
+  Adding CHECK Constraint to an Existing table: The ALTER TABLE statement allows CHECK constraints to be added to existing 
+  tables.
+
+        General Syntax                                                  Explanation
+    ALTER TABLE table_name                   ALTER TABLE table_name: Identifies the existing table to modify.
+    ADD CONSTRAINT constraint_name           ADD CONSTRAINT constraint_name: Adds a constraint with the specified name.  
+    CHECK (condition) ENFORCED;              CHECK (condition): Defines the logical condition that must be satisfied.
+                                             ENFORCED: Enables enforcement of the constraint; applied by default.
+  
+ALTER TABLE Statements
+  
+       Alter Table statements allow us to modify the structure of an existing database table without recreating it manually.
+       It allows users to add, modify, rename, or delete columns; manage constraints and indexes; rename tables; and change 
+       certain table properties. Existing data is generally preserved, although some structural changes may modify or remove 
+       data.
+
+      General Syntax                                                     Explanation
+    ALTER TABLE table_name             ALTER TABLE table_name: Identifies the existing table whose structure will be modified.
+    alter_option1,                     alter_option: Specifies the structural modification to perform
+    alter_option2,                     alter_option1, alter_option2: Allow multiple supported modifications within one 
+                                       statement, separated by commas.
+    ...;
+    
+       ADD COLUMN    
+  Adds one or more columns to an existing table.
+  
+        Basic Syntax                                                  Explanatinon
+  ALTER TABLE table_name                 ALTER TABLE table_name: Identifies the existing table to be modified.
+  ADD COLUMN column_name datatype        ADD COLUMN column_name datatype: Adds a new column with the specified name and data 
+                                         type.       
+  [constraints]                          [constraints]: Optional column constraints and attributes that define rules or 
+                                         properties for the new column.
+  [FIRST | AFTER existing_column];       [FIRST | AFTER existing_column]: Optionally positions the new column at the 
+                                         beginning of the table or immediately after the specified existing column. 
+                                          
+
+      MODIFY COLUMN   
+  Changes an existing column's data type or definition without changing its name.
+  
+        Basic Syntax                                                                  Explanation
+  ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
+                                                                modified.
+  MODIFY COLUMN column_name new_datatype [constraints]          MODIFY COLUMN column_name new_datatype: Modifies the existing 
+                                                                column's definition while retaining its name.
+                                                                [constraints]: Optional column constraints and attributes 
+                                                                that define rules or properties for the new column.
+  [FIRST | AFTER existing_column];                              FIRST | AFTER existing_column: Optionally positions the new 
+                                                                column at the beginning of the table or immediately after the 
+                                                                specified existing column.                            
+
+     RENAME COLUMN
+  Changes an existing column's name without changing its data type.
+  
+         Basic Syntax                                                                 Explanation
+  ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
+                                                                modified                                    
+  RENAME COLUMN old_column_name TO new_column_name;             RENAME COLUMN old_column_name TO new_column_name: Renames the 
+                                                                specified column while preserving its existing definition.
+
+     CHANGE COLUMN
+  Changes a column's name, definition, or both.
+
+        Basic Syntax                                                                  Explanation
+  ALTER TABLE table_name                                        ALTER TABLE table_name: Identifies the existing table to be 
+                                                                modified.        
+  CHANGE COLUMN old_column_name new_column_name datatype        CHANGE COLUMN old_column_name new_column_name new_datatype: 
+                                                                Identifies the existing column, specifies its new name, and 
+                                                                defines its data type        
+  [constraints]                                                 [constraints]: Optional column constraints and attributes 
+                                                                that define rules or properties for the new column.
+  [FIRST | AFTER existing_column];                              [FIRST | AFTER existing_column]: Optionally positions the new
+                                                                column at the beginning of the table or immediately after the 
+                                                                specified existing column.    
+                                                                
+     DROP COLUMN
+  Removes an existing column from a table.
+
+      Basic Syntax                                                    Explanation
+  ALTER TABLE table_name                    ALTER TABLE table_name: Identifies the existing table to be modified.
+  DROP COLUMN column1,                      DROP COLUMN column1, DROP COLUMN column2, DROP COLUMN column3: Removes multiple 
+  DROP COLUMN column2,                      specified columns in a single statement.
+  DROP COLUMN column3;
+
+  * Removing columns can affect indexes, constraints, and database objects that depend on them.
+  
+  
+ALTER TABLE: ADD CONSTRAINT
+  Adds a new integrity constraint to an existing table.
+
+      Basic Syntax                                                     Explanation
+ ALTER TABLE table_name                     ALTER TABLE table_name: Identifies the existing table to be modified.
+ ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified name.
+                                            Explicit naming is optional.
+ CHECK (condition);                         CHECK (condition): Establishes a condition that the data must satisfy.
+  
+
+   Adding a PRIMARY KEY Constraint                                      Explanation
+    ALTER TABLE table_name                      ALTER TABLE table_name: Identifies the existing table to be modified.
+    ADD CONSTRAINT constraint_name              ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
+                                                name. Explicit naming is optional.                  
+    PRIMARY KEY (column1);                      PRIMARY KEY (column1): Establishes the specified column as the table's 
+                                                primary key.
+
+   
+   Adding a UNIQUE Constraint                                           Explanation
+     ALTER TABLE table_name                     ALTER TABLE table_name: Identifies the existing table to be modified.
+     ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
+                                                name. Explicit naming is optional.
+     UNIQUE (column1, column2);                 UNIQUE (column1, column2): Requires the combination of values across the 
+                                                specified columns to be unique.
+    
+   Adding a FOREIGN KEY Constraint                                      Explanation
+     ALTER TABLE child_table                    ALTER TABLE table_name: Identifies the child table to be modified.
+     ADD CONSTRAINT constraint_name             ADD CONSTRAINT constraint_name: Adds a new constraint with the specified 
+                                                name. Explicit naming is optional.
+     FOREIGN KEY (column1)                      FOREIGN KEY (column1): Identifies the column establishing a relationship with 
+                                                another table.
+     REFERENCES parent_table (column2)          REFERENCES parent_table (column2): Identifies the referenced table and column.
+     ON DELETE CASCADE                          ON DELETE CASCADE: Automatically deletes related child records when the 
+                                                referenced parent record is deleted.                   
+     ON UPDATE CASCADE;                         ON UPDATE CASCADE: Automatically updates related foreign key values when the 
+                                                referenced parent key changes.
+    
+    
+     
+   
+    
+       
