@@ -1519,11 +1519,14 @@ Query Foreign Key Constraints by Table
       
        * This is useful for identifying which foreign key constraints exist on a particular table.
 
-               SQL Clauses: Sorting & Grouping | Filtering & Limiting | Conditional Operators
+                  SQL Clauses: Sorting & Grouping | Filtering & Limiting | Conditional Operators
+
+                                    
+                                    Filtering, Grouping, and Sorting Data
 
 ORDER BY
 
-      Sort query results in ascending/descending order based on one or more columns or expressions. It can also be combined with
+      Sorts query results in ascending/descending order based on one or more columns or expressions. It can also be combined with
       GROUP BY to sort grouped results. 
 
         Basic Syntax                                                  Explanation
@@ -1553,4 +1556,132 @@ ORDER BY with GROUP BY
       column1 [ASC | DESC],                          results by the specified column and calculated aggregate value.
       alias_name [ASC | DESC]
       [LIMIT number_of_rows];                        [LIMIT number_of_rows]: Optionally restricts the number of results 
-                                                     returned.                        
+                                                     returned.     
+                                                     
+HAVING Clause with Multiple Conditions
+
+      The HAVING clause filters groups after they have been formed by the GROUP BY clause. It applies conditions to grouped
+      records, typically using aggregate functions such as COUNT(), SUM(), AVG(), MIN(), and MAX().
+
+      The HAVING clause is commonly used with GROUP BY to filter groups based on specified conditions. When GROUP BY is omitted, 
+      HAVING can filter the result of an aggregate query as a whole.
+
+        Extended Syntax                                                                     Explanation
+      SELECT column1,                                                       SELECT column1, aggregate_function1(column2), 
+       aggregate_function1(column2),                                        aggregate_function2(column3): Specifies the 
+       aggregate_function2(column3)                                         grouping column and aggregate calculations 
+                                                                            performed on each group.
+      FROM table_name                                                       FROM table_name: Identifies the table containing 
+                                                                            the records
+      [WHERE condition]                                                     [WHERE condition]: Optionally filters individual 
+                                                                            rows before grouping.
+      GROUP BY column1                                                      GROUP BY column1: Groups records containing matching 
+                                                                            values.
+      HAVING aggregate_function1(column2) comparison_operator value1        HAVING aggregate_function1(column2) 
+                                                                            comparison_operator value1: Establishes the first 
+                                                                            condition used to filter grouped results.
+      [AND | OR aggregate_function2(column3) comparison_operator value2]    [AND | OR aggregate_function2(column3) 
+                                                                            comparison_operator value2]: Optionally introduces 
+                                                                            an additional condition using AND to require both 
+                                                                            conditions or OR to allow either condition
+      [ORDER BY column1 [ASC | DESC]];                                      [ORDER BY column1 [ASC | DESC]]: Optionally sorts 
+                                                                            the filtered results in ascending or descending      
+                                                                            order.
+                                                                            
+      * Key Distinction: WHERE filters individual rows, GROUP BY organizes rows into groups, HAVING filters those groups, and
+      ORDER BY sorts the resulting records.
+
+                                                SQL: Filtering & Limiting
+
+      Filtering and Limiting are SQL operations used to control which records appear in query results and how many records are 
+      returned. The WHERE and HAVING clauses filter records based on specified conditions, while the LIMIT clause restricts the 
+      number of records returned.
+
+      These operations can be combined with GROUP BY, ORDER BY, aggregate functions, and subqueries to retrieve more specific 
+      results.      
+
+The WHERE clause filters individual records based on specified conditions before grouping or aggregation occurs. Only records 
+  satisfying the conditions are included in subsequent query operations.
+
+        General Syntax                                                     Explanation
+      SELECT column1, column2, ...                   SELECT column1, column2, ...: Specifies the columns to retrieve.
+      FROM table_name                                FROM table_name: Identifies the table containing the records.
+      WHERE condition1                               WHERE condition1: Filters individual records based on the specified 
+                                                     condition.
+      [AND | OR condition2]                          [AND | OR condition2]: Optionally introduces additional conditions using
+                                                     AND to require both conditions or OR to require at least one
+      [ORDER BY column1 [ASC | DESC]]                [ORDER BY column1 [ASC | DESC]]: Optionally sorts the filtered records in 
+                                                     ascending or descending order
+      [LIMIT row_count];                             [LIMIT row_count]: Optionally restricts the number of records returned.
+
+The HAVING clause filters grouped records based on specified conditions, commonly involving aggregate functions. Unlike WHERE, 
+  which filters individual rows before grouping, HAVING evaluates conditions after groups have been formed.
+
+        General Syntax                                                           Explanation
+      SELECT column1, aggregate_function(column2)           SELECT column1, aggregate_function(column2):Specifies the grouping 
+                                                            column and aggregate calculation to retrieve.                              FROM table_name                                       FROM table_name: Identifies the table containing the records.
+      [WHERE condition]                                     [WHERE condition]: Optionally filters individual records before 
+                                                            grouping.
+      GROUP BY column1                                      GROUP BY column1: Groups records containing matching values.
+      HAVING aggregate_function(column2)                    HAVING aggregate_function(column2) 
+      comparison_operator value                             comparison_operator value: Filters groups according 
+                                                            to the specified aggregate condition.
+      [AND | OR aggregate_function(column3)                 [AND | OR aggregate_function(column3) 
+      comparison_operator value2]                           comparison_operator value2]: Optionally introduces another condition 
+                                                            using AND or OR.
+      [ORDER BY column1 [ASC | DESC]]                       [ORDER BY column1 [ASC | DESC]]: Optionally sorts the filtered groups
+      [LIMIT row_count];                                    [LIMIT row_count]: Optionally restricts the number of grouped 
+                                                            results returned.
+
+A subquery in the HAVING clause is a nested SELECT statement that provides a value or result used to filter groups. The outer 
+  query groups records, and the subquery supplies information that helps determine which groups meet the specified condition.
+
+       General Syntax                                                           Explanation
+       
+      SELECT column1, aggregate_function(column2)         SELECT column1, aggregate_function(column2): Specifies the grouping 
+                                                          column and aggregate calculation returned by the outer query.     
+      FROM table_name                                     FROM table_name: Identifies the table containing the outer query's 
+                                                          records.
+      [WHERE condition]                                   [WHERE condition]: Optionally filters individual records before 
+                                                          grouping.
+      GROUP BY column1                                    GROUP BY column1: Groups records containing matching values.
+      HAVING aggregate_function(column2)                  HAVING aggregate_function(column2) comparison_operator: Compares 
+      comparison_operator                                 each group's aggregate result against the value returned by the 
+                                                          subquery.
+      (
+        SELECT aggregate_function(column3)                (SELECT aggregate_function(column3) FROM table_name2 [WHERE   
+        FROM table_name2                                  condition]): Executes a nested query that returns a single aggregate 
+        [WHERE condition]                                 value for comparison.                                 
+      )
+      [ORDER BY column1 [ASC | DESC]]                     [ORDER BY column1 [ASC | DESC]]: Optionally sorts the qualifying 
+                                                          groups.
+      [LIMIT row_count];                                  [LIMIT row_count]: Optionally restricts the number of groups returned.
+
+
+The LIMIT clause restricts the maximum number of records returned by a SELECT query. It is commonly used with ORDER BY to 
+  retrieve a specified number of records in a predictable order.
+
+         General Syntax                                                      Explanation
+
+      SELECT column1, column2, ...                 SELECT column1, column2, ...: Specifies the columns to retrieve.
+      FROM table_name                              FROM table_name: Identifies the table containing the records.
+      [WHERE condition]                            [WHERE condition]: Optionally filters records based on specified conditions.
+      [ORDER BY column1 [ASC | DESC]]              [ORDER BY column1 [ASC | DESC]]: Optionally sorts records before 
+                                                   applying the limit.
+      LIMIT row_count;                             LIMIT row_count: Specifies the maximum number of records returned.
+      
+
+The OFFSET clause specifies how many records to skip before the LIMIT clause determines how many records to return. It is 
+  commonly used for pagination, where query results are divided into smaller sets.
+
+        General Syntax                                                       Explanation
+
+      SELECT column1, column2, ...                 SELECT column1, column2, ...: Specifies the columns to retrieve.
+      FROM table_name                              FROM table_name: Identifies the table containing the records.
+      [WHERE condition]                            [WHERE condition]: Optionally filters records based on specified conditions.
+      [ORDER BY column1 [ASC | DESC]]              [ORDER BY column1 [ASC | DESC]]: Optionally sorts records before limiting the 
+                                                   results.          
+      LIMIT row_count OFFSET offset_count;         LIMIT row_count OFFSET offset_count: Specifies the maximum number of records 
+                                                   returned and the number of records skipped before retrieval begins
+
+                                      SQL: Conditional Operators
