@@ -742,9 +742,9 @@ ALTER USER
 Data Definition Language
 
         Data Definition Language (DDL) is a category of SQL commands used to define and manage database structures, including 
-      databases, tables, indexes, views, triggers, stored procedures, and functions.. Its primary commands include CREATE, ALTER, 
-      DROP, TRUNCATE, and RENAME.Since we've already covered CREATE USER in the Account Management section, we'll exclude it here 
-      and focus on database structures.
+      databases, tables, indexes, views, triggers, stored procedures, and functions.. Its primary commands include CREATE, 
+      ALTER, DROP, TRUNCATE, and RENAME.Since we've already covered CREATE USER in the Account Management section, we'll exclude 
+      it here and focus on database structures.
 
 CREATE DATABASE.
 
@@ -752,7 +752,8 @@ CREATE DATABASE.
 
       Basic Syntax                                                       Explanation
         CREATE DATABASE database_name;                    CREATE DATABASE: Creates a new database.
-                                                          database_name: Specifies the name of the database.must be replaced with 
+                                                          database_name: Specifies the name of the database.must be replaced 
+                                                          with 
                                                           actual identifiers.
                                                         
       Full syntax                                                         Explanation
@@ -790,10 +791,12 @@ CREATE TABLE.
           REFERENCES referenced_table(column_name)])      REFERENCES: Identifies the referenced table and column.
          [ENGINE = engine_name];                          ENGINE: Specifies the table's storage engine.
 
-    EX.This statement creates a junction table, Its purpose is to establish a many-to-many relationship between students & courses.
+    EX.This statement creates a junction table, Its purpose is to establish a many-to-many relationship between students & 
+    courses.
     
       CREATE TABLE Student_Course                           Creates a table named Student_Course.           
-      (S_ID INT NOT NULL, C_ID INT NOT NULL,            	  Creates an integer column for the student/course ID. It cannot be empty.
+      (S_ID INT NOT NULL, C_ID INT NOT NULL,            	Creates an integer column for the student/course ID. It cannot be 
+                                                            empty.
       PRIMARY KEY (S_ID, C_ID),                             Creates a composite primary key using both columns.
       FOREIGN KEY (S_ID) ,                                  Identifies S_ID as a foreign key. 
                  REFERENCES Students (Student_ID)           Connects S_ID to Student_ID in the students table.           
@@ -804,7 +807,8 @@ CREATE TABLE.
 CREATE INDEX
 
       Create Index creates an index on one or more table columns to improve data retrieval performance. An INDEX is a seperate, 
-    sorted data structure built from one or more columns of a table so the database can locate matching rows without scanning every 
+    sorted data structure built from one or more columns of a table so the database can locate matching rows without scanning 
+    every 
     row in a table.
 
     Basic Syntax                                                        Explanation
@@ -828,21 +832,21 @@ CREATE VIEW
 
      Basic Syntax                                                             Explanation
       CREATE VIEW view_name                          CREATE VIEW: Creates a new view.
-                                                   view_name: Specifies the view name.
+                                                     view_name: Specifies the view name.
          AS                                          AS: Introduces the query defining the view.
       SELECT column1, column2                        SELECT: Specifies the data returned by the view.
       FROM table_name;                               FROM: Identifies the source table.
 
 
-     Full Syntax                                                              Explanation
-       CREATE [OR REPLACE] VIEW view_name            CREATE VIEW: Creates a new view.
-                                                   view_name: Specifies the view name.  
-          AS                                         AS: Introduces the query defining the view
-       SELECT column1, column2, ...                  SELECT: Specifies the data returned by the view.
-       FROM table_name                               FROM: Identifies the source table.
-       [WHERE condition]                             WHERE: Optionally filters the returned rows.
-       [WITH CHECK OPTION];                          WITH CHECK OPTION: Restricts modifications through an updatable view to rows 
-                                                   satisfying its conditions.
+     Full Syntax                                          Explanation
+       CREATE [OR REPLACE] VIEW view_name        CREATE VIEW: Creates a new view.
+                                                 view_name: Specifies the view name.  
+          AS                                     AS: Introduces the query defining the view
+       SELECT column1, column2, ...              SELECT: Specifies the data returned by the view.
+       FROM table_name                           FROM: Identifies the source table.
+       [WHERE condition]                         WHERE: Optionally filters the returned rows.
+       [WITH CHECK OPTION];                      WITH CHECK OPTION: Restricts modifications through an updatable view to rows 
+                                                 satisfying its conditions.
 
 CREATE TRIGGER
 
@@ -873,7 +877,8 @@ CREATE TRIGGER
       
 CREATE PROCEDURE
 
-      CREATE PROCEDURE creates a stored procedure containing SQL statements that can be executed repeatedly by calling the procedure.
+      CREATE PROCEDURE creates a stored procedure containing SQL statements that can be executed repeatedly by calling the 
+      procedure.
 
     Basic Syntax                                                             Explanation
       CREATE PROCEDURE procedure_name()                CREATE PROCEDURE: Creates a stored procedure.
@@ -903,7 +908,8 @@ CREATE FUNCTION
       CREATE FUNCTION function_name()         CREATE FUNCTION: Creates a stored function.
                                               function_name: Specifies the function name.
       RETURNS INT                             RETURNS: Declares the return data type.
-      DETERMINISTIC                           DETERMINISTIC: Declares that the function produces the same result for the same inputs.
+      DETERMINISTIC                           DETERMINISTIC: Declares that the function produces the same result for the same 
+                                              inputs.
       RETURN 1;                               RETURN: Returns the function's result.
 
       Full Syntax                                                 Explanation
@@ -913,7 +919,8 @@ CREATE FUNCTION
                                               datatype: Specifies the parameter's data type.
       RETURNS return_datatype                 RETURNS: Declares the return data type.
                                               return_datatype: Specifies the type of value returned.
-      [DETERMINISTIC]                         DETERMINISTIC: Declares that the function produces the same result for the same inputs.
+      [DETERMINISTIC]                         DETERMINISTIC: Declares that the function produces the 
+                                              same result for the same for the same inputs.
       BEGIN                                   BEGIN / END: Encloses multiple statements.
       SQL_statement;                          
       RETURN expression;                      RETURN: Returns the function's result.
@@ -930,7 +937,8 @@ CREATE EVENT
       ON SCHEDULE AT CURRENT_TIMESTAMP + INTERVAL 1 DAY       ON SCHEDULE: Defines when the event executes.
       DO                                                      DO: Introduces the SQL statement executed by the event.
       DELETE FROM table_name                                  DELETE FROM: Specifies the table from which rows will be deleted.
-      WHERE column_name IS NULL;                              WHERE: Specifies the condition that determines which rows are deleted
+      WHERE column_name IS NULL;                              WHERE: Specifies the condition that determines which rows are
+                                                              deleted
                                                               column_name: Identifies the column being evaluated.
                                                               IS NULL: Checks whether the specified column contains a NULL value.
 
@@ -940,7 +948,8 @@ CREATE EVENT
       ON SCHEDULE                                             ON SCHEDULE: Defines when the event executes.
       EVERY interval_value interval_unit                      EVERY: Specifies a recurring schedule.
                                                               interval_value: Defines the number of time units.
-                                                              interval_unit: Specifies the time unit, such as DAY, HOUR, or MINUTE.
+                                                              interval_unit: Specifies the time unit, such as DAY, HOUR, or
+                                                              MINUTE.
       [STARTS start_time]                                     STARTS: Specifies when recurring execution begins.
       [ENDS end_time]                                         ENDS: Specifies when recurring execution stops
       DO                                                      DO: Introduces the SQL statement executed by the event.
@@ -965,10 +974,11 @@ constraints are PRIMARY KEY, NOT NULL, NULL, UNIQUE, CHECK, REFERENCE, DEFAULT.
       column2 VARCHAR(50) NOT NULL,                     NOT NULL is the constraint assigned to column 2
       column3 VARCHAR(100) UNIQUE,                      UNIQUE  is the constraint assigned to column 3
       column4 INT CHECK (column4 >= 0));                CHECK is the constraint assigned to column 4
-                                                        (column4 >= 0) is the condition or rule the constraint enforces on column 4.
+                                                        (column4 >= 0) is the condition or rule the constraint
+                                                        enforces on column 4.
                                                         
-Column-level constraints are declared within individual column definitions, whereas table-level constraints are declared separately 
-from column definitions and can enforce rules involving one or multiple columns.
+Column-level constraints are declared within individual column definitions, whereas table-level constraints are declared 
+separately from column definitions and can enforce rules involving one or multiple columns.
 
       Table Level Constraint                                    Explanation
       
@@ -1006,13 +1016,13 @@ PostgreSQL. These core data types will be explained in greater detail in the fol
       Date/Time                      Date/Time/Timestamp/Year           Timestamp is precise
       NULL                                    NULL                      No Value
   
-                                                         Example
-                                               CREATE TABLE Accounting_Info
-                                                           (CustomerNumber INT,
-                                                            TransactionDate DATE,
-                                                            CustomerName VARCHAR(100),
-                                                            ProductDescription TEXT,
-                                               State CHAR(2));
+                                             Example
+                                    CREATE TABLE Accounting_Info
+                                           (CustomerNumber INT,
+                                           TransactionDate DATE,
+                                           CustomerName VARCHAR(100),
+                                           ProductDescription TEXT,
+                                    State CHAR(2));
 
 Domain Integrity NOT NULL | DEFAULT. 
 
@@ -1036,7 +1046,7 @@ time. A default value must be compatible with the column's data type.
 Key Takeaway: The DEFAULT property allows different columns to automatically receive predefined values, helping maintain 
 consistency when specific values are omitted during data insertion.
                                                             
-                                       Entity Integrity
+                                          Entity Integrity
                                                           
 Entity Integrity is a relational database principle that ensures each row within a table is uniquely identifiable through a primary 
 key that cannot contain NULL or duplicate values.
@@ -1127,7 +1137,7 @@ Unlike AUTO_INCREMENT, which generates sequential numeric values, UUIDs generate
        id CHAR(36) PRIMARY KEY DEFAULT (UUID()),     CHAR(36): Stores the 36-character UUID.
                                                      PRIMARY KEY: Uniquely identifies each record.
                                                      DEFAULT (UUID()): Automatically generates a UUID when an ID is not provided.
-       column_name VARCHAR(100));                      column_name: Defines an additional column.
+       column_name VARCHAR(100));                    column_name: Defines an additional column.
                                                      VARCHAR(100): Stores variable-length text containing up to 100 characters.
 
 The probability of generating duplicate UUIDs is extremely low. In MySQL, the UUID() function generates a version 1 UUID using a 
@@ -1221,7 +1231,7 @@ How Referential Integrity Operates
               
     UPDATE child_table                         UPDATE child_table: Specifies the child table containing records to modify.
     SET foreign_key_column = new_value         SET foreign_key_column = new_value: Assigns a new value to the foreign key 
-                                                column. 
+                                               column. 
     WHERE condition;                           WHERE condition: Identifies which records to update.
     
     DELETE:The DELETE statement removes records from a table. FOREIGN KEY constraints can prevent deleting parent records 
@@ -1276,7 +1286,7 @@ Referential Actions
     column2 datatype,                                           column2 datatype: Defines the column that will reference the 
                                                                 parent table.
     column3 datatype,                                           column3 datatype: Defines an additional column.
-    CONSTRAINT constraint_name                                  CONSTRAINT constraint_name: Assigns a name to the foreign key                                                                                            constraint.
+    CONSTRAINT constraint_name                                  CONSTRAINT constraint_name: Assigns a name to the foreign key constraint.
     FOREIGN KEY (column2)                                       FOREIGN KEY (column2): Establishes column2 as the foreign key.
     REFERENCES parent_table(parent_column)                      REFERENCES parent_table(parent_column): Identifies the parent 
                                                                 table and referenced column.
@@ -1427,6 +1437,7 @@ DROP COLUMN
     DROP COLUMN column3;
 
   * Removing columns can affect indexes, constraints, and database objects that depend on them.
+
     
 ALTER TABLE: ADD CONSTRAINT
 
@@ -1519,7 +1530,8 @@ Query Foreign Key Constraints by Table
       
        * This is useful for identifying which foreign key constraints exist on a particular table.
 
-                  SQL Clauses: Sorting & Grouping | Filtering & Limiting | Conditional Operators
+                  
+SQL Clauses: Sorting & Grouping | Filtering & Limiting | Conditional Operators
 
                                     
                                     Filtering, Grouping, and Sorting Data
@@ -1591,7 +1603,7 @@ HAVING Clause with Multiple Conditions
       * Key Distinction: WHERE filters individual rows, GROUP BY organizes rows into groups, HAVING filters those groups, and
       ORDER BY sorts the resulting records.
 
-                                                SQL: Filtering & Limiting
+                                      SQL: Filtering & Limiting
 
       Filtering and Limiting are SQL operations used to control which records appear in query results and how many records are 
       returned. The WHERE and HAVING clauses filter records based on specified conditions, while the LIMIT clause restricts the 
@@ -1682,9 +1694,9 @@ The OFFSET clause specifies how many records to skip before the LIMIT clause det
       [ORDER BY column1 [ASC | DESC]]              [ORDER BY column1 [ASC | DESC]]: Optionally sorts records before limiting the 
                                                    results.          
       LIMIT row_count OFFSET offset_count;         LIMIT row_count OFFSET offset_count: Specifies the maximum number of records 
-                                                   returned and the number of records skipped before retrieval begins
-
-                                         SQL: Conditional Operators
+                                                   returned and the number of records skipped before retrieval begin.
+                                                   
+SQL: Conditional Operators
 
       Conditional operators are used in SQL to evaluate specified conditions and filter records based on whether those 
       conditions are satisfied. The LIKE and BETWEEN operators are commonly used with the WHERE clause to perform pattern 
@@ -1768,7 +1780,7 @@ with dates and times, summarize records, and transform query results.
 Functions can be used within SQL statements such as SELECT, WHERE, HAVING, and ORDER BY, depending on the function and its 
 purpose.
                                                  
-                                              Aggregate Functions and Operators
+                             Aggregate Functions and Operators
                                               
 Aggregate Functions: Perform calculations across multiple rows and return a summarized result.
 
@@ -1809,10 +1821,10 @@ COUNT()
 String Functions: Manipulate, modify, combine, or extract character-based data.
 
       Function    	        Description
-      CONCAT()	      Combines two or more strings into one.                 
-      UPPER()  	      Converts characters to uppercase.
+      CONCAT()	        Combines two or more strings into one.                 
+      UPPER()  	        Converts characters to uppercase.
       LOWER()        	Converts characters to lowercase.
-      LENGTH()	      Returns the length of a string in bytes in MySQL.
+      LENGTH()	        Returns the length of a string in bytes in MySQL.
       CHAR_LENGTH()  	Returns the number of characters in a string.
       TRIM()	        Removes specified characters, or spaces by default, from the beginning and end of a string.
       LTRIM()        	Removes leading spaces from a string.
@@ -1890,10 +1902,10 @@ Numeric/Mathematical Functions: Perform mathematical calculations and operations
       FLOOR()              	Rounds a number downward to the nearest integer.
       MOD()	                Returns the remainder of a division operation.
       POWER() / POW()      	Raises a number to a specified power.
-      SQRT()	              Returns the square root of a number.
-      RAND()	              Generates a pseudorandom number.
+      SQRT()	            Returns the square root of a number.
+      RAND()	            Generates a pseudorandom number.
       TRUNCATE()          	Truncates a numeric value to a specified number of decimal places in MySQL.
-      SIGN()	              Returns the sign of a numeric value.
+      SIGN()	            Returns the sign of a numeric value.
       EXP()                	Returns the exponential value of a number.
       LOG()                	Calculates a logarithm.
 
@@ -1963,7 +1975,7 @@ ROUND() and TRUNCATE()
       AS alias_name,                                  AS alias_name: Assigns a temporary heading to the calculated result.
       TRUNCATE(column_name, decimal_places)           ....
       AS alias_name                                   ....
-      FROM table_name;                                FROM table_name	Specifies the table containing the numerical data.
+      FROM table_name;                                FROM table_name: Specifies the table containing the numerical data.
       
           
 Date and Time Functions: Retrieve, manipulate, calculate, and format date and time values.
@@ -1997,23 +2009,23 @@ MONTH()
 
       Purpose: Extracts the month number (1–12) from a date.
 
-      Basic Syntax:                                           Explanation
+      Basic Syntax:                                   Explanation
       
-      SELECT MONTH(date_column)       SELECT MONTH(date_column)	Extracts the month number from the specified date or date column.
-      AS Month_Number                 AS Month_Number	Assigns a temporary heading to the resulting value.
-      FROM table_name;                FROM table_name	Specifies the table containing the date column.
+      SELECT MONTH(date_column)       SELECT MONTH(date_column): Extracts the month number from the specified date or date column.
+      AS Month_Number                 AS Month_Number: Assigns a temporary heading to the resulting value.
+      FROM table_name;                FROM table_name: Specifies the table containing the date column.
 
 DATE_FORMAT()
 
       Purpose: Formats a date or time value according to a specified format string.
 
-      Specifier      	Description                       Specifier      	Description
-      %Y	        Four-digit year (2026).               %p	          AM or PM.
-      %y	        Two-digit year (26).                  %i          	Minutes (00–59).              
-      %M	        Full month name (December).           %h          	Hour (01–12).
-      %b	        Abbreviated month name (Dec).         %H          	Hour (00–23).
-      %m	        Two-digit month (12).                 %W          	Full weekday name (Wednesday).
-      %d	        Two-digit day (30).                   %s	          Seconds (00–59).
+      Specifier      	Description                    Specifier      	   Description
+      %Y	        Four-digit year (2026).               %p	             AM or PM.
+      %y	        Two-digit year (26).                  %i          	   Minutes (00–59).              
+      %M	        Full month name (December).           %h          	   Hour (01–12).
+      %b	        Abbreviated month name (Dec).         %H          	   Hour (00–23).
+      %m	        Two-digit month (12).                 %W          	   Full weekday name (Wednesday).
+      %d	        Two-digit day (30).                   %s	           Seconds (00–59).
 
 
       Basic Syntax:                                            Explanation
@@ -2050,7 +2062,7 @@ Advanced Functions
       CAST()	        Converts an expression from one data type to another.
       CONVERT()      	Converts data types or character sets, depending on the DBMS and syntax.
       COALESCE()	    Returns the first non-NULL expression from a list.
-      NULLIF()	      Returns NULL when two expressions are equal; otherwise, returns the first expression.
+      NULLIF()	        Returns NULL when two expressions are equal; otherwise, returns the first expression.
       IFNULL()      	Returns an alternative value when an expression is NULL in MySQL.
       ISNULL()      	Checks for NULL in MySQL; SQL Server uses ISNULL() for NULL replacement.
       IF()          	Returns one of two values based on a condition in MySQL.
@@ -2113,19 +2125,19 @@ Advanced Functions
       processing.
 
       Common Advanced Functions
-      Function	Description
-      CAST()	Converts an expression from one data type to another.
-      CONVERT()	Converts data types or character sets, depending on the DBMS and syntax.
+      Function	                 Description
+      CAST()     	Converts an expression from one data type to another.
+      CONVERT()	    Converts data types or character sets, depending on the DBMS and syntax.
       COALESCE()	Returns the first non-NULL expression from a list.
-      NULLIF()	Returns NULL when two expressions are equal; otherwise, returns the first expression.
-      IFNULL()	Returns an alternative value when an expression is NULL in MySQL.
-      ISNULL()	Checks for NULL in MySQL; SQL Server uses ISNULL() for NULL replacement.
-      IF()	Returns one of two values based on a condition in MySQL.
-      MD5()	Generates a 128-bit MD5 hash represented as hexadecimal characters.
-      SHA2()	Generates a SHA-2 hash using a specified hash length in MySQL.
+      NULLIF()	    Returns NULL when two expressions are equal; otherwise, returns the first expression.
+      IFNULL()	    Returns an alternative value when an expression is NULL in MySQL.
+      ISNULL()	    Checks for NULL in MySQL; SQL Server uses ISNULL() for NULL replacement.
+      IF()	        Returns one of two values based on a condition in MySQL.
+      MD5()	        Generates a 128-bit MD5 hash represented as hexadecimal characters.
+      SHA2()	    Generates a SHA-2 hash using a specified hash length in MySQL.
       DATABASE()	Returns the name of the current default database in MySQL.
-      USER()	Returns the current client user and host information in MySQL.
-      VERSION()	Returns the database server version information.
+      USER()	    Returns the current client user and host information in MySQL.
+      VERSION()	    Returns the database server version information.
 
       General Syntax                                          Explanation
       SELECT                              SELECT advanced_function(expression) AS result_alias: Applies the specified function  
@@ -2145,7 +2157,7 @@ COALESCE() Function
       
       SELECT COALESCE                          SELECT COALESCE(expression1, expression2, ..., expressionN): Evaluates 
       (expression1,                            expressions from left to right and returns the first non-NULL value. If 
-       expression2, ..., expressionN)          all expressions are NULL, the function returns NULL.  
+      expression2, ..., expressionN)           all expressions are NULL, the function returns NULL.  
       AS result_alias                          AS result_alias: Assigns an optional alias to the resulting column.
       FROM table_name;                         FROM table_name: Identifies the table containing the data being evaluated.
 
@@ -2187,21 +2199,16 @@ IN | NOT IN with a Subquery
 MD5() Function
 
       The MD5() function generates a 128-bit hash value from an input string and returns a 32-character hexadecimal 
-      representation.
-
-      It is commonly used for generating checksums, comparing data, and detecting changes in stored information.
+      representation.It is commonly used for generating checksums, comparing data, and detecting changes in stored information.
 
       Note: MD5 is not cryptographically secure and should not be used for password storage or security-sensitive applications.
 
-      Basic Syntax
-      SELECT MD5(string_expression) AS hash_value
-      FROM table_name;
-      Syntax Breakdown
-      SELECT MD5(string_expression): Applies the MD5 hashing algorithm to the specified string expression and returns a 32-
-      character hexadecimal hash.
-      AS hash_value: Assigns an optional alias to the resulting column.
-      FROM table_name: Identifies the table containing the data being hashed.
-
+      Basic Syntax                                    Explanation
+      SELECT MD5(string_expression)       SELECT MD5(string_expression): Applies the MD5 hashing algorithm to the specified string expression and 
+                                          returns a 32-character hexadecimal hash.
+      AS hash_value                       AS hash_value: Assigns an optional alias to the resulting column.
+      FROM table_name;                    FROM table_name: Identifies the table containing the data being hashed.
+    
 
 CAST() Function
 
@@ -2219,11 +2226,11 @@ CAST() Function
 
       Common MySQL CAST Data Types
       Data Type              	Description
-      CHAR	          Converts a value into a character string.
+      CHAR	            Converts a value into a character string.
       SIGNED        	Converts a value into a signed integer (positive or negative).
       UNSIGNED      	Converts a value into a nonnegative integer.
       DECIMAL(M,D)  	Converts a value into a decimal number with specified precision and decimal places.
-      DATE	          Converts a value into a date.
+      DATE	            Converts a value into a date.
       DATETIME      	Converts a value into a date and time.
       TIME          	Converts a value into a time.
 
@@ -2385,6 +2392,7 @@ JOING TABLES
       tables without permanently combining those tables. Join operations do not modify the original tables.
 
 Types of JOINs
+
       1. INNER JOIN. Returns only rows that satisfy the JOIN condition in both tables. Example: Retrieve employees who belong to 
       an existing department.
 
@@ -2430,11 +2438,11 @@ Important JOIN Syntax Distinctions
 
       JOIN Type	               Matching Rows	            Nonmatching Rows
       
-      INNER JOIN                 	Both                    tables	Excluded
-      LEFT JOIN                  	Both                tables Includes unmatched left-table rows
-      RIGHT JOIN                	Both                tables Includes unmatched right-table rows
-      FULL OUTER JOIN            	Both                tables	Includes unmatched rows from both tables
-      CROSS JOIN        	  All combinations         	No matching condition required
+      INNER JOIN                 	Both                    tables Excluded
+      LEFT JOIN                  	Both                    tables Includes unmatched left-table rows
+      RIGHT JOIN                	Both                    tables Includes unmatched right-table rows
+      FULL OUTER JOIN            	Both                    tables Includes unmatched rows from both tables
+      CROSS JOIN        	  All combinations         	    No matching condition required
       SELF JOIN            	Depends on JOIN type	        Depends on JOIN type
 
       * Important MySQL Notes:
@@ -2469,14 +2477,36 @@ INNER JOIN.. USING: Specifies a column that exists under the same name in both t
       USING (common_column);                                 USING (common_column): Identifies a column that exists in both 
                                                              tables with exactly the same name.
 
-INNER JOIN with GROUP BY Clause: is commonly used with aggregate functions such as COUNT(), SUM(), AVG(), MIN(), and MAX().
+INNER JOIN with GROUP BY Clause: Is commonly used with aggregate functions such as COUNT(), SUM(), AVG(), MIN(), and MAX().
       
+      Basic Syntax                                              Explanation
       
-      SELECT table1.column1, 
-      COUNT(table2.column2) AS total_count
-      FROM table1
-      INNER JOIN table2
-      ON table1.common_column = table2.common_column
-      GROUP BY table1.column1;
-    
+      SELECT table1.column1,                               SELECT table1.column1: Specifies the column whose values will 
+                                                           identify each group in the results.  
+      COUNT(table2.column2)                                COUNT(table2.column2): Counts the non-NULL values in the specified
+                                                           column for each group.
+      AS total_count                                       AS total_count: Assigns an alias to the calculated result.
+      FROM table1                                          FROM table1: Identifies the first table.
+      INNER JOIN table2                                    INNER JOIN table2: Combines matching records from the second table.
+      ON table1.common_column = table2.common_column       ON table1.common_column = table2.common_column: Specifies the columns 
+                                                           and condition used to match records between both tables.
+      GROUP BY table1.column1;                             GROUP BY table1.column1: Groups the matching records according to the
+                                                           specified column.
+                                                           
+Alternative INNER JOIN Syntax with USING
 
+      Basic Syntax                                        Explanation
+      
+      SELECT table1.column1,                SELECT table1.column1: Specifies the column used to identify each group.
+      COUNT(table2.column2)                 ....
+      AS total_count                        ....
+      FROM table1                           ....
+      INNER JOIN table2                     INNER JOIN table2: Combines matching records from both tables.
+      USING (common_column)                 USING (common_column): Identifies the identically named column in both tables 
+                                            whose values MySQL compares to match records.
+      GROUP BY table1.column1;              GROUP BY table1.column1: Groups the matching records according to the specified
+                                            column.
+
+INNER JOIN with GROUP BY and HAVING Clauses
+
+        
