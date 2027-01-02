@@ -1,4 +1,4 @@
-# Understanding-SQL
+    # Understanding-SQL
   Hi. Before proceeding, ensure that MySQL Server and MySQL Workbench are installed on your computer. The following instructions outline the installation process for Windows and macOS. If both applications are already installed, continue to the next section.
                                
                                            Part 1: Installing MySQL on Windows
@@ -1684,4 +1684,800 @@ The OFFSET clause specifies how many records to skip before the LIMIT clause det
       LIMIT row_count OFFSET offset_count;         LIMIT row_count OFFSET offset_count: Specifies the maximum number of records 
                                                    returned and the number of records skipped before retrieval begins
 
-                                      SQL: Conditional Operators
+                                         SQL: Conditional Operators
+
+      Conditional operators are used in SQL to evaluate specified conditions and filter records based on whether those 
+      conditions are satisfied. The LIKE and BETWEEN operators are commonly used with the WHERE clause to perform pattern 
+      matching and range-based filtering.
+
+The LIKE operator is used to search for specific patterns within character data. It allows records to be filtered based on 
+partial or complete matches using wildcard characters. There are two wildcards used in conjunction with the LIKE operator:
+
+      The percent sign (%) represents zero or more characters. Its placement determines where matching characters can appear.
+      Pattern	    Meaning
+      'A%'	      Begins with A
+      '%A'	      Ends with A
+      '%A%'	      Contains A anywhere
+      'A%B'	      Begins with A and ends with B
+      '%'	        Matches any non-NULL character string.
+      
+        Basic Syntax                                                Explanation
+        
+      SELECT column1, column2, ...               SELECT column1, column2, ...: Specifies the columns to retrieve.
+      FROM table_name                            FROM table_name: Identifies the table containing the data.
+      WHERE column_name [NOT] LIKE 'pattern';    WHERE column_name [NOT] LIKE 'pattern': Filters records whose specified column 
+                                                 matches the defined character pattern.
+                                                 
+      LIKE with Multiple Conditions
+                                                 
+        Basic Syntax                                                Explanation
+        
+      SELECT column1, column2, ...            SELECT column1, column2, ... FROM table_name: Specifies the columns to retrieve 
+      FROM table_name                         and identifies their source table.   
+      WHERE column_name LIKE 'pattern1'       WHERE column_name LIKE 'pattern1': Evaluates records against the first character 
+                                              pattern.
+      OR column_name LIKE 'pattern2';         OR column_name LIKE 'pattern2': Includes records matching either the first or 
+                                              second pattern. Using AND instead requires both conditions to be satisfied.
+        
+      The underscore (_) represents exactly one character when used with the LIKE operator. Its placement determines where that 
+      single character can appear.
+     
+      Examples        Meaning
+       'A_'      Begins with A, followed by one character.
+       '_A'      Ends with A, preceded by one character.
+       'A_B'     Begins with A, ends with B, with exactly one character between them.
+       'A_ _'    Matches three-character values beginning with A. ( _ _ is shown to illustrate 3 places not to designate a space
+
+BETWEEN | NOT BETWEEN Operator
+
+     The BETWEEN operator filters records by determining whether a value falls within a specified range. The range includes both 
+     the lower and upper boundary values. 
+
+        Basic Syntax                                                     Explanation
+        
+      SELECT column1, column2, ...                   SELECT column1, column2, ...: Specifies the columns to retrieve. 
+      FROM table_name                                FROM table_name: Identifies the table containing the data.
+      WHERE column_name BETWEEN lower_value          WHERE column_name BETWEEN lower_value AND upper_value: Filters records
+      AND upper value;                               whose column values fall within the specified range or not, including both
+                                                     boundaries.
+                or
+                
+      WHERE column_name NOT BETWEEN lower_value      WHERE column_name NOT BETWEEN lower_value AND upper_value:
+      AND upper_value;                               Filters records whose values fall below the lower boundary or above the
+                                                     upper boundary.
+
+Combining LIKE and BETWEEN
+
+      Both operators can be used within the same SQL query to apply multiple filtering conditions.LIKE evaluates patterns, while
+      BETWEEN evaluates ranges. Both are conditional operators commonly used with WHERE to determine which records satisfy the
+      specified filtering criteria.   
+
+        General Syntax                                                    Explanation
+        
+      SELECT column1, column2, ...            SELECT column1, column2, ... FROM table_name: Specifies the columns to retrieve 
+      FROM table_name                         and identifies their source table.
+      WHERE column1 LIKE 'pattern'            WHERE column1 LIKE 'pattern': Filters records matching the specified character 
+                                              pattern.
+      AND column2 BETWEEN lower_value         AND column2 BETWEEN lower_value AND upper_value: Further restricts results to 
+      AND upper_value;                        records whose values fall within the specified inclusive range.
+
+
+Overview of SQL Functions. SQL functions are commonly used to perform calculations, manipulate text, convert data types, work 
+with dates and times, summarize records, and transform query results.
+
+Functions can be used within SQL statements such as SELECT, WHERE, HAVING, and ORDER BY, depending on the function and its 
+purpose.
+                                                  <a id="agg-header"></a>
+                                              Aggregate Functions and Operators
+                                              
+Aggregate Functions: Perform calculations across multiple rows and return a summarized result.
+
+      Function	           Description
+      COUNT()	    Counts the number of rows or non-NULL values.
+      SUM()	      Calculates the total sum of numeric values.
+      AVG()	      Calculates the arithmetic average of numeric values.
+      MIN()	      Returns the smallest value.
+      MAX()	      Returns the largest value.
+
+      General Syntax                                              Explanation
+      
+      SELECT                                      SELECT aggregate_function(column_name) AS result_alias: Applies an aggregate  
+      aggregate_function(column_name)             function to the specified column and assigns an optional alias to the
+      AS result_alias                             resulting value.  
+      FROM table_name                             FROM table_name: Identifies the table containing the records.
+      [WHERE condition]                           [WHERE condition]: Optionally filters individual rows before aggregation.
+      [GROUP BY column_name]                      [GROUP BY column_name]: Optionally groups records with matching values so 
+                                                  aggregate calculations can be performed separately for each group. 
+      [HAVING aggregate_condition];               [HAVING aggregate_condition]: Optionally filters grouped results based on 
+                                                  aggregate calculations.
+<a id="count-left"></a>
+COUNT()
+      General Syntax                                 Explanation                                        
+
+      SELECT COUNT(*) ,                SELECT: Retrieves the specified data or expression.
+                                       COUNT(): Aggregate function that counts records or non-NULL values.
+                                       (*):	Counts all rows in the table, including rows containing NULL values.
+      COUNT(field_name)                COUNT(): Aggregate function that counts records or non-NULL values.
+                                       field_name	Specifies the column whose non-NULL values will be counted.
+      FROM table_name;                 FROM	Specifies the table from which the data is retrieved.
+                                       table_name	Name of the table being queried.
+                                       
+      *  COUNT(*) – Counts every row, regardless of whether individual columns contain NULL values.
+         COUNT(field_name) – Counts only rows where the specified column contains a non-NULL value.
+         
+      
+String Functions: Manipulate, modify, combine, or extract character-based data.
+
+      Function    	        Description
+      CONCAT()	      Combines two or more strings into one.                 
+      UPPER()  	      Converts characters to uppercase.
+      LOWER()        	Converts characters to lowercase.
+      LENGTH()	      Returns the length of a string in bytes in MySQL.
+      CHAR_LENGTH()  	Returns the number of characters in a string.
+      TRIM()	        Removes specified characters, or spaces by default, from the beginning and end of a string.
+      LTRIM()        	Removes leading spaces from a string.
+      RTRIM()	        Removes trailing spaces from a string.
+      SUBSTRING()    	Extracts a specified portion of a string.
+      REPLACE()      	Replaces occurrences of a specified substring with another substring.
+      LEFT()	        Extracts characters from the beginning of a string.
+      RIGHT()        	Extracts characters from the end of a string.
+      LOCATE()      	Returns the position of a substring within a string in MySQL.
+
+UPPER | LOWER
+
+       General Syntax                                              Explanation
+      
+      SELECT string_function(column_name)      SELECT string_function(column_name) AS result_alias: Applies a string function to 
+      AS result_alias                          the specified column and assigns an optional alias to the resulting value. 
+      FROM table_name;                         FROM table_name: Identifies the table containing the character-based data.
+
+       General Syntax                                              Explanation
+
+      SELECT UPPER/LOWER            SELECT UPPER() / SELECT LOWER(): Applies the selected function to convert the 
+                                    specified string or column values to uppercase or lowercase.
+      (column_name)	                (column_name): Specifies the string or column whose letters will be converted.
+      AS alias_name                 AS alias_name: Assigns a temporary column heading to the function result. AS is optional.          FROM table_name               FROM table_name: Specifies the table containing the column being queried.
+      WHERE column_name =           WHERE column_name = 'string_literal':	Filters records based on a specified text value.
+      'string_literal';             'string_literal'	A text value enclosed in single quotation marks.
+      
+TRIM
+
+      General Syntax                                              Explanation
+
+      SELECT                                       Retrieves the specified data or expression.
+      TRIM([{BOTH | LEADING | TRAILING}            Function that removes specified characters from the beginning, end, or both
+                                                   ends of a string.
+                                                   BOTH: Removes characters from both ends of the string. This is the default 
+                                                   behavior.
+                                                   LEADING:	Removes characters from the beginning of the string.
+                                                   TRAILING	Removes characters from the end of the string.
+      [removed_character/rmstr]                    [removed_character/rmstr]:	Specifies the character or sequence of characters 
+                                                   to remove. If omitted, spaces are removed by default.
+      FROM given_string])                          FROM: Separates the character to be removed from the original string.
+                                                   given_string:The original string or column containing the text to be trimmed.
+      FROM table_name;                             FROM table_name	Optional. Specifies the table containing the column being 
+                                                   trimmed.
+
+REPLACE
+
+      General Syntax                                              Explanation
+
+      SELECT                                  Retrieves the specified data or expression.
+      REPLACE                                 Function that replaces occurrences of one string with another.
+      (str, old_string, new_string)           str: The string or column containing the text to modify.
+                                              old_string: The text to be replaced.
+                                              new_string: The replacement text.
+      FROM table_name;                        Specifies the table from which the data is retrieved.
+                                              The name of the table containing the specified column.
+
+CONCAT()
+
+      General Syntax                                              Explanation
+      
+      SELECT CONCAT                           SELECT CONCAT()	Uses the CONCAT() function to combine two or more strings or
+                                              column values into one string.
+      (string1, string 2,..)                  Specifies the strings or column values to be combined. Arguments are separated by 
+                                              commas.
+      FROM table_name                         FROM table_name	Specifies the table containing the columns being combined (when 
+                                              using column values).
+
+Numeric/Mathematical Functions: Perform mathematical calculations and operations on numeric values.
+
+      Function	                    Description
+      ABS()                	Returns the absolute value of a number.
+      ROUND()              	Rounds a numeric value to a specified number of decimal places.
+      CEIL() / CEILING()  	Rounds a number upward to the nearest integer.
+      FLOOR()              	Rounds a number downward to the nearest integer.
+      MOD()	                Returns the remainder of a division operation.
+      POWER() / POW()      	Raises a number to a specified power.
+      SQRT()	              Returns the square root of a number.
+      RAND()	              Generates a pseudorandom number.
+      TRUNCATE()          	Truncates a numeric value to a specified number of decimal places in MySQL.
+      SIGN()	              Returns the sign of a numeric value.
+      EXP()                	Returns the exponential value of a number.
+      LOG()                	Calculates a logarithm.
+
+      General Syntax                                              Explanation
+       
+      SELECT
+      numeric_function(column_name)         SELECT numeric_function(column_name) AS result_alias: Applies a mathematical 
+      AS result_alias                       function to the specified numeric column and assigns an optional alias to the 
+                                            calculated result.
+      FROM table_name;                      FROM table_name: Identifies the table containing the numeric data.
+
+
+      SELECT function_name                  Applies a numerical or mathematical function to a value or column.
+      (column_name [,numerical_value])      column_name: Specifies the numerical column on which the function operates.
+                                            numerical_value: Supplies an additional number when required by the function, such
+                                            as a decimal-place setting or divisor. * the comma belongs to the optional second 
+                                            argument.
+      AS alias_name                         AS alias_name: Assigns a temporary column heading to the calculated result.
+      FROM table_name                       FROM table_name: Specifies the table containing the numerical data.
+      WHERE condition;                      WHERE condition: Optional. Filters records before the function is applied.
+            
+      *Some mathematical functions require multiple arguments, such as ROUND(number, decimal_places) or POWER(base, exponent).
+
+SUM() and AVG() 
+
+      Purpose:
+      - SUM() – Calculates the total of numerical values in a column.
+      - AVG() – Calculates the average of numerical values in a column.
+
+      General Combined Syntax                                          Explanation
+      
+      SELECT SUM(column_name) AS alias_name,     SELECT SUM() / AVG()	Calculates the total or average of the specified numerical 
+             AVG(column_name) AS alias_name      column.
+                                                 column_name	Specifies the numerical column being calculated.
+                                                 AS alias_name	Assigns a temporary heading to each calculated result.        
+      FROM table_name                            FROM table_name	Specifies the table containing the numerical data.
+      WHERE condition;                           WHERE condition	Optional. Filters records before calculating the total or 
+                                                 average.
+                                                 
+MOD() – Modulus Function
+
+      Purpose: Returns the remainder after dividing one numerical value by another.
+
+      Basic Syntax                                                 Explanation
+      
+      SELECT MOD(dividend, divisor)          SELECT MOD()	Performs a division operation and returns the remainder.
+                                             dividend: The numerical value being divided.
+                                             divisor	The numerical value used to divide the dividend.
+      AS alias_name                          AS alias_name	Assigns a temporary heading to the resulting remainder.
+      FROM table_name;                       FROM table_name	Specifies the table containing the numerical values, when using 
+                                             columns.
+
+ROUND() and TRUNCATE() 
+
+    These functions control the number of decimal places displayed in a numerical result, but they handle the digits differently.
+
+      Purpose:
+      - ROUND() – Rounds a number to the specified number of decimal places.
+      - TRUNCATE() – Removes digits beyond the specified decimal position without rounding.
+
+      General Combined Syntax                                      Explanation
+      
+      SELECT ROUND(column_name, decimal_places)       SELECT ROUND() / TRUNCATE(): Rounds or removes decimal digits from the 
+                                                      specified numerical value.
+                                                      column_name: Specifies the numerical value or column being modified
+                                                      decimal_places: Specifies the number of decimal places to retain.
+      AS alias_name,                                  AS alias_name: Assigns a temporary heading to the calculated result.
+      TRUNCATE(column_name, decimal_places)           ....
+      AS alias_name                                   ....
+      FROM table_name;                                FROM table_name	Specifies the table containing the numerical data.
+      
+          
+Date and Time Functions: Retrieve, manipulate, calculate, and format date and time values.
+
+      These functions are commonly used for tracking transactions, calculating durations, managing schedules, analyzing time-
+      based records, and formatting dates for reporting.
+
+CURRENT_DATE(), CURRENT_TIME(), CURRENT_TIMESTAMP()
+
+      Purpose:
+      - CURRENT_DATE() – Returns the current date.
+      - CURRENT_TIME() – Returns the current time.
+      - CURRENT_TIMESTAMP() – Returns the current date and time.
+
+      CURRENT_DATE() returns the current date as:    
+        'YYYY-MM-DD'
+      CURRENT_TIME() returns the current time as:
+        'HH:MM:SS' format if used in a string contect.
+         HHMMSS format if used in a numeric context.
+      CURRENT_TIMESTAMP() will return the current date as:
+        'YYYY-MM-DD HH:MM:SS' format if used in a string contect.
+         YYYYMMDDHHMMSS format if used in a numeric context.
+
+      General Combined Syntax:                                        Explanation
+      
+      SELECT CURRENT_DATE() AS Current_Date,            SELECT CURRENT_DATE(): Returns the current date.
+      CURRENT_TIME() AS Current_Time,                   CURRENT_TIME():	Returns the current time.
+      CURRENT_TIMESTAMP() AS Current_Date_Time;         CURRENT_TIMESTAMP(): Returns the current date and time.
+
+MONTH()
+
+      Purpose: Extracts the month number (1–12) from a date.
+
+      Basic Syntax:                                           Explanation
+      
+      SELECT MONTH(date_column)       SELECT MONTH(date_column)	Extracts the month number from the specified date or date column.
+      AS Month_Number                 AS Month_Number	Assigns a temporary heading to the resulting value.
+      FROM table_name;                FROM table_name	Specifies the table containing the date column.
+
+DATE_FORMAT()
+
+      Purpose: Formats a date or time value according to a specified format string.
+
+      Specifier      	Description                       Specifier      	Description
+      %Y	        Four-digit year (2026).               %p	          AM or PM.
+      %y	        Two-digit year (26).                  %i          	Minutes (00–59).              
+      %M	        Full month name (December).           %h          	Hour (01–12).
+      %b	        Abbreviated month name (Dec).         %H          	Hour (00–23).
+      %m	        Two-digit month (12).                 %W          	Full weekday name (Wednesday).
+      %d	        Two-digit day (30).                   %s	          Seconds (00–59).
+
+
+      Basic Syntax:                                            Explanation
+      
+      SELECT DATE_FORMAT                    SELECT DATE_FORMAT: Formats the specified date or time value into the requested 
+                                            layout.
+      (date_column, 'format_string')        (date_column: Specifies the date or time value being formatted.
+                                            'format_string'):	Specifies how the date or time should appear using MySQL format 
+                                            specifiers.
+      AS alias_name                         AS alias_name: Assigns a temporary heading to the formatted result.
+      FROM table_name;                      FROM table_name: Specifies the table containing the date or time column.
+
+
+      
+DATEDIFF()
+
+      Purpose: Calculates the difference between two dates in days.
+
+       Basic Syntax                                             Explanation
+       
+      SELECT DATEDIFF                  SELECT DATEDIFF()	Calculates the number of days between two dates.
+      (end_date, start_date)           end_date	Specifies the first date used in the calculation.
+                                       start_date	Specifies the second date used in the calculation.
+      AS Date_Difference               AS Date_Difference	Assigns a temporary heading to the calculated result.
+      FROM table_name;                 FROM table_name	Specifies the table containing the date columns.
+  
+      
+Advanced Functions
+
+      Perform specialized operations, including conditional logic, data conversion, hashing, and handling NULL values.
+
+      Common Advanced Functions
+      Function	            Description
+      CAST()	        Converts an expression from one data type to another.
+      CONVERT()      	Converts data types or character sets, depending on the DBMS and syntax.
+      COALESCE()	    Returns the first non-NULL expression from a list.
+      NULLIF()	      Returns NULL when two expressions are equal; otherwise, returns the first expression.
+      IFNULL()      	Returns an alternative value when an expression is NULL in MySQL.
+      ISNULL()      	Checks for NULL in MySQL; SQL Server uses ISNULL() for NULL replacement.
+      IF()          	Returns one of two values based on a condition in MySQL.
+      MD5()          	Generates a 128-bit MD5 hash represented as hexadecimal characters.
+      SHA2()        	Generates a SHA-2 hash using a specified hash length in MySQL.
+      DATABASE()    	Returns the name of the current default database in MySQL.
+      USER()	        Returns the current client user and host information in MySQL.
+      VERSION()      	Returns the database server version information.
+
+      Basic Syntax                                        Explanation
+      
+      SELECT advanced_function          SELECT advanced_function(expression) AS result_alias: Applies the specified function to 
+      (expression)AS result_alias       an expression and assigns an optional alias to the resulting value.  
+      FROM table_name;                  FROM table_name: Identifies the table containing the data being processed
+
+IF()
+
+      Purpose: Evaluates a condition and returns one value if the condition is true and another if it is false.
+
+      Basic Syntax                                              Explanation
+      SELECT IF                                      SELECT IF(): Evaluates a condition and returns one of two specified values.
+      (condition, value_if_true, value_if_false)     condition:	Specifies the condition being evaluated.
+                                                     value_if_true Value: returned when the condition is true.
+                                                     value_if_false	Value: returned when the condition is false or NULL.
+      AS alias_name                                  AS alias_name:	Assigns a temporary heading to the resulting column.
+      FROM table_name;                               FROM table_name: Specifies the table containing the data.
+
+IFNULL()
+
+      Purpose: Returns an alternative value when an expression evaluates to NULL; otherwise, returns the original value.
+
+      Basic Syntax:                                          Explanation
+      
+      SELECT IFNULL                   SELECT IFNULL: Checks whether an expression is NULL & substitutes it with an alternative 
+                                      value when necessary.
+      (expression,                    (expression:	Specifies the value or column being checked.
+      alternative_value)              alternative_value): Specifies the value returned if the expression is NULL.
+      AS alias_name                   AS alias_name	Assigns a temporary heading to the resulting column
+      FROM table_name;                FROM table_name	Specifies the table containing the data.
+
+
+IF() and IS NULL Combined Operators
+
+      The IF() function combined with the IS NULL operator performs conditional logic based on whether a value is NULL.
+      It allows a query to return a specified value when data is missing and an alternative value when data exists.
+
+      Basic Syntax                                              Explanation
+      
+      SELECT IF                         SELECT IF(): Evaluates a condition and returns one of two possible values.      
+      (column_name IS NULL,             column_name IS NULL: Checks whether the specified column contains a NULL value.
+      value_if_true,                    value_if_true: Value returned when the condition is true (NULL).
+      value_if_false)                   value_if_false: Value returned when the condition is false (NOT NULL).
+      AS alias_name                     AS alias_name: Assigns a temporary name to the resulting column.
+      FROM table_name;                  FROM table_name: Specifies the table containing the data.    
+
+
+Advanced Functions
+
+      Advanced SQL Functions perform specialized operations that extend beyond basic calculations, string manipulation, and date 
+      processing.
+
+      Common Advanced Functions
+      Function	Description
+      CAST()	Converts an expression from one data type to another.
+      CONVERT()	Converts data types or character sets, depending on the DBMS and syntax.
+      COALESCE()	Returns the first non-NULL expression from a list.
+      NULLIF()	Returns NULL when two expressions are equal; otherwise, returns the first expression.
+      IFNULL()	Returns an alternative value when an expression is NULL in MySQL.
+      ISNULL()	Checks for NULL in MySQL; SQL Server uses ISNULL() for NULL replacement.
+      IF()	Returns one of two values based on a condition in MySQL.
+      MD5()	Generates a 128-bit MD5 hash represented as hexadecimal characters.
+      SHA2()	Generates a SHA-2 hash using a specified hash length in MySQL.
+      DATABASE()	Returns the name of the current default database in MySQL.
+      USER()	Returns the current client user and host information in MySQL.
+      VERSION()	Returns the database server version information.
+
+      General Syntax                                          Explanation
+      SELECT                              SELECT advanced_function(expression) AS result_alias: Applies the specified function  
+      advanced_function(expression)       to an expression and assigns an optional alias to the resulting value.
+      AS result_alias
+      FROM table_name;                    FROM table_name: Identifies the table containing the data being processed
+      
+COALESCE() Function
+
+      The COALESCE() function evaluates multiple expressions and returns the first non-NULL value. If all expressions contain 
+      NULL values, the function returns NULL.
+
+      It is commonly used to handle missing data, replace NULL values with alternatives, and ensure meaningful results in SQL 
+      queries.
+
+      Basic Syntax                                        Explanation
+      
+      SELECT COALESCE                          SELECT COALESCE(expression1, expression2, ..., expressionN): Evaluates 
+      (expression1,                            expressions from left to right and returns the first non-NULL value. If 
+       expression2, ..., expressionN)          all expressions are NULL, the function returns NULL.  
+      AS result_alias                          AS result_alias: Assigns an optional alias to the resulting column.
+      FROM table_name;                         FROM table_name: Identifies the table containing the data being evaluated.
+
+IN | NOT IN Operator
+
+      The IN | NOT IN operators are conditional operators used to determine whether a specified value matches or does not match
+      any value within a list or subquery.
+
+      IN: Returns rows containing values that match at least one value in the specified set.
+      NOT IN: Returns rows containing values that do not match any value in the specified set, provided the comparison evaluates
+      to TRUE.
+
+      Basic Syntax                                             Explanation
+
+      SELECT column_name(s)                  SELECT column_name(s): Specifies the columns to retrieve.
+      FROM table_name                        FROM table_name: Identifies the table containing the data.
+      WHERE column_name                      WHERE column_name: Specifies the column whose values will be evaluated.
+      [IN | NOT IN]                          [IN | NOT IN] (value1, value2, ..., valueN): Includes or excludes rows based on 
+      (value1, value2, ..., valueN);         whether the column value matches any value in the specified list. 
+
+IN | NOT IN with a Subquery
+
+      Uses a subquery to generate a set of values that the outer query evaluates using either the IN or NOT IN operator. 
+      
+      IN replaces multiple OR comparisons, while NOT IN replaces multiple AND comparisons using <>.
+
+      Basic Syntax                                      Explanation
+      
+      SELECT column_name(s)                SELECT column_name(s): Specifies the columns to retrieve from the outer query.   
+      FROM table_name                      FROM table_name: Identifies the table being queried.
+      WHERE column_name [IN | NOT IN]      WHERE column_name [IN | NOT IN]: Includes or excludes rows based on whether the 
+                                           specified column matches values returned by the subquery
+      (SELECT column_name                  SELECT column_name: Specifies the column whose values are returned by the subquery.
+      FROM another_table                   FROM another_table: Identifies the table used by the subquery.
+      WHERE condition);                    WHERE condition: Filters the records returned by the subquery.
+
+
+
+MD5() Function
+
+      The MD5() function generates a 128-bit hash value from an input string and returns a 32-character hexadecimal 
+      representation.
+
+      It is commonly used for generating checksums, comparing data, and detecting changes in stored information.
+
+      Note: MD5 is not cryptographically secure and should not be used for password storage or security-sensitive applications.
+
+      Basic Syntax
+      SELECT MD5(string_expression) AS hash_value
+      FROM table_name;
+      Syntax Breakdown
+      SELECT MD5(string_expression): Applies the MD5 hashing algorithm to the specified string expression and returns a 32-
+      character hexadecimal hash.
+      AS hash_value: Assigns an optional alias to the resulting column.
+      FROM table_name: Identifies the table containing the data being hashed.
+
+
+CAST() Function
+
+      The CAST() function converts a value or expression from one data type into another specified data type.
+
+      It is commonly used to ensure data type compatibility, perform calculations, compare values, and prepare data for 
+      processing or reporting.
+
+      Basic Syntax                                      Explanation
+      
+      SELECT CAST                       SELECT CAST(expression AS data_type): Converts the specified expression into the 
+      (expression AS data_type)         designated data type.  
+      AS converted_value                AS converted_value: Assigns an optional alias to the resulting column.
+      FROM table_name;                  FROM table_name: Identifies the table containing the data being converted.
+
+      Common MySQL CAST Data Types
+      Data Type              	Description
+      CHAR	          Converts a value into a character string.
+      SIGNED        	Converts a value into a signed integer (positive or negative).
+      UNSIGNED      	Converts a value into a nonnegative integer.
+      DECIMAL(M,D)  	Converts a value into a decimal number with specified precision and decimal places.
+      DATE	          Converts a value into a date.
+      DATETIME      	Converts a value into a date and time.
+      TIME          	Converts a value into a time.
+
+CAST() AS UNSIGNED: Decimal Numbers
+
+      Simple Explanation
+      When converting a decimal number to an UNSIGNED integer, MySQL rounds the number to the nearest whole number.
+      Decimal values below .5 round down.
+      Decimal values of .5 or greater round up for positive exact numbers.
+
+      Basic Syntax                                          Explanation
+      
+      SELECT                                SELECT: Retrieves the result.
+      CAST(decimal_value AS UNSIGNED)       CAST(decimal_value AS UNSIGNED): Converts the decimal value into an unsigned
+                                            integer, rounding it to a whole number.
+      AS converted_value;                   AS converted_value: Assigns a name to the resulting column.
+     
+
+CAST() AS UNSIGNED: Negative Numbers
+
+      Simple Explanation
+
+      MySQL uses a 64-bit unsigned integer representation. A 64-bit unsigned integer can represent values 
+      from: 0 to 18,446,744,073,709,551,615
+
+      When converting a negative integer to UNSIGNED, MySQL interprets it using the unsigned 64-bit range.
+      Formula:
+        2⁶⁴ + negative_value
+
+      In simple terms, MySQL adds the negative number to 18,446,744,073,709,551,616 (2⁶⁴) to produce its unsigned representation.
+
+      Basic Syntax                                Explanation
+      
+      SELECT                          SELECT: Retrieves the converted result.
+      CAST(-value AS UNSIGNED)        CAST(-value AS UNSIGNED): Converts the negative integer into its unsigned 64-bit 
+                                      representation. 
+      AS converted_value;             AS converted_value: Assigns an alias to the resulting column.    
+
+CASE Statements
+
+      The CASE expression is a conditional construct used to evaluate multiple conditions and return a corresponding result when
+      a condition is satisfied. It works similarly to IF() but supports multiple conditions.
+
+      MySQL supports two forms:
+      Simple CASE: Compares an expression against multiple possible values.
+      Searched CASE: Evaluates multiple conditions independently.   
+
+      MySQL distinguishes between the CASE expression used in SQL queries and the CASE statement used in stored programs.
+      CASE expression: Uses END and returns a value.
+      CASE statement: Uses END CASE and executes SQL statements within stored programs.
+
+1. Simple CASE Expression
+
+      Definition: Evaluates an expression against multiple specified values and returns the result associated with the first
+      matching value.
+
+      Basic Syntax                                        Explanation
+      
+      SELECT CASE                         SELECT CASE: Introduces a conditional expression within a SELECT statement.
+      column_name                         column_name: Specifies the column whose value will be evaluated.
+        WHEN value1 THEN result1          WHEN value1 THEN result1: Returns the specified result when the column matches the
+                                          first value.  
+        WHEN value2 THEN result2          WHEN value2 THEN result2: Returns the specified result when the column matches the
+                                          second value.
+        ...                               ...: Indicates that additional WHEN conditions may be included.
+        [ELSE default_result]             [ELSE default_result]: Returns a default result when no values match. If omitted, NULL
+                                          is returned.
+      END AS alias_name                   END AS alias_name: Ends the CASE expression and assigns a temporary name to the
+                                          resulting column.
+      FROM table_name;                    FROM table_name: Specifies the table containing the data.
+      
+
+2. Searched CASE Expression
+
+      Evaluates multiple conditions and returns the result associated with the first condition that evaluates to TRUE.
+
+      Basic Syntax                                         Explanation
+      SELECT CASE                          SELECT CASE: Introduces a conditional expression within a SELECT statement.
+        WHEN condition1 THEN result1       WHEN condition1 THEN result1: Returns the specified result when the first condition
+                                           is TRUE.
+        WHEN condition2 THEN result2       WHEN condition2 THEN result2: Returns the specified result when the second condition
+                                           is TRUE.
+        ...                                ...: Indicates that additional conditions may be included.
+        [ELSE default_result]              [ELSE default_result]: Returns a default result when no conditions are satisfied. If
+                                           omitted, NULL is returned.
+      END AS alias_name                    END AS alias_name: Ends the CASE expression and assigns a temporary name to the
+                                           resulting column.
+      FROM table_name;                     FROM table_name: Specifies the table containing the data.
+
+   
+
+4. CASE Expression with Aggregate Functions
+
+      Combines conditional logic with aggregate functions to perform calculations based on specified conditions.
+
+      Basic Syntax                                                   Explanation
+      SELECT grouping_column,                   SELECT grouping_column: Specifies the column used to identify each group.
+      SUM(                                      SUM(): Calculates the total of the values returned by the CASE expression.
+       CASE                                     CASE: Introduces conditional logic within the aggregate function.
+       WHEN condition1 THEN numeric_value1      WHEN condition1 THEN numeric_value1: Returns the specified numeric value when
+                                                the condition is TRUE.
+       [ELSE numeric_value2]                    [ELSE numeric_value2]: Returns an alternative numeric value when the condition
+                                                is not satisfied.
+       END)                                     END: Terminates the CASE expression.
+        AS alias_name                           AS alias_name: Assigns a temporary name to the calculated result.
+      FROM table_name                           FROM table_name: Specifies the table containing the data.
+      GROUP BY grouping_column;                 GROUP BY grouping_column: Groups rows sharing the same specified value.
+
+
+When a CASE Statement Is Useful
+
+      Why use a longer CASE statement when a shorter CASE expression produces the same result? Suppose you want different 
+      conditions to trigger entirely different SQL commands.
+
+      General Syntax                                       Explanation
+
+      CASE                                CASE: Begins the conditional CASE statement.
+        WHEN                              WHEN: Introduces a condition to be evaluated.
+        column_name = value1              column_name = value1: Compares the specified column's value against the given value 
+                                          to determine whether the condition is TRUE.
+        THEN                              THEN: Specifies the SQL statement to execute when the preceding condition is TRUE.
+         UPDATE table_name1               UPDATE table_name1: Identifies the table containing the records to be modified.
+         SET column_name = new_value      SET column_name = new_value: Specifies the column to update and the new value to 
+                                          assign.
+         WHERE condition1;                WHERE condition1: Identifies which records should be updated.
+
+       WHEN                               WHEN: Introduces a condition to be evaluated.
+        column_name = value2              column_name = value2: Compares the specified column's value against the given value 
+                                          to determine whether the condition is TRUE.
+      THEN                                THEN: Specifies the SQL statement to execute when the preceding condition is TRUE.
+        DELETE FROM table_name2           DELETE FROM table_name2: Identifies the table from which records will be deleted.
+        WHERE condition2;                 WHERE condition2: Identifies which records should be deleted.
+      END CASE;                           END CASE;: Terminates the CASE statement.
+
+                  *The structural distinctions between CASE statements and Expressions are ( ; ) and END vs END CASE
+                       
+                                                Example  
+      CASE                                                          CASE
+      WHEN Employee_Status = 'Active' THEN                          WHEN Employee_Status = 'Active' THEN
+        UPDATE Employees                                                   'Eligible for Bonus'
+        SET Bonus = 5000
+        WHERE Employee_ID = 101;                                     WHEN Employee_Status = 'Inactive' THEN
+                                                                             'Not Eligible for Bonus'
+      WHEN Employee_Status = 'Inactive' THEN                         ELSE
+        DELETE FROM Employee_Sessions                                        'Unknown Status' 
+        WHERE Employee_ID = 101;                                     END                     (END closes the CASE expression.)
+      END CASE;                                                                       
+                                                                                    OR alternative closing
+                                                                                    
+                                                                     END                      (END closes the CASE expression.)
+                                                                     AS Adjusted_Salary        names the resulting column.
+                                                                     FROM Employees
+                                                                     WHERE Employee_ID = 101;  ; closes the entire SELECT 
+                                                                                                 statement.
+
+JOING TABLES
+
+      A JOIN is a SQL operation used to combine rows from two or more tables based on a related columns (Primary Key | Foreign 
+      Key) or specified conditions (Constraints). JOINs allow users to retrieve related information stored across multiple 
+      tables without permanently combining those tables. Join operations do not modify the original tables.
+
+Types of JOINs
+      1. INNER JOIN. Returns only rows that satisfy the JOIN condition in both tables. Example: Retrieve employees who belong to 
+      an existing department.
+
+      2. LEFT JOIN (LEFT OUTER JOIN). Returns all rows from the left table and matching rows from the right table. When no match 
+      exists, columns from the right table contain NULL. Example: Retrieve all employees, including those without an assigned 
+      department.
+
+      3. RIGHT JOIN (RIGHT OUTER JOIN). Returns all rows from the right table and matching rows from the left table. When no 
+      match exists, columns from the left table contain NULL. Example: Retrieve all departments, including departments without 
+      employees.
+
+      4. FULL OUTER JOIN. Returns matching and nonmatching rows from both tables. Missing values from either side are 
+      represented by NULL.
+
+      5. CROSS JOIN. Returns the Cartesian product of two tables, combining every row from the first table with every row from 
+      the second table. Example: Generate every possible combination of employees and available work shifts.
+
+      6. SELF JOIN. Joins a table to itself using different table aliases. Example: Retrieve employees alongside their managers 
+      when both are stored in the same table.
+
+
+      General JOIN Syntax                                               Explanation
+      
+      SELECT                                                 SELECT table1.column1, table2.column2: Specifies the columns to
+      table1.column1, table2.column2                         retrieve from each table. The comma separates the selected columns.
+      FROM table1                                            FROM table1: Identifies the first table from which data is 
+                                                             retrieved.
+      [INNER | LEFT | RIGHT] JOIN table2                     [INNER | LEFT | RIGHT] JOIN table2: Specifies the JOIN type and the 
+                                                             second table to combine with the first. The brackets represent 
+                                                             alternatives and are not typed literally.
+      ON table1.common_column = table2.common_column         ON table1.common_column = table2.common_column: Defines the 
+                                                             matching condition between the two tables using the equality
+                                                             comparison operator (=).
+      [WHERE condition]                                      [WHERE condition]: Optionally filters rows based on specified 
+                                                             conditions.
+      [GROUP BY column_name]                                 [GROUP BY column_name]: Optionally groups rows with matching values.
+      [HAVING condition]                                     [HAVING condition]: Optionally filters grouped results.
+      [ORDER BY column_name [ASC | DESC]]                    [ORDER BY column_name [ASC | DESC]]: Optionally sorts results in 
+                                                             ascending or descending order.
+      [LIMIT number];                                        [LIMIT number]: Optionally restricts the number of rows returned.
+
+Important JOIN Syntax Distinctions
+
+      JOIN Type	               Matching Rows	            Nonmatching Rows
+      
+      INNER JOIN                 	Both                    tables	Excluded
+      LEFT JOIN                  	Both                tables Includes unmatched left-table rows
+      RIGHT JOIN                	Both                tables Includes unmatched right-table rows
+      FULL OUTER JOIN            	Both                tables	Includes unmatched rows from both tables
+      CROSS JOIN        	  All combinations         	No matching condition required
+      SELF JOIN            	Depends on JOIN type	        Depends on JOIN type
+
+      * Important MySQL Notes:
+
+      JOIN without a modifier commonly represents an INNER JOIN.
+      LEFT JOIN and LEFT OUTER JOIN are equivalent.
+      RIGHT JOIN and RIGHT OUTER JOIN are equivalent.
+      INNER JOIN, LEFT JOIN, and RIGHT JOIN commonly use the ON clause to specify matching conditions.
+      MySQL also supports USING (column_name) when the JOIN columns have the same name.
+      Multiple JOIN clauses can be included in a single query.
+
+INNER JOIN...ON: Identifies the columns from both tables and specify how to compare them.
+
+      SELECT table1.column1, table2.column2                  SELECT table1.column1, table2.column2: Specifies the columns to 
+                                                             retrieve from each table.
+      FROM table1                                            FROM table1: Identifies the first table from which data is 
+                                                             retrieved.
+      INNER JOIN table2                                      INNER JOIN table2: Joins the second table to the first, returning 
+                                                             rows that satisfy the join condition.
+      ON                                                     ON: Introduces the condition used to match rows between the tables.
+      table1.column_name = table2.column_name;               table1.column_name = table2.column_name: Identifies the columns 
+                                                             from each table and compares their values.
+
+INNER JOIN.. USING: Specifies a column that exists under the same name in both tables and uses it to match records.
+
+      SELECT table1.column1, table2.column2                  SELECT table1.column1, table2.column2: Specifies the columns to 
+                                                             retrieve from each table.
+      FROM table1                                            FROM table1: Identifies the first table from which data is   
+                                                             retrieved.
+      INNER JOIN table2                                      INNER JOIN table2: Joins the second table to the first, returning 
+                                                             rows that satisfy the join condition.
+      USING (common_column);                                 USING (common_column): Identifies a column that exists in both 
+                                                             tables with exactly the same name.
+
+INNER JOIN with GROUP BY Clause: is commonly used with aggregate functions such as COUNT(), SUM(), AVG(), MIN(), and MAX().
+      
+      
+      SELECT table1.column1, 
+      COUNT(table2.column2) AS total_count
+      FROM table1
+      INNER JOIN table2
+      ON table1.common_column = table2.common_column
+      GROUP BY table1.column1;
+      >**[REF: AGG]** [Jump to AGGREGATE function and operatora](#agg-header)
+
