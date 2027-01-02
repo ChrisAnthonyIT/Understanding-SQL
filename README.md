@@ -1767,7 +1767,7 @@ with dates and times, summarize records, and transform query results.
 
 Functions can be used within SQL statements such as SELECT, WHERE, HAVING, and ORDER BY, depending on the function and its 
 purpose.
-                                                  <a id="agg-header"></a>
+                                                 
                                               Aggregate Functions and Operators
                                               
 Aggregate Functions: Perform calculations across multiple rows and return a summarized result.
@@ -1790,7 +1790,7 @@ Aggregate Functions: Perform calculations across multiple rows and return a summ
                                                   aggregate calculations can be performed separately for each group. 
       [HAVING aggregate_condition];               [HAVING aggregate_condition]: Optionally filters grouped results based on 
                                                   aggregate calculations.
-<a id="count-left"></a>
+
 COUNT()
       General Syntax                                 Explanation                                        
 
@@ -2275,7 +2275,7 @@ CASE Statements
       CASE expression: Uses END and returns a value.
       CASE statement: Uses END CASE and executes SQL statements within stored programs.
 
-1. Simple CASE Expression
+Simple CASE Expression
 
       Definition: Evaluates an expression against multiple specified values and returns the result associated with the first
       matching value.
@@ -2296,7 +2296,7 @@ CASE Statements
       FROM table_name;                    FROM table_name: Specifies the table containing the data.
       
 
-2. Searched CASE Expression
+Searched CASE Expression
 
       Evaluates multiple conditions and returns the result associated with the first condition that evaluates to TRUE.
 
@@ -2314,8 +2314,7 @@ CASE Statements
       FROM table_name;                     FROM table_name: Specifies the table containing the data.
 
    
-
-4. CASE Expression with Aggregate Functions
+CASE Expression with Aggregate Functions
 
       Combines conditional logic with aggregate functions to perform calculations based on specified conditions.
 
@@ -2358,7 +2357,7 @@ When a CASE Statement Is Useful
         WHERE condition2;                 WHERE condition2: Identifies which records should be deleted.
       END CASE;                           END CASE;: Terminates the CASE statement.
 
-                  *The structural distinctions between CASE statements and Expressions are ( ; ) and END vs END CASE
+            *The structural distinctions between CASE statements and Expressions are ( ; ) and END vs END CASE
                        
                                                 Example  
       CASE                                                          CASE
@@ -2479,5 +2478,5 @@ INNER JOIN with GROUP BY Clause: is commonly used with aggregate functions such 
       INNER JOIN table2
       ON table1.common_column = table2.common_column
       GROUP BY table1.column1;
-      >**[REF: AGG]** [Jump to AGGREGATE function and operatora](#agg-header)
+    
 
